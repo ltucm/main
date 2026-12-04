@@ -19,3 +19,15 @@
 ## 海報 QR code
 - 每款遊戲各自的攤位海報：用該遊戲的網址（例如 `/pet-shop/`）
 - 綜合海報：用總入口網址
+
+## Google 試算表資料收集（所有遊戲共用）
+- 前端：`assets/ltu-data.js`，只要改最上面的 `LTU_ENDPOINT`（Apps Script 網頁應用程式網址，結尾 `/exec`）
+- 後端：`apps-script.gs`，貼到試算表的 Apps Script，安裝步驟寫在檔案開頭
+- 試算表會自動分成兩個工作表：
+  - **名單**：學生留下的資料（姓名、學校、年級、聯絡方式、興趣、遊戲結果、兌換碼）
+  - **遊玩紀錄**：每次開局（start）與結束（finish）的分數與結果，用來統計遊玩人次
+- 新遊戲要接資料收集：
+  1. `index.html` 加 `<script src="../assets/ltu-data.js"></script>`
+  2. 開局呼叫 `LTU.track('資料夾名稱','start')`，結束呼叫 `LTU.track('資料夾名稱','finish',{score, result, cleared})`
+  3. 結果頁放一個容器，呼叫 `LTU.leadForm(容器,{game:'資料夾名稱', result:'結果文字', codePrefix:'LTU'})` 顯示留資料表單（`codePrefix` 留空就不發兌換碼）
+- 部署後用瀏覽器打開 `/exec` 網址，看到 `LTU OK` 就代表成功
