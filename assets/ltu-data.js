@@ -3,7 +3,7 @@
    ---------------------------------------------------------
    ★ 只要改這一行：Google Apps Script 網頁應用程式網址（結尾 /exec）
    ========================================================= */
-var LTU_ENDPOINT = 'https://script.google.com/macros/s/AKfycbx0LpaEVjTI9w9WwJAlfEnFnrdeKuZi2NWFLu-qwFRDhMk0UFf02oJk7Zd7fiVWAk1yMA/exec';
+var LTU_ENDPOINT = 'https://script.google.com/macros/s/AKfycbykC2ZqA0fkaUWuxNXBZ5KLc8bVjQEOQvZE8TgEsOOXzS-V1XfbyfMsSy6R1D_2zFpHhQ/exec';
 
 /* 以下不需修改 */
 (function () {
