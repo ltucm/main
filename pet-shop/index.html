@@ -224,14 +224,15 @@ label{font-weight:700;font-size:14px}
 
 </div>
 
+<script src="../assets/ltu-data.js"></script>
 <script>
 /* ========= 請依實際情況修改 ========= */
 const CONFIG = {
   SCHOOL: '嶺東科技大學',
   DEPT: '企業管理系',
   PROGRAM: '寵物創意經營學程', // ← 請改成正式名稱
-  LOGO: '../assets/logo.png',  // 共用校徽（所有遊戲共用 assets 資料夾）
-  ENDPOINT: ''                 // ← Google Apps Script 網址；留空則只暫存在手機瀏覽器
+  LOGO: '../assets/logo.png'   // 共用校徽（所有遊戲共用 assets 資料夾）
+  // Google 試算表網址統一在 ../assets/ltu-data.js 的 LTU_ENDPOINT 設定
 };
 /* =================================== */
 
@@ -286,6 +287,7 @@ PETS.forEach(([e,n],i)=>{
 });
 $('btnStart').onclick=()=>{
   S.nick = $('nick').value.trim() || '神秘';
+  LTU.track('pet-shop','start',{pet:S.pet});
   beep(880); setPetFace(); initStage1(); show('s-s1');
 };
 
@@ -463,6 +465,8 @@ function showResult(){
   const avg=(C+R+P)/3, stars=Math.max(1,Math.min(5,Math.round(avg/20)));
   S.result={key,C,R,P,stars};
   const T=TYPES[key];
+  LTU.track('pet-shop','finish',{score:Math.round(avg), result:T.t, cleared:true, stars,
+    creative:C, reputation:R, profit:P, shop:S.shopName, served:G2.served, missed:S.miss, coins:G2.coins});
   $('rEmoji').textContent=T.e; $('rTitle').textContent=T.t; $('rDesc').textContent=T.d;
   $('rStars').textContent='★'.repeat(stars)+'☆'.repeat(5-stars);
   $('rShop').textContent=`🏪 ${S.shopName}　店長：${S.pet} ${S.nick}`;
@@ -513,14 +517,9 @@ $('form').addEventListener('submit',async ev=>{
     code, consent:true
   };
   try{
-    if(CONFIG.ENDPOINT){
-      await fetch(CONFIG.ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
-    }
-  }catch(e){ console.warn('送出失敗，已暫存在本機', e); }
-  try{
-    const old=JSON.parse(localStorage.getItem('ltu_leads')||'[]'); old.push(payload);
-    localStorage.setItem('ltu_leads',JSON.stringify(old));
-  }catch(e){}
+    await LTU.lead('pet-shop',{name:payload.name, school:payload.school, grade:payload.grade, contact:payload.contact,
+      interests:payload.interests, result:`${payload.type}（${payload.scores}）${payload.shopName}`, code});
+  }catch(e){ console.warn('送出失敗，已暫存在本機，稍後自動補送', e); }
   const T=TYPES[S.result.key];
   $('codeBox').textContent=code;
   $('doneInfo').innerHTML=`🏪 <b>${esc(S.shopName)}</b><br>
