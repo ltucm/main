@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>毛孩夢想店長｜嶺東科技大學</title>
+<meta name="description" content="當一日寵物店老闆，看看你有沒有經營天分！嶺東科技大學企業管理系招生互動遊戲。">
+<meta property="og:title" content="🐾 毛孩夢想店長｜你有當老闆的天分嗎？">
+<meta property="og:description" content="3 分鐘開一間你的夢想寵物店，完成遊戲領取專屬證書＋小禮物！">
+<link rel="icon" href="../assets/logo.png">
+<style>
+:root{
+--green:#5a9f2e; --dgreen:#3d7a1c; --orange:#ff8a3d; --yellow:#ffd93d;
+--pink:#ff7eb6; --sky:#5ec8ff; --mint:#8fe3c2; --ink:#3b2f2f;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+input,select,textarea{user-select:text;-webkit-user-select:text}
+html,body{margin:0;height:100%;font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;color:var(--ink)}
+body{background:linear-gradient(160deg,#fff3b0 0%,#ffd1e8 50%,#bfeaff 100%);background-attachment:fixed}
+#app{max-width:480px;margin:0 auto;min-height:100dvh;position:relative;overflow:hidden}
+.screen{display:none;min-height:100dvh;padding:16px 16px 28px;position:relative;animation:pop .4s ease}
+.screen.active{display:block}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.deco{position:absolute;font-size:34px;opacity:.55;animation:float 4s ease-in-out infinite;pointer-events:none}
+@keyframes float{50%{transform:translateY(-14px) rotate(8deg)}}
+.logo{display:block;width:84px;height:84px;margin:6px auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.2));background:#fff;border-radius:50%;object-fit:contain}
+h1{margin:6px 0;text-align:center;font-size:30px;line-height:1.2;color:var(--orange);text-shadow:2px 2px 0 #fff,4px 4px 0 rgba(255,138,61,.25)}
+h2{margin:6px 0;text-align:center;font-size:22px;color:var(--dgreen)}
+.sub{text-align:center;font-size:14px;margin:0 0 10px;color:#6b5a5a}
+.card{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:14px;margin:10px 0;box-shadow:0 5px 0 var(--ink)}
+.btn{display:block;width:100%;border:3px solid var(--ink);border-radius:18px;padding:13px;font-size:18px;font-weight:800;color:#fff;background:var(--orange);box-shadow:0 5px 0 var(--ink);cursor:pointer;margin:12px 0;transition:transform .08s;font-family:inherit}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{opacity:.75}
+.btn.green{background:var(--green)} .btn.pink{background:var(--pink)} .btn.sky{background:var(--sky)}
+.btn.ghost{background:#fff;color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.pets button{font-size:36px;width:62px;height:62px;border:3px solid var(--ink);border-radius:50%;background:#fff;box-shadow:0 4px 0 var(--ink);cursor:pointer;padding:0}
+.pets button.sel{background:var(--yellow);transform:translateY(-4px) scale(1.1)}
+input[type=text],input[type=tel],select{width:100%;padding:12px;font-size:16px;border:3px solid var(--ink);border-radius:14px;background:#fff;margin:5px 0;font-family:inherit}
+label{font-weight:700;font-size:14px}
+.bubble-talk{display:flex;gap:10px;align-items:center}
+.bubble-talk .face{font-size:46px;animation:bounce 1.2s infinite}
+@keyframes bounce{50%{transform:translateY(-8px)}}
+.bubble-talk .say{background:#fff8d6;border:2px dashed var(--orange);border-radius:16px;padding:9px 12px;font-size:14px;line-height:1.5;flex:1}
+.hud{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px;margin-bottom:6px}
+.pill{background:#fff;border:3px solid var(--ink);border-radius:99px;padding:3px 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.opt{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:14px 6px;font-size:16px;font-weight:700;text-align:center;box-shadow:0 4px 0 var(--ink);cursor:pointer}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.opt b{display:block;font-size:34px;margin-bottom:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.slot{height:128px;border:3px solid var(--ink);border-radius:20px;background:#e9fff4;position:relative;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 0 var(--ink);overflow:hidden;cursor:pointer;touch-action:manipulation}
+.slot .empty{font-size:30px;opacity:.25}
+.slot .pet{font-size:56px;animation:bounce .9s infinite}
+.slot .need{position:absolute;top:4px;right:6px;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:0 7px;font-size:22px}
+.slot .pbar{position:absolute;left:8px;right:8px;bottom:7px;height:10px;background:#fff;border:2px solid var(--ink);border-radius:9px;overflow:hidden}
+.slot .pbar i{display:block;height:100%;background:var(--green);width:100%}
+.slot.vip{background:#fff3b0}
+.slot.miss{animation:shake .4s;background:#ffd1d1}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.float{position:absolute;font-weight:900;font-size:24px;color:var(--orange);text-shadow:1px 1px 0 #fff;animation:up .8s forwards;pointer-events:none;z-index:5}
+@keyframes up{to{transform:translateY(-50px);opacity:0}}
+.overlay{position:absolute;inset:0;background:rgba(255,255,255,.93);z-index:10;display:flex;flex-direction:column;justify-content:center;padding:24px}
+.overlay.hide{display:none}
+.dots{display:flex;gap:6px;justify-content:center;margin-bottom:6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.dots i.on{background:var(--orange)}
+.fb{background:#e8ffe0;border:2px solid var(--green);border-radius:14px;padding:10px;font-size:14px;line-height:1.55;margin-top:10px}
+.bar{height:16px;border:2px solid var(--ink);border-radius:10px;background:#fff;overflow:hidden;margin:3px 0 9px}
+.bar i{display:block;height:100%;width:0;transition:width 1.2s cubic-bezier(.2,1.2,.4,1)}
+.cert{text-align:center;background:linear-gradient(#fffdf0,#fff);border:4px double var(--green);border-radius:20px;padding:14px;margin:10px 0}
+.cert .big{font-size:70px;animation:bounce 1.4s infinite}
+.stars{font-size:26px;letter-spacing:2px}
+.conf{position:fixed;top:-30px;font-size:26px;z-index:99;pointer-events:none;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.small{font-size:12px;color:#7a6a6a;line-height:1.6}
+.chk{display:flex;gap:8px;align-items:flex-start;font-weight:500;margin:6px 0;font-size:14px}
+.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.code{font-size:34px;font-weight:900;letter-spacing:3px;color:var(--orange);background:#fff8d6;border:3px dashed var(--orange);border-radius:16px;padding:10px;text-align:center}
+.err{color:#c0392b;font-size:13px;font-weight:700;min-height:1em}
+</style>
+</head>
+<body>
+<div id="app">
+
+<!-- 開場 -->
+<section id="s-start" class="screen active">
+<span class="deco" style="top:20px;left:12px">🐾</span>
+<span class="deco" style="top:60px;right:14px;animation-delay:1s">🦴</span>
+<span class="deco" style="bottom:60px;left:20px;animation-delay:2s">🐟</span>
+<img class="logo" id="logo1" alt="校徽">
+<p class="sub" id="schoolName"></p>
+<h1>🐶 毛孩夢想店長 🐱</h1>
+<p class="sub">當一日寵物店老闆，看看你有沒有經營天分！</p>
+<div class="card">
+<div class="bubble-talk">
+<div class="face" id="hello-face">🐶</div>
+<div class="say">嗨！我是你的店長助理～選一位夥伴，再幫自己取個響亮的名字吧！</div>
+</div>
+<div class="row pets" style="margin:14px 0 8px" id="petPick"></div>
+<input type="text" id="nick" maxlength="8" placeholder="輸入你的暱稱（最多 8 字）">
+</div>
+<button class="btn" id="btnStart">🚀 開始創業！</button>
+<p class="small" style="text-align:center">全程約 3～4 分鐘・完成後可領專屬證書與小禮物 🎁</p>
+</section>
+
+<!-- 第1關 -->
+<section id="s-s1" class="screen">
+<div class="hud"><span class="pill">第 1 關／3</span><span class="pill">💡 創意開店</span></div>
+<div class="dots" id="dots1"></div>
+<div class="card" id="talk1">
+<div class="bubble-talk"><div class="face petFace">🐶</div><div class="say" id="say1"></div></div>
+</div>
+<div class="opts" id="opts1"></div>
+<div id="res1" style="display:none">
+<div class="card" style="text-align:center">
+<div class="small">你的專屬品牌誕生了！</div>
+<h2 id="shopName"></h2>
+<div id="shopDesc" class="fb"></div>
+<div style="margin-top:8px;font-weight:800">創意指數：<span id="cScore" style="color:var(--orange);font-size:24px"></span></div>
+</div>
+<button class="btn green" id="btnTo2">下一關：營運大作戰 ➜</button>
+</div>
+</section>
+
+<!-- 第2關 -->
+<section id="s-s2" class="screen">
+<div class="hud"><span class="pill">第 2 關／3</span><span class="pill" id="time2">⏰ 30</span><span class="pill" id="coin2">💰 0</span></div>
+<div class="hud"><span class="pill" id="miss2">😿 流失 0</span><span class="small">點寵物來服務！</span></div>
+<div class="grid2" id="grid2"></div>
+<div class="overlay" id="intro2">
+<h2>🏪 營運大作戰</h2>
+<div class="card"><div class="small" style="font-size:15px;line-height:1.8">
+客人帶著毛孩上門了！<br>
+👆 <b>快點擊寵物</b>提供服務賺錢<br>
+⏳ 耐心條見底，客人就會離開<br>
+🐩👑 <b>VIP 客人</b>收入是 3 倍，但很沒耐心！</div></div>
+<button class="btn" id="btnGo2">開店囉！</button>
+</div>
+<div class="overlay hide" id="end2">
+<h2>⏰ 打烊啦！</h2>
+<div class="card" style="text-align:center;font-size:17px;line-height:1.9">
+服務客人：<b id="e2a"></b> 位<br>
+賺到營收：<b id="e2b"></b> 元<br>
+流失客人：<b id="e2c"></b> 位
+<div class="fb" id="e2d"></div>
+</div>
+<button class="btn green" id="btnTo3">下一關：經營決策 ➜</button>
+</div>
+</section>
+
+<!-- 第3關 -->
+<section id="s-s3" class="screen">
+<div class="hud"><span class="pill">第 3 關／3</span><span class="pill">🧠 經營決策</span></div>
+<div class="dots" id="dots3"></div>
+<div class="card">
+<div class="bubble-talk"><div class="face petFace">🐶</div><div class="say" id="say3"></div></div>
+</div>
+<div id="choices3"></div>
+<div id="fb3" class="fb" style="display:none"></div>
+<button class="btn green" id="btnNext3" style="display:none">繼續 ➜</button>
+</section>
+
+<!-- 結果 -->
+<section id="s-result" class="screen">
+<div class="cert">
+<img class="logo" id="logo2" alt="校徽" style="width:60px;height:60px;margin:0 auto 4px">
+<div class="small" id="certSchool"></div>
+<div class="big" id="rEmoji"></div>
+<div class="small">你是哪一型寵物店長？</div>
+<h2 id="rTitle" style="font-size:26px"></h2>
+<div class="stars" id="rStars"></div>
+<p id="rDesc" style="font-size:14px;line-height:1.6;margin:6px 0"></p>
+<div style="text-align:left;margin-top:10px">
+<b>🎨 創意力</b> <span id="vC"></span><div class="bar"><i id="bC" style="background:var(--pink)"></i></div>
+<b>💖 口碑力</b> <span id="vR"></span><div class="bar"><i id="bR" style="background:var(--sky)"></i></div>
+<b>📈 獲利力</b> <span id="vP"></span><div class="bar"><i id="bP" style="background:var(--green)"></i></div>
+</div>
+<div class="small" id="rShop"></div>
+</div>
+<p class="small" style="text-align:center">📸 可以截圖分享到 IG 限時動態喔！</p>
+<button class="btn" id="btnToForm">🎁 領取專屬證書＋小禮物</button>
+<button class="btn ghost" id="btnReplay1">🔄 再玩一次</button>
+</section>
+
+<!-- 表單 -->
+<section id="s-form" class="screen">
+<h2>🎓 領取你的寵物店長證書</h2>
+<p class="sub">留下資料，立即獲得兌換碼，到攤位領取小禮物！</p>
+<form id="form" class="card" autocomplete="off" novalidate>
+<label for="fName">姓名或暱稱 *</label>
+<input type="text" id="fName" maxlength="20">
+<label for="fSchool">就讀學校 *</label>
+<input type="text" id="fSchool" maxlength="30" placeholder="例如：○○高中／高職">
+<label for="fGrade">年級 *</label>
+<select id="fGrade">
+<option value="">請選擇</option><option>高一</option><option>高二</option><option>高三</option><option>其他</option>
+</select>
+<label for="fContact">手機號碼或 LINE ID *</label>
+<input type="text" id="fContact" maxlength="30" placeholder="0912345678 或 LINE ID">
+<label>你對哪個方向有興趣？（可複選）</label>
+<div id="interests"></div>
+<label class="chk"><input type="checkbox" id="fConsent">
+<span id="consentText"></span></label>
+<div class="err" id="formErr"></div>
+<button class="btn" type="submit" id="btnSubmit">✅ 送出並領取兌換碼</button>
+</form>
+<button class="btn ghost" id="btnBackResult">⬅ 回到結果卡</button>
+</section>
+
+<!-- 完成 -->
+<section id="s-done" class="screen">
+<div class="cert">
+<div class="big">🎉</div>
+<h2>恭喜你完成了！</h2>
+<p style="font-size:15px;line-height:1.7">請出示這個畫面給<br><span id="doneSchool"></span>攤位人員，領取小禮物！</p>
+<div class="code" id="codeBox"></div>
+<p class="small">🎁 獎品內容以現場公告為準，請在兌換前保留此畫面（或先截圖）</p>
+</div>
+<div class="card" id="doneInfo" style="font-size:14px;line-height:1.7"></div>
+<button class="btn ghost" id="btnReplayAll">🔄 再玩一次</button>
+<a class="btn ghost" href="../" style="text-align:center;text-decoration:none">🎮 玩其他遊戲</a>
+</section>
+
+</div>
+
+<script>
+/* ========= 請依實際情況修改 ========= */
+const CONFIG = {
+  SCHOOL: '嶺東科技大學',
+  DEPT: '企業管理系',
+  PROGRAM: '寵物創意經營學程', // ← 請改成正式名稱
+  LOGO: '../assets/logo.png',  // 共用校徽（所有遊戲共用 assets 資料夾）
+  ENDPOINT: ''                 // ← Google Apps Script 網址；留空則只暫存在手機瀏覽器
+};
+/* =================================== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const S = { pet:'🐶', nick:'', shopType:null, feat:null, cust:null, shopName:'', c1:0, p2:0, r2:0, miss:0, s3:{c:0,r:0,p:0}, result:null };
+
+// 初始化文字與校徽
+document.querySelectorAll('.logo').forEach(i=>{ i.onerror=()=>{i.style.display='none'}; i.src=CONFIG.LOGO; });
+const FULL = CONFIG.SCHOOL + '・' + CONFIG.DEPT + '・' + CONFIG.PROGRAM;
+$('schoolName').textContent = FULL;
+$('certSchool').textContent = FULL;
+$('doneSchool').textContent = CONFIG.SCHOOL;
+$('consentText').innerHTML = `我已閱讀並同意：${esc(CONFIG.SCHOOL)}僅將我填寫的資料用於招生資訊聯繫，並於招生作業結束後刪除。<b>未滿 18 歲者，已取得法定代理人同意。</b>`;
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  $(id).classList.add('active'); window.scrollTo(0,0);
+}
+
+/* ---------- 音效與特效 ---------- */
+let actx;
+function beep(f=660,d=.12,type='sine'){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended') actx.resume();
+    const o=actx.createOscillator(), g=actx.createGain();
+    o.type=type; o.frequency.value=f; g.gain.value=.08;
+    o.connect(g); g.connect(actx.destination); o.start();
+    g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime+d); o.stop(actx.currentTime+d);
+  }catch(e){}
+}
+function confetti(n=30){
+  const em=['🎉','⭐','💖','🐾','✨','🦴'];
+  for(let i=0;i<n;i++){
+    const s=document.createElement('span'); s.className='conf';
+    s.textContent=em[Math.floor(Math.random()*em.length)];
+    s.style.left=Math.random()*100+'vw'; s.style.animationDelay=Math.random()*.8+'s';
+    document.body.appendChild(s); setTimeout(()=>s.remove(),3500);
+  }
+}
+function setPetFace(){ document.querySelectorAll('.petFace').forEach(e=>e.textContent=S.pet); }
+
+/* ---------- 開場 ---------- */
+const PETS=[['🐶','柴柴'],['🐱','橘橘'],['🐰','兔兔'],['🦜','鸚鵡'],['🐹','倉鼠']];
+const pp=$('petPick');
+PETS.forEach(([e,n],i)=>{
+  const b=document.createElement('button'); b.type='button'; b.textContent=e; b.setAttribute('aria-label',n);
+  if(i===0) b.classList.add('sel');
+  b.onclick=()=>{ pp.querySelectorAll('button').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); S.pet=e; $('hello-face').textContent=e; beep(700+i*80); };
+  pp.appendChild(b);
+});
+$('btnStart').onclick=()=>{
+  S.nick = $('nick').value.trim() || '神秘';
+  beep(880); setPetFace(); initStage1(); show('s-s1');
+};
+
+/* ---------- 第1關：創意開店 ---------- */
+const STEPS=[
+  {key:'shopType', say:'第一步：你想開什麼類型的店？', opts:[['☕','寵物咖啡廳'],['🏨','寵物旅館'],['🛁','美容SPA館'],['🛍️','寵物精品店']]},
+  {key:'feat', say:'第二步：你的店要有什麼「獨特賣點」？這就是跟別人不一樣的地方！', opts:[['🌈','主題打卡牆'],['🤖','智慧科技'],['🎂','毛孩生日派對'],['🌿','有機鮮食']]},
+  {key:'cust', say:'第三步：你最想服務哪一群飼主？（目標客群）', opts:[['🎓','大學生'],['👩‍💼','上班族'],['👵','銀髮族'],['👨‍👩‍👧','親子家庭']]}
+];
+const BEST_FEAT=[0,1,3,2]; // 每種店型最搭的賣點
+const BEST_CUST=[0,1,2,3]; // 每種店型最搭的客群
+let step=0;
+function initStage1(){
+  step=0; S.shopType=S.feat=S.cust=null;
+  $('res1').style.display='none'; $('opts1').style.display='grid'; $('talk1').style.display='block';
+  renderStep();
+}
+function renderStep(){
+  const st=STEPS[step];
+  $('say1').textContent=st.say;
+  $('dots1').innerHTML=STEPS.map((_,i)=>`<i class="${i<=step?'on':''}"></i>`).join('');
+  $('opts1').innerHTML='';
+  st.opts.forEach(([e,t],i)=>{
+    const d=document.createElement('div'); d.className='opt'; d.innerHTML=`<b>${e}</b>${t}`;
+    d.onclick=()=>{ S[st.key]=i; beep(600+i*100); step++; step<STEPS.length?renderStep():finishStage1(); };
+    $('opts1').appendChild(d);
+  });
+}
+function finishStage1(){
+  const t=STEPS[0].opts[S.shopType], f=STEPS[1].opts[S.feat], c=STEPS[2].opts[S.cust];
+  S.shopName=`${S.nick}的${t[1].replace('寵物','毛孩')}`;
+  const featOk=S.feat===BEST_FEAT[S.shopType], custOk=S.cust===BEST_CUST[S.shopType];
+  S.c1=Math.min(100, 55 + (featOk?22:10) + (custOk?18:8) + Math.floor(Math.random()*6));
+  let fb=`${t[0]}${t[1]} × ${f[0]}${f[1]} × ${c[0]}${c[1]}<br>`;
+  fb+= featOk ? '✅ 賣點跟店型超搭！這就是企管課會教的<b>「差異化策略」</b>，讓你跟別人不一樣。' : '💡 很有想像力！企管課會教你怎麼用<b>「市場分析」</b>，把點子變成真正能賺錢的生意。';
+  fb+= custOk ? '<br>🎯 目標客群也抓得很準！' : '<br>🧭 換個客群也許會有新藍海喔！';
+  $('shopName').textContent=`${t[0]} ${S.shopName}`;
+  $('shopDesc').innerHTML=fb;
+  $('cScore').textContent=S.c1+' 分';
+  $('opts1').style.display='none'; $('talk1').style.display='none';
+  $('res1').style.display='block'; confetti(18); beep(900,.25);
+}
+$('btnTo2').onclick=()=>{ show('s-s2'); initStage2(); };
+
+/* ---------- 第2關：營運大作戰 ---------- */
+const G2={ms:30000,coins:0,served:0,miss:0,slots:[],timer:null,run:false};
+const CUSTOMERS=['🐶','🐱','🐰','🐹','🦜','🐢','🐷'];
+const NEEDS=['🍖','🐟','🥕','🛁','🎾','💰','✂️','🧴'];
+function initStage2(){
+  clearInterval(G2.timer); G2.run=false;
+  const g=$('grid2'); g.innerHTML=''; G2.slots=[];
+  for(let i=0;i<6;i++){
+    const el=document.createElement('div'); el.className='slot'; el.innerHTML='<div class="empty">🪑</div>';
+    const slot={el,c:null,bar:null}; el.addEventListener('pointerdown',()=>serve(slot));
+    g.appendChild(el); G2.slots.push(slot);
+  }
+  G2.ms=30000; G2.coins=0; G2.served=0; G2.miss=0; updHud2();
+  $('intro2').classList.remove('hide'); $('end2').classList.add('hide');
+}
+function startStage2(){ $('intro2').classList.add('hide'); beep(800); G2.run=true; clearInterval(G2.timer); G2.timer=setInterval(tick2,100); }
+$('btnGo2').onclick=startStage2;
+// 切到其他 App 時暫停，回來再繼續
+document.addEventListener('visibilitychange',()=>{
+  if(!G2.run) return;
+  if(document.hidden){ clearInterval(G2.timer); G2.timer=null; }
+  else if(!G2.timer){ G2.timer=setInterval(tick2,100); }
+});
+function updHud2(){
+  $('time2').textContent='⏰ '+Math.ceil(G2.ms/1000); $('coin2').textContent='💰 '+G2.coins; $('miss2').textContent='😿 流失 '+G2.miss;
+}
+function emptySlot(slot){ slot.c=null; slot.bar=null; slot.el.className='slot'; slot.el.innerHTML='<div class="empty">🪑</div>'; }
+function tick2(){
+  G2.ms-=100;
+  G2.slots.forEach(s=>{
+    if(!s.c) return;
+    s.c.p-=100; s.bar.style.width=Math.max(0,s.c.p/s.c.max*100)+'%';
+    if(s.c.p<=0){
+      G2.miss++; emptySlot(s); s.el.classList.add('miss'); beep(200,.2,'sawtooth');
+      setTimeout(()=>s.el.classList.remove('miss'),400);
+    }
+  });
+  const empties=G2.slots.filter(s=>!s.c && !s.busy);
+  if(empties.length && Math.random()<0.14){
+    const s=empties[Math.floor(Math.random()*empties.length)];
+    const vip=Math.random()<0.12;
+    const max=vip?2600:4200;
+    s.c={vip,p:max,max};
+    const pet=vip?'🐩':CUSTOMERS[Math.floor(Math.random()*CUSTOMERS.length)];
+    const need=vip?'👑':NEEDS[Math.floor(Math.random()*NEEDS.length)];
+    s.el.className='slot'+(vip?' vip':'');
+    s.el.innerHTML=`<div class="need">${need}</div><div class="pet">${pet}</div><div class="pbar"><i></i></div>`;
+    s.bar=s.el.querySelector('.pbar i');
+  }
+  updHud2();
+  if(G2.ms<=0) end2();
+}
+function serve(slot){
+  if(!G2.run||!slot.c) return;
+  const gain=slot.c.vip?30:10; G2.coins+=gain; G2.served++;
+  const f=document.createElement('div'); f.className='float'; f.textContent='+'+gain+(slot.c.vip?' 👑':' 💖');
+  f.style.left='30%'; f.style.top='35%'; slot.el.appendChild(f);
+  beep(slot.c.vip?1100:880,.1,'triangle');
+  slot.c=null; slot.bar=null; slot.busy=true;
+  setTimeout(()=>{ slot.busy=false; if(!slot.c) emptySlot(slot); },250);
+  updHud2();
+}
+function end2(){
+  clearInterval(G2.timer); G2.timer=null; G2.run=false;
+  S.p2=Math.min(100,Math.round(G2.coins/2.5));
+  S.r2=Math.max(20,100-G2.miss*8);
+  S.miss=G2.miss;
+  $('e2a').textContent=G2.served; $('e2b').textContent=G2.coins; $('e2c').textContent=G2.miss;
+  $('e2d').innerHTML = G2.miss<=3
+    ? '🌟 客人幾乎都滿意！這就是企管課的<b>「服務管理」與「顧客滿意度」</b>。'
+    : '📚 客人等太久會流失！企管課會教你用<b>「人力排班」與「流程設計」</b>解決這個問題。';
+  $('end2').classList.remove('hide'); beep(500,.3);
+}
+$('btnTo3').onclick=()=>{ show('s-s3'); initStage3(); };
+
+/* ---------- 第3關：經營決策 ---------- */
+const EVENTS=[
+{say:'🚨 隔壁新開了一家寵物店，而且正在大打折扣！你要怎麼辦？', ch:[
+{t:'💸 跟進打折，搶回客人', c:2,r:8,p:12, fb:'<b>價格競爭</b>能快速拉客，但利潤會被壓縮，要小心不能長期打價格戰。'},
+{t:'🤝 推出獨家聯名商品', c:22,r:6,p:8, fb:'這是典型的<b>差異化策略</b>！做出別人沒有的東西，就不用比價格。'},
+{t:'🎁 強化會員集點制度', c:6,r:20,p:8, fb:'經營<b>顧客關係（CRM）</b>能讓客人一再回流，比一直找新客人更省錢！'}]},
+{say:'😵 週末客人暴增，人手完全不夠！你的決定是？', ch:[
+{t:'🧑‍🤝‍🧑 緊急聘請兼職人員', c:4,r:15,p:6, fb:'<b>人力資源管理</b>：彈性用人能應付尖峰，但訓練品質也要顧到。'},
+{t:'📱 推出線上預約＋排隊系統', c:18,r:8,p:8, fb:'用科技優化<b>營運流程</b>，也是創新！很多成功品牌都這樣做。'},
+{t:'⭐ 推出「加價優先服務」', c:4,r:2,p:20, fb:'這是<b>差別定價</b>策略，能提高營收，但要注意客人的感受。'}]},
+{say:'🔥 一隻網紅毛孩來店打卡，你的店一夜爆紅！接下來？', ch:[
+{t:'🎪 馬上辦限定快閃活動', c:20,r:5,p:10, fb:'抓住話題熱度做<b>事件行銷</b>，正是品牌曝光的好時機！'},
+{t:'💬 用心回覆每一則留言', c:5,r:20,p:5, fb:'<b>社群經營</b>能把一次性的流量，變成長期的粉絲。'},
+{t:'🛒 趕快推出爆款商品搶賣', c:6,r:2,p:22, fb:'掌握<b>需求預測</b>與庫存，才能把熱潮轉成真正的營收。'}]},
+{say:'💰 你有 10 萬元預算，只能做一件事，你選？', ch:[
+{t:'📸 打造網美拍照區', c:18,r:6,p:6, fb:'體驗型消費＋<b>品牌形象</b>，可以帶動自然的社群擴散。'},
+{t:'🎓 員工訓練與專業證照', c:4,r:20,p:6, fb:'<b>專業服務品質</b>是長期競爭力，也是口碑的來源。'},
+{t:'📦 導入進銷存管理系統', c:6,r:4,p:20, fb:'精準的<b>成本控制與庫存管理</b>，是店面能長久賺錢的關鍵。'}]}
+];
+let ei=0;
+function initStage3(){ ei=0; S.s3={c:0,r:0,p:0}; renderEvent(); }
+function renderEvent(){
+  const e=EVENTS[ei];
+  $('dots3').innerHTML=EVENTS.map((_,i)=>`<i class="${i<=ei?'on':''}"></i>`).join('');
+  $('say3').textContent=e.say;
+  $('fb3').style.display='none'; $('btnNext3').style.display='none';
+  const box=$('choices3'); box.innerHTML='';
+  e.ch.forEach(ch=>{
+    const b=document.createElement('button'); b.className='btn ghost'; b.style.fontSize='16px'; b.style.textAlign='left'; b.textContent=ch.t;
+    b.onclick=()=>{
+      S.s3.c+=ch.c; S.s3.r+=ch.r; S.s3.p+=ch.p; beep(760,.15,'triangle');
+      box.querySelectorAll('button').forEach(x=>x.disabled=true);
+      b.style.background='var(--yellow)';
+      $('fb3').innerHTML='👍 '+ch.fb; $('fb3').style.display='block';
+      $('btnNext3').style.display='block';
+      $('btnNext3').textContent = ei<EVENTS.length-1 ? '繼續 ➜' : '🏁 看我的店長評價！';
+    };
+    box.appendChild(b);
+  });
+}
+$('btnNext3').onclick=()=>{ ei++; ei<EVENTS.length?renderEvent():showResult(); };
+
+/* ---------- 結果 ---------- */
+const TYPES={
+all:{e:'👑',t:'全能寵物 CEO',d:'創意、口碑、獲利你都很強！你天生就是當老闆的料，企管系正是你施展才華的舞台。'},
+c:{e:'🎨',t:'創意行銷鬼才',d:'你的點子超多，很會創造話題！適合往品牌行銷、企劃與創業的方向發展。'},
+r:{e:'💖',t:'暖心口碑店長',d:'你很重視顧客的感受，客人都會愛上你的店！適合服務管理與連鎖經營。'},
+p:{e:'📈',t:'精算獲利大亨',d:'你對數字與成本很敏銳，能把生意經營得又穩又賺錢！適合財務與經營管理。'}
+};
+function showResult(){
+  const C=Math.min(100,Math.round(S.c1*.5+S.s3.c*.5*100/80));
+  const R=Math.min(100,Math.round(S.r2*.5+S.s3.r*.5*100/80));
+  const P=Math.min(100,Math.round(S.p2*.5+S.s3.p*.5*100/80));
+  const min=Math.min(C,R,P), max=Math.max(C,R,P);
+  const key = min>=60 ? 'all' : (max===C?'c':max===R?'r':'p');
+  const avg=(C+R+P)/3, stars=Math.max(1,Math.min(5,Math.round(avg/20)));
+  S.result={key,C,R,P,stars};
+  const T=TYPES[key];
+  $('rEmoji').textContent=T.e; $('rTitle').textContent=T.t; $('rDesc').textContent=T.d;
+  $('rStars').textContent='★'.repeat(stars)+'☆'.repeat(5-stars);
+  $('rShop').textContent=`🏪 ${S.shopName}　店長：${S.pet} ${S.nick}`;
+  $('vC').textContent=C; $('vR').textContent=R; $('vP').textContent=P;
+  ['bC','bR','bP'].forEach(id=>$(id).style.width='0');
+  show('s-result');
+  setTimeout(()=>{ $('bC').style.width=C+'%'; $('bR').style.width=R+'%'; $('bP').style.width=P+'%'; },200);
+  confetti(40); beep(660,.15); setTimeout(()=>beep(880,.15),150); setTimeout(()=>beep(1100,.3),300);
+}
+$('btnReplay1').onclick=resetAll;
+$('btnReplayAll').onclick=resetAll;
+$('btnBackResult').onclick=()=>show('s-result');
+function resetAll(){ clearInterval(G2.timer); G2.timer=null; G2.run=false; $('form').reset(); $('formErr').textContent=''; show('s-start'); }
+
+/* ---------- 表單 ---------- */
+const INTERESTS=['寵物創業與開店','行銷企劃與品牌','連鎖經營與服務管理','電商與直播銷售','還在探索中'];
+$('interests').innerHTML=INTERESTS.map(t=>`<label class="chk"><input type="checkbox" name="int" value="${t}"><span>${t}</span></label>`).join('');
+$('btnToForm').onclick=()=>{ show('s-form'); };
+
+function genCode(){
+  const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s='';
+  for(let i=0;i<4;i++) s+=c[Math.floor(Math.random()*c.length)];
+  return 'LTU-'+s;
+}
+function checkForm(){
+  if(!$('fName').value.trim()) return '請填寫姓名或暱稱';
+  if(!$('fSchool').value.trim()) return '請填寫就讀學校';
+  if(!$('fGrade').value) return '請選擇年級';
+  if(!$('fContact').value.trim()) return '請填寫手機號碼或 LINE ID';
+  if(!$('fConsent').checked) return '請勾選同意個資使用說明';
+  return '';
+}
+let sending=false;
+$('form').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  if(sending) return;
+  const msg=checkForm(); $('formErr').textContent=msg;
+  if(msg){ beep(220,.2,'sawtooth'); return; }
+  sending=true;
+  const btn=$('btnSubmit'); btn.disabled=true; btn.textContent='送出中…';
+  const code=genCode();
+  const payload={
+    time:new Date().toLocaleString('zh-TW',{hour12:false}),
+    name:$('fName').value.trim(), school:$('fSchool').value.trim(), grade:$('fGrade').value,
+    contact:$('fContact').value.trim(),
+    interests:[...document.querySelectorAll('input[name=int]:checked')].map(x=>x.value),
+    shopName:S.shopName, type:TYPES[S.result.key].t, scores:`創意${S.result.C}/口碑${S.result.R}/獲利${S.result.P}`,
+    code, consent:true
+  };
+  try{
+    if(CONFIG.ENDPOINT){
+      await fetch(CONFIG.ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)});
+    }
+  }catch(e){ console.warn('送出失敗，已暫存在本機', e); }
+  try{
+    const old=JSON.parse(localStorage.getItem('ltu_leads')||'[]'); old.push(payload);
+    localStorage.setItem('ltu_leads',JSON.stringify(old));
+  }catch(e){}
+  const T=TYPES[S.result.key];
+  $('codeBox').textContent=code;
+  $('doneInfo').innerHTML=`🏪 <b>${esc(S.shopName)}</b><br>
+${T.e} ${T.t}　${'★'.repeat(S.result.stars)}<br>
+👤 ${esc(payload.name)}　🏫 ${esc(payload.school)} ${esc(payload.grade)}<br><br>
+🐾 想了解更多，歡迎到攤位找${esc(CONFIG.SCHOOL)}${esc(CONFIG.DEPT)}的學長姐聊聊！`;
+  btn.disabled=false; btn.textContent='✅ 送出並領取兌換碼'; sending=false;
+  show('s-done'); confetti(50); beep(1000,.3);
+});
+
+/* ---------- 測試用（不影響遊戲） ---------- */
+window.__game={S,G2,tick2,serve,startStage2,end2};
+</script>
+</body>
+</html>
