@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f5fbf">
+<title>晶片誕生記｜嶺東科技大學</title>
+<meta name="description" content="一粒沙怎麼變成晶片？把 10 道半導體製程排對順序，挑戰通關！嶺東科技大學招生互動遊戲。">
+<meta property="og:title" content="🔬 晶片誕生記｜你能把 10 道製程排對嗎？">
+<meta property="og:description" content="從沙子到晶片，把半導體製程排出正確順序，全對通關領兌換碼！">
+<link rel="icon" href="../assets/logo.png">
+<style>
+:root{--blue:#1f5fbf;--dblue:#163f80;--cyan:#22b8cf;--ink:#1c2a44;--muted:#4f5f7a;--line:#d3e0f5;--ok:#1f9d63;--bad:#d64545;--gold:#f2b632}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:18px;
+background:#eef4ff;background-image:linear-gradient(#dfe9fb 1px,transparent 1px),linear-gradient(90deg,#dfe9fb 1px,transparent 1px);background-size:26px 26px}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+button:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#ffffffe6;border-bottom:2px solid var(--line)}
+header b{font-size:18px}header span{font-size:15px;color:var(--muted)}
+.wrap{max-width:980px;margin:auto;padding:20px 16px 40px}
+.hidden{display:none!important}
+.pill{display:inline-block;background:#dde9ff;color:var(--dblue);border-radius:99px;padding:7px 15px;font-weight:800;font-size:16px}
+.card{background:#fff;border:2px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 7px 0 #d6e2f6}
+.primary{border:0;background:var(--blue);color:#fff;padding:17px 28px;border-radius:20px;box-shadow:0 7px 0 var(--dblue);font-size:22px;font-weight:900;min-height:62px}
+.primary:active{transform:translateY(4px);box-shadow:0 3px 0 var(--dblue)}
+.secondary{border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 18px;font-weight:800;min-height:46px}
+/* 首頁 */
+.hero{text-align:center}
+h1{font-size:clamp(38px,7vw,62px);line-height:1.15;margin:16px 0 10px;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--blue)}
+.sub{font-size:20px;line-height:1.7;color:var(--muted);max-width:620px;margin:8px auto}
+.journey{display:flex;justify-content:center;align-items:center;gap:8px;font-size:52px;margin:22px 0 10px;flex-wrap:wrap}
+.journey i{font-style:normal;font-size:26px;color:#9db3d8}
+.rules{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.rules span{background:#fff;border-radius:16px;padding:11px 16px;font-weight:800;font-size:17px;border:2px solid var(--line)}
+.hint{font-size:17px;color:var(--muted);line-height:1.65}
+/* 遊戲 */
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.stats{font-weight:800;color:var(--dblue);font-size:17px}
+.progress{height:12px;background:#d8e3f7;border-radius:20px;overflow:hidden;margin-bottom:14px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .3s}
+.ask{text-align:center;margin:6px 0 14px}
+.ask h2{font-size:clamp(26px,4.5vw,36px);margin:6px 0}
+.ask p{margin:0;font-size:18px;color:var(--muted)}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.panel h3{margin:0 0 10px;font-size:19px}
+.slots{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.slot{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border-radius:16px;border:2px dashed #b9cbe8;background:#f7faff;font-size:17px}
+.slot .n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#dde9ff;color:var(--dblue)}
+.slot .t{color:#9aabc6;font-weight:700}
+.slot.done{border:2px solid #bfe6d1;background:#ecfaf2}
+.slot.done .n{background:var(--ok);color:#fff}
+.slot.done .t{color:var(--ink)}
+.slot.now{border:3px solid var(--blue);background:#fff;box-shadow:0 0 0 4px #1f5fbf22;animation:glow 1.2s ease-in-out infinite}
+.slot.now .n{background:var(--blue);color:#fff}
+.slot.now .t{color:var(--blue)}
+@keyframes glow{50%{box-shadow:0 0 0 8px #1f5fbf11}}
+.pool{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.step{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:104px;padding:12px 8px;border-radius:20px;border:2px solid var(--line);background:#fff;box-shadow:0 5px 0 #d6e2f6;font-weight:800;font-size:18px;line-height:1.3;transition:transform .12s,border-color .12s}
+.step .ic{font-size:36px;line-height:1}
+.step:hover{transform:translateY(-3px);border-color:#8fb0e6}
+.step:active{transform:translateY(3px);box-shadow:0 2px 0 #d6e2f6}
+.step.used{display:none}
+.step.bad{animation:shake .4s;border-color:var(--bad);background:#fff0f0}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+/* 提示框 */
+.toast{position:fixed;left:50%;top:10px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:12px 20px;border-radius:16px;font-weight:800;font-size:17px;box-shadow:0 6px 20px #0003;max-width:calc(100% - 32px);text-align:center;z-index:50;animation:up .25s ease}
+@keyframes up{from{opacity:0;transform:translate(-50%,-10px)}}
+.modal{position:fixed;inset:0;background:#0e1a3399;display:grid;place-items:center;padding:16px;z-index:60}
+.modal .card{max-width:480px;width:100%;text-align:center}
+.modal h2{margin:6px 0 10px;font-size:28px}
+.modal .big{font-size:60px}
+.explain{text-align:left;background:#f3f7ff;border-radius:16px;padding:14px 16px;margin:12px 0;font-size:17px;line-height:1.7}
+.explain b{color:var(--dblue)}
+/* 結果 */
+.result{text-align:center}
+.result .medal{font-size:84px}
+.result h2{font-size:clamp(30px,6vw,46px);margin:8px 0}
+.scorebox{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.scorebox div{background:#f3f7ff;border-radius:16px;padding:10px 18px;font-weight:800}
+.scorebox b{display:block;font-size:30px;color:var(--blue)}
+.flow{list-style:none;padding:0;margin:16px 0;text-align:left;display:grid;gap:10px}
+.flow li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;background:#f7faff;border-radius:16px;padding:12px}
+.flow .ic{font-size:30px;text-align:center}
+.flow b{font-size:18px}
+.flow p{margin:4px 0 0;font-size:16px;line-height:1.65;color:var(--muted)}
+.phase{font-size:13px;font-weight:800;color:#fff;background:var(--cyan);border-radius:99px;padding:1px 9px;margin-left:6px;vertical-align:2px}
+.phase.back{background:#7a5af5}
+.prize{background:#fff6d8;border-radius:18px;padding:16px;margin:16px 0;text-align:left;line-height:1.7}
+.buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.section{margin-top:20px;text-align:left}
+.section h3{margin:0 0 8px;font-size:22px}
+.section p{font-size:18px;line-height:1.7;margin:6px 0}
+footer{text-align:center;font-size:15px;color:#5d6b84;line-height:1.8;padding:18px}
+footer a{color:inherit;font-weight:700}
+@media(max-width:720px){
+  .board{grid-template-columns:1fr;gap:16px}
+  .slots{grid-template-columns:repeat(5,1fr);gap:6px}
+  .slot{flex-direction:column;justify-content:center;gap:2px;min-height:66px;padding:5px 2px;font-size:13px;text-align:center;line-height:1.2}
+  .slot .n{width:24px;height:24px;font-size:13px}
+  .slot .t{word-break:keep-all}
+  .slot.now .t{font-size:0}.slot.now .t::after{content:'選';font-size:13px}
+  .step{min-height:92px;font-size:17px}
+  .card{padding:18px}
+  header span{display:none}
+  .journey{font-size:40px;gap:4px}.journey i{font-size:20px}
+  .primary{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>🔬 嶺東科技大學・商管學院</b><span>半導體產業，需要懂科技也懂管理的人</span></header>
+<main class="wrap" id="app"></main>
+<footer>招生攤位互動學習｜製程步驟為教學簡化版，實際產線步驟更多、會重複多次。<br><a href="../">🎮 更多企管系互動遊戲</a></footer>
+
+<script src="../assets/ltu-data.js"></script>
+<script src="../world-money/sound.js?v=1"></script>
+<script>
+/* ========= 請依實際情況修改 ========= */
+const CONFIG = {
+  SCHOOL: '嶺東科技大學',
+  PROGRAM: '半導體學程'   // ← 請改成正式學程名稱
+};
+/* 10 道製程（教學簡化版）：順序就是正確答案，請老師審閱文字 */
+const STEPS = [
+  { ic:'🏖️', name:'矽砂純化', phase:'材料',
+    text:'從石英砂（二氧化矽）提煉出純度極高的多晶矽，晶片用的矽純度要達 99.999999999%（11 個 9）。' },
+  { ic:'🔥', name:'拉晶長晶', phase:'材料',
+    text:'把多晶矽在高溫中熔化，用晶種慢慢旋轉拉起，長成一整根圓柱形的「單晶矽晶棒」。' },
+  { ic:'🔪', name:'切片拋光', phase:'材料',
+    text:'把晶棒切成薄片，再研磨、拋光到像鏡子一樣平滑，就是一片片的「晶圓」。' },
+  { ic:'🌫️', name:'氧化', phase:'前段',
+    text:'在高溫爐管中讓晶圓表面長出一層二氧化矽薄膜，當作保護層與絕緣層。' },
+  { ic:'🧴', name:'塗佈光阻', phase:'前段',
+    text:'在晶圓上均勻塗上一層對光敏感的「光阻」，就像相機底片，準備把電路圖案印上去。' },
+  { ic:'💡', name:'曝光顯影', phase:'前段',
+    text:'用光透過「光罩」把電路圖案照到光阻上，再用顯影液洗出圖案，這一步也叫「微影」。' },
+  { ic:'⚗️', name:'蝕刻', phase:'前段',
+    text:'把沒有光阻保護的部分去除，在晶圓上刻出電路的形狀，之後再把剩下的光阻清掉。' },
+  { ic:'⚛️', name:'離子佈植', phase:'前段',
+    text:'把硼、磷等離子打進矽裡，改變矽的導電特性，做出電晶體的開關結構。' },
+  { ic:'🔗', name:'金屬導線', phase:'前段',
+    text:'沉積銅等金屬，把數十億個電晶體連接起來，形成多層的電路線路。' },
+  { ic:'📦', name:'測試封裝', phase:'後段',
+    text:'先測試晶圓上每顆晶片，再切割成一顆顆晶粒，裝進外殼並接上接腳，最後測試合格才出貨。' }
+];
+/* =================================== */
+
+const app = document.getElementById('app');
+const snd = k => { try { window.GameSound && GameSound.play(k); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let order = [], filled = 0, resets = 0, wrongs = 0, t0 = 0, busy = false;
+
+function home() {
+  app.innerHTML = `<section class="hero">
+    <span class="pill">半導體 × 製程 × 商管挑戰</span>
+    <h1>晶片<em>誕生記</em></h1>
+    <p class="sub">手機、電腦、AI 都少不了晶片，<br>但一粒沙子要怎麼變成晶片呢？</p>
+    <div class="journey">🏖️<i>➜</i>💿<i>➜</i>🔬<i>➜</i>📱</div>
+    <p class="sub"><b>把 10 道製程排出正確順序</b>，選錯就要從頭再來，<br>10 步全對就通關！</p>
+    <div class="rules"><span>🔢 10 道製程</span><span>👆 依序點選</span><span>🔁 選錯重來</span><span>🏆 全對通關</span></div>
+    <button class="primary" onclick="start()">開始製造晶片 🔬</button>
+    <p class="hint">免登入・沒有時間限制・選錯會告訴你正確答案</p>
+  </section>`;
+}
+
+function start() {
+  snd('start');
+  resets = 0; wrongs = 0; t0 = Date.now();
+  if (window.LTU) LTU.track('chip-flow', 'start');
+  newRound();
+}
+
+function newRound() {
+  order = shuffle(STEPS.map((_, i) => i)); filled = 0; busy = false;
+  render(); window.scrollTo(0, 0);
+}
+
+function render() {
+  app.innerHTML = `<div class="topline"><span class="pill">第 ${filled < 10 ? filled + 1 : 10} / 10 步</span>
+      <span class="stats">🔁 重來 ${resets} 次</span>
+      <button class="secondary" onclick="home()">回首頁</button></div>
+    <div class="progress"><div style="width:${filled * 10}%"></div></div>
+    <div class="ask"><h2 id="ask">第 ${filled + 1} 步是什麼？</h2><p>從下方選出這一步的製程，點一下就會放進去。</p></div>
+    <div class="board">
+      <div class="panel slotsP"><h3>🏭 晶片生產線</h3><ol class="slots" id="slots"></ol></div>
+      <div class="panel"><h3>🧩 製程卡片</h3><div class="pool" id="pool"></div></div>
+    </div>`;
+  document.getElementById('pool').innerHTML = order.map(i =>
+    `<button class="step" data-i="${i}" onclick="pick(${i},this)"><span class="ic">${STEPS[i].ic}</span>${esc(STEPS[i].name)}</button>`).join('');
+  drawSlots();
+}
+
+function drawSlots() {
+  document.getElementById('slots').innerHTML = STEPS.map((s, i) => {
+    const cls = i < filled ? 'done' : i === filled ? 'now' : '';
+    const t = i < filled ? `${s.ic} ${esc(s.name)}` : i === filled ? '← 選這一步' : '？';
+    return `<li class="slot ${cls}"><span class="n">${i + 1}</span><span class="t">${t}</span></li>`;
+  }).join('');
+  document.querySelector('.progress div').style.width = filled * 10 + '%';
+  document.querySelector('.topline .pill').textContent = `第 ${Math.min(filled + 1, 10)} / 10 步`;
+  const ask = document.getElementById('ask'); if (ask) ask.textContent = `第 ${filled + 1} 步是什麼？`;
+}
+
+function pick(i, btn) {
+  if (busy) return;
+  if (i === filled) {
+    snd('correct');
+    btn.classList.add('used');
+    filled++;
+    drawSlots();
+    toast(`✅ 第 ${filled} 步：${STEPS[i].name}`);
+    if (filled === 10) { busy = true; setTimeout(win, 700); }
+    return;
+  }
+  busy = true; wrongs++; snd('wrong');
+  btn.classList.add('bad');
+  setTimeout(() => wrong(i), 450);
+}
+
+function wrong(i) {
+  const right = STEPS[filled], picked = STEPS[i];
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="card" role="dialog" aria-modal="true">
+      <div class="big">💥</div><h2>選錯了，要重來！</h2>
+      <div class="explain">第 ${filled + 1} 步應該是 <b>${right.ic} ${esc(right.name)}</b><br>${esc(right.text)}</div>
+      <div class="explain">你選的 <b>${picked.ic} ${esc(picked.name)}</b> 是第 ${i + 1} 步。</div>
+      <p class="hint">記住順序，再挑戰一次！</p>
+      <button class="primary" id="again">從第 1 步重新開始 🔁</button></div>`;
+  document.body.appendChild(m);
+  const b = m.querySelector('#again'); b.focus();
+  b.onclick = () => { m.remove(); resets++; newRound(); };
+}
+
+function toast(msg) {
+  document.querySelectorAll('.toast').forEach(t => t.remove());
+  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 1400);
+}
+
+function win() {
+  snd('win');
+  const sec = Math.round((Date.now() - t0) / 1000);
+  const time = sec >= 60 ? `${Math.floor(sec / 60)} 分 ${sec % 60} 秒` : `${sec} 秒`;
+  const title = resets === 0 ? '製程大師' : resets <= 2 ? '晶圓廠工程師' : '堅持到底的製程新秀';
+  if (window.LTU) LTU.track('chip-flow', 'finish', { score: 100, result: title, cleared: true, resets, wrongs, seconds: sec });
+  app.innerHTML = `<section class="result card">
+      <div class="medal">🏆</div><span class="pill">10 道製程全對・恭喜通關</span>
+      <h2>${title}！</h2>
+      <div class="scorebox"><div><b>${resets}</b>重來次數</div><div><b>${time}</b>花費時間</div></div>
+      <div class="prize"><b>🎁 通關獎勵</b><br>在下方留下資料就能拿到兌換碼，請出示給攤位老師領獎。獎品內容與數量依現場公告。</div>
+      <div class="buttons"><button class="primary" onclick="start()">再挑戰一次</button><button class="secondary" onclick="home()">回首頁</button></div>
+    </section>
+    <section class="card section"><h3>📮 留下資料，領取兌換碼</h3>
+      <p class="hint">留下聯絡方式，我們會提供${esc(CONFIG.PROGRAM)}與招生資訊給你。</p><div id="lead"></div></section>
+    <section class="card section">
+      <h3 style="margin-top:0">🔬 一粒沙變成晶片的旅程</h3>
+      <ol class="flow">${STEPS.map((s, i) => `<li><span class="ic">${s.ic}</span><div><b>${i + 1}. ${esc(s.name)}</b><span class="phase${s.phase === '後段' ? ' back' : ''}">${s.phase}</span><p>${esc(s.text)}</p></div></li>`).join('')}</ol>
+      <p class="hint" style="text-align:left">實際產線中，塗佈光阻到蝕刻、離子佈植這些步驟會重複幾十次，一層一層把電路疊上去，一顆先進晶片可能要上千道工序、花好幾個月才完成。</p>
+    </section>
+    <section class="card section"><h3>為什麼商管學院要學半導體？</h3>
+      <p>臺灣是全球半導體重鎮，從晶圓製造到封裝測試都有世界級企業。產業除了需要工程師，也需要懂<b>生產管理、供應鏈、品質管理、國際貿易與財務</b>的人才。</p>
+      <p>嶺東${esc(CONFIG.PROGRAM)}讓你同時看懂製程與產業，成為科技業需要的跨領域管理人才。</p></section>`;
+  if (window.LTU) LTU.leadForm(document.getElementById('lead'), { game: 'chip-flow', result: `${title}（重來 ${resets} 次，${time}）`, codePrefix: 'LTU' });
+  window.scrollTo(0, 0);
+}
+
+home();
+</script>
+</body>
+</html>
