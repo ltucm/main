@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b5c8a">
+<title>貨櫃船航線大挑戰｜嶺東科技大學</title>
+<meta name="description" content="從台灣把貨送到全世界，貨櫃船會經過哪些港口？把沿途港口依序排對！嶺東科技大學商管學院招生互動遊戲。">
+<meta property="og:title" content="🚢 貨櫃船航線大挑戰｜你知道貨要經過哪些港口嗎？">
+<meta property="og:description" content="每局 3 條真實航線，把沿途港口依序排好，3 題全對通關領兌換碼！">
+<link rel="icon" href="../assets/logo.png">
+<style>
+:root{--sea:#0b5c8a;--dsea:#073f60;--teal:#16a3b5;--ink:#132a3a;--muted:#4c6474;--line:#cfe3ee;--ok:#1f9d63;--bad:#d64545;--gold:#f2b632;--sand:#fff6dc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:18px;
+background:#e8f5fb;background-image:radial-gradient(circle at 20% 10%,#ffffff 0,transparent 40%),repeating-linear-gradient(170deg,#e3f2fa 0 18px,#ebf7fc 18px 36px)}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+button:focus-visible,a:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#ffffffe6;border-bottom:2px solid var(--line)}
+header b{font-size:18px}header span{font-size:15px;color:var(--muted)}
+.wrap{max-width:980px;margin:auto;padding:20px 16px 40px}
+.hidden{display:none!important}
+.pill{display:inline-block;background:#d8eef8;color:var(--dsea);border-radius:99px;padding:7px 15px;font-weight:800;font-size:16px}
+.card{background:#fff;border:2px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 7px 0 #cfe3ee}
+.primary{border:0;background:var(--sea);color:#fff;padding:17px 28px;border-radius:20px;box-shadow:0 7px 0 var(--dsea);font-size:22px;font-weight:900;min-height:62px}
+.primary:active{transform:translateY(4px);box-shadow:0 3px 0 var(--dsea)}
+.secondary{border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 18px;font-weight:800;min-height:46px}
+/* 首頁 */
+.hero{text-align:center}
+h1{font-size:clamp(36px,7vw,60px);line-height:1.15;margin:16px 0 10px;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--sea)}
+.sub{font-size:20px;line-height:1.7;color:var(--muted);max-width:640px;margin:8px auto}
+.journey{display:flex;justify-content:center;align-items:center;gap:8px;font-size:48px;margin:22px 0 10px;flex-wrap:wrap}
+.journey i{font-style:normal;font-size:24px;color:#8fb7cc}
+.rules{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.rules span{background:#fff;border-radius:16px;padding:11px 16px;font-weight:800;font-size:17px;border:2px solid var(--line)}
+.hint{font-size:17px;color:var(--muted);line-height:1.65}
+/* 遊戲 */
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.stats{font-weight:800;color:var(--dsea);font-size:17px}
+.progress{height:12px;background:#d3e7f1;border-radius:20px;overflow:hidden;margin-bottom:14px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--teal),var(--sea));transition:width .3s}
+.ask{text-align:center;margin:6px 0 14px}
+.ask .trip{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;font-size:clamp(22px,4vw,32px);font-weight:900;margin:6px 0}
+.ask .trip i{font-style:normal;color:var(--teal)}
+.ask .region{display:inline-block;font-size:15px;font-weight:800;color:#fff;background:var(--teal);border-radius:99px;padding:2px 12px}
+.ask p{margin:6px 0 0;font-size:17px;color:var(--muted)}
+.board{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+.panel h3{margin:0 0 10px;font-size:19px}
+.slots{list-style:none;margin:0;padding:0;display:grid;gap:8px;position:relative}
+.slots li{display:block;position:relative}
+.slots li:not(:last-child)::after{content:'';position:absolute;left:27px;bottom:-9px;height:10px;border-left:3px dotted #8fb7cc}
+.slot{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:54px;padding:8px 12px;border-radius:16px;border:2px dashed #a9cadb;background:#f6fbfe;font-size:17px;cursor:pointer}
+.slot .n{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:#d8eef8;color:var(--dsea);font-size:15px}
+.slot .t{color:#93acbb;font-weight:700}
+.slot .t small{display:block;font-size:13px;font-weight:600;color:var(--muted)}
+.slot.origin{border:2px solid var(--sea);background:#eaf6fc;cursor:default}
+.slot.origin .n{background:var(--sea);color:#fff;font-size:18px}
+.slot.origin .t{color:var(--ink)}
+.slot.done{border:2px solid #bfe6d1;background:#ecfaf2}
+.slot.done .n{background:var(--ok);color:#fff}
+.slot.done .t{color:var(--ink)}
+.slot.now{border:3px solid var(--sea);background:#fff;box-shadow:0 0 0 4px #0b5c8a22;animation:glow 1.2s ease-in-out infinite}
+.slot.now .n{background:var(--sea);color:#fff}
+.slot.now .t{color:var(--sea)}
+.slot .end{margin-left:auto;font-size:13px;font-weight:800;color:#a06a00;background:var(--sand);border-radius:99px;padding:2px 8px;flex:none}
+@keyframes glow{50%{box-shadow:0 0 0 8px #0b5c8a11}}
+.pool{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(min-width:900px){.pool{grid-template-columns:repeat(3,1fr)}}
+.port{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;min-height:118px;padding:10px 8px;border-radius:20px;border:2px solid var(--line);background:#fff;box-shadow:0 5px 0 #cfe3ee;font-weight:800;line-height:1.3;transition:transform .12s,border-color .12s}
+.port .fl{font-size:32px;line-height:1}
+.port .nm{font-size:18px}
+.port .ct{font-size:13px;font-weight:800;color:var(--teal)}
+.port .tip{font-size:13px;font-weight:600;color:var(--muted);line-height:1.4}
+.port:hover{transform:translateY(-3px);border-color:#7fb3cf}
+.port:active{transform:translateY(3px);box-shadow:0 2px 0 #cfe3ee}
+.port.used{display:none}
+.submit{width:100%;margin-top:14px}
+/* 彈窗 */
+.modal{position:fixed;inset:0;background:#06233899;display:grid;place-items:center;padding:16px;z-index:60;overflow-y:auto}
+.modal .card{max-width:520px;width:100%;text-align:center;max-height:calc(100vh - 32px);overflow-y:auto}
+.modal h2{margin:6px 0 8px;font-size:28px}
+.modal .big{font-size:56px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left;margin:10px 0;font-size:15px}
+.cmp h4{margin:0 0 4px;font-size:15px;color:var(--muted)}
+.cmp ol{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.cmp li{background:#f2f8fb;border-radius:10px;padding:6px 8px}
+.cmp li.x{background:#fff0f0}.cmp li.y{background:#ecfaf2}
+.route{list-style:none;padding:0;margin:12px 0;text-align:left;display:grid;gap:8px}
+.route li{display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:start;background:#f4f9fc;border-radius:14px;padding:10px}
+.route .fl{font-size:28px;text-align:center;line-height:1.2}
+.route b{font-size:17px}
+.route .ct{font-size:13px;font-weight:800;color:var(--teal);margin-left:6px}
+.route p{margin:3px 0 0;font-size:15px;line-height:1.6;color:var(--muted)}
+.route li.o{background:#eaf6fc}
+.note{text-align:left;background:var(--sand);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:16px;line-height:1.7}
+.toast{position:fixed;left:50%;top:10px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:12px 20px;border-radius:16px;font-weight:800;font-size:17px;box-shadow:0 6px 20px #0003;max-width:calc(100% - 32px);text-align:center;z-index:50}
+/* 結果 */
+.result{text-align:center}
+.result .medal{font-size:84px}
+.result h2{font-size:clamp(30px,6vw,46px);margin:8px 0}
+.scorebox{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.scorebox div{background:#f2f8fb;border-radius:16px;padding:10px 18px;font-weight:800}
+.scorebox b{display:block;font-size:30px;color:var(--sea)}
+.prize{background:var(--sand);border-radius:18px;padding:16px;margin:16px 0;text-align:left;line-height:1.7}
+.buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.section{margin-top:20px;text-align:left}
+.section h3{margin:0 0 8px;font-size:22px}
+.section h4{margin:16px 0 4px;font-size:19px}
+.section p{font-size:18px;line-height:1.7;margin:6px 0}
+.chain{font-size:16px;line-height:1.8;color:var(--muted);margin:0}
+.flow{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.flow li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;background:#f4f9fc;border-radius:16px;padding:12px}
+.flow .ic{font-size:30px;text-align:center}
+.flow p{margin:4px 0 0;font-size:16px;line-height:1.65;color:var(--muted)}
+footer{text-align:center;font-size:15px;color:#4f6676;line-height:1.8;padding:18px}
+footer a{color:inherit;font-weight:700}
+@media(max-width:720px){
+  .board{grid-template-columns:1fr;gap:16px}
+  .slot{min-height:48px;padding:6px 10px;font-size:16px}
+  .slot .n{width:28px;height:28px;font-size:14px}
+  .slots li:not(:last-child)::after{left:23px}
+  .port{min-height:104px;padding:8px 6px}.port .fl{font-size:28px}.port .nm{font-size:17px}
+  .card{padding:18px}
+  header span{display:none}
+  .journey{font-size:38px;gap:4px}.journey i{font-size:18px}
+  .primary{width:100%}
+  .cmp{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>🚢 嶺東科技大學・商管學院</b><span>跨境電商，從認識世界的港口開始</span></header>
+<main class="wrap" id="app"></main>
+<footer>招生攤位互動學習｜航線取材自貨櫃航商公告的真實航線並經簡化，實際停靠港會依航商與季節調整。<br><a href="../">🎮 更多商管學院互動遊戲</a></footer>
+
+<script src="../assets/ltu-data.js?v=3"></script>
+<script src="../world-money/sound.js?v=1"></script>
+<script>
+/* ========= 請依實際情況修改 ========= */
+const CONFIG = {
+  SCHOOL: '嶺東科技大學',
+  COLLEGE: '商管學院',
+  DEPT: '國際智慧商務系',
+  ROUNDS: 3,   // 每局題數
+  FIELDS: [    // 結果頁「你會接觸到的領域」，請老師依系上實際課程修改
+    { ic:'🛒', name:'跨境電商', text:'把台灣的好商品放上國際平台，直接賣給海外消費者。' },
+    { ic:'🚢', name:'國際物流與通關', text:'選海運還是空運、走哪條航線、怎麼報關，都會影響成本與到貨時間。' },
+    { ic:'📈', name:'數位行銷與數據分析', text:'用數據了解不同國家的買家，規劃廣告與促銷。' },
+    { ic:'🌏', name:'國際貿易實務', text:'報價、付款、保險與貿易條件，做生意走向世界的基本功。' }
+  ]
+};
+
+/* 港口資料：flag 國旗、country 國家、tip 一句白話說明（卡片與解說都會用到） */
+const PORTS = {
+  kaohsiung:  { name:'高雄港', flag:'🇹🇼', country:'台灣', tip:'台灣最大的貨櫃港，南台灣貨物進出口的大門。' },
+  keelung:    { name:'基隆港', flag:'🇹🇼', country:'台灣', tip:'離台北最近的國際港，北台灣的海上門戶。' },
+  shanghai:   { name:'上海港', flag:'🇨🇳', country:'中國', tip:'全世界貨櫃量最多的港口，長江出海口。' },
+  ningbo:     { name:'寧波舟山港', flag:'🇨🇳', country:'中國', tip:'貨物總吞吐量全球數一數二，緊鄰上海的大港。' },
+  shekou:     { name:'蛇口港（深圳）', flag:'🇨🇳', country:'中國', tip:'深圳的重要貨櫃碼頭，華南工廠貨物從這裡出海。' },
+  hongkong:   { name:'香港港', flag:'🇭🇰', country:'中國香港', tip:'百年國際轉運港，華南貨物轉往世界的樞紐。' },
+  busan:      { name:'釜山港', flag:'🇰🇷', country:'韓國', tip:'韓國第一大港，東北亞貨物前往美洲的轉運中心。' },
+  yokohama:   { name:'橫濱港', flag:'🇯🇵', country:'日本', tip:'東京旁的大港，日本貨物往美洲的出發點之一。' },
+  caimep:     { name:'蓋梅港', flag:'🇻🇳', country:'越南', tip:'越南南部深水港，大型遠洋貨櫃船可以直接停靠。' },
+  hcmc:       { name:'胡志明市港', flag:'🇻🇳', country:'越南', tip:'越南最大城市的港口，南越貨物進出的中心。' },
+  laemchabang:{ name:'林查班港', flag:'🇹🇭', country:'泰國', tip:'泰國最大的貨櫃港，在曼谷東南方的海灣。' },
+  singapore:  { name:'新加坡港', flag:'🇸🇬', country:'新加坡', tip:'麻六甲海峽出口的世界級轉運港，船在這裡加油、轉船。' },
+  portklang:  { name:'巴生港', flag:'🇲🇾', country:'馬來西亞', tip:'馬來西亞最大港，位在麻六甲海峽旁。' },
+  colombo:    { name:'可倫坡港', flag:'🇱🇰', country:'斯里蘭卡', tip:'印度洋中央的轉運港，連接南亞與東西航線。' },
+  nhavasheva: { name:'那瓦舍瓦港（孟買）', flag:'🇮🇳', country:'印度', tip:'印度最大的貨櫃港，在孟買對岸。' },
+  mundra:     { name:'蒙德拉港', flag:'🇮🇳', country:'印度', tip:'印度西北古吉拉特邦的大港，也是印度最大的民營港。' },
+  jebelali:   { name:'傑貝阿里港（杜拜）', flag:'🇦🇪', country:'阿聯', tip:'中東最大的貨櫃港，貨物從這裡轉往整個波斯灣。' },
+  dammam:     { name:'達曼港', flag:'🇸🇦', country:'沙烏地阿拉伯', tip:'沙烏地阿拉伯東岸最大港，面向波斯灣。' },
+  suez:       { name:'蘇伊士運河', flag:'🇪🇬', country:'埃及', tip:'連接紅海與地中海的人工運河，亞洲到歐洲不用繞非洲。', canal:true },
+  piraeus:    { name:'比雷埃夫斯港', flag:'🇬🇷', country:'希臘', tip:'首都雅典的港口，地中海東部最大的轉運港。' },
+  genoa:      { name:'熱那亞港', flag:'🇮🇹', country:'義大利', tip:'義大利最大的港口之一，北義工業區的海上門戶。' },
+  barcelona:  { name:'巴塞隆納港', flag:'🇪🇸', country:'西班牙', tip:'西班牙地中海岸的大港，也是熱門郵輪港。' },
+  southampton:{ name:'南安普敦港', flag:'🇬🇧', country:'英國', tip:'英國南岸的大港，貨櫃船與郵輪都在這裡停靠。' },
+  felixstowe: { name:'費利克斯托港', flag:'🇬🇧', country:'英國', tip:'英國最大的貨櫃港，在英格蘭東岸。' },
+  rotterdam:  { name:'鹿特丹港', flag:'🇳🇱', country:'荷蘭', tip:'歐洲最大的港口，貨物從這裡沿河運進歐洲內陸。' },
+  hamburg:    { name:'漢堡港', flag:'🇩🇪', country:'德國', tip:'德國最大的港口，位在易北河上。' },
+  portlouis:  { name:'路易港', flag:'🇲🇺', country:'模里西斯', tip:'印度洋島國模里西斯的首都港，亞洲與非洲間的轉運站。' },
+  durban:     { name:'德班港', flag:'🇿🇦', country:'南非', tip:'非洲南部最大的貨櫃港，南非進出口的大門。' },
+  santos:     { name:'桑托斯港', flag:'🇧🇷', country:'巴西', tip:'南美洲最大的港口，巴西最大城聖保羅的門戶。' },
+  manzanillo: { name:'曼薩尼約港', flag:'🇲🇽', country:'墨西哥', tip:'墨西哥太平洋岸最大的貨櫃港。' },
+  callao:     { name:'卡亞俄港', flag:'🇵🇪', country:'秘魯', tip:'秘魯首都利馬的港口，秘魯最大港。' },
+  sanantonio: { name:'聖安東尼奧港', flag:'🇨🇱', country:'智利', tip:'智利最大的貨櫃港之一，首都聖地牙哥的門戶。' },
+  panama:     { name:'巴拿馬運河', flag:'🇵🇦', country:'巴拿馬', tip:'連接太平洋與大西洋的運河，亞洲到美東不用繞南美洲。', canal:true },
+  losangeles: { name:'洛杉磯港', flag:'🇺🇸', country:'美國', tip:'美國最大的貨櫃港，亞洲貨物進美國的第一站。' },
+  oakland:    { name:'奧克蘭港', flag:'🇺🇸', country:'美國', tip:'舊金山灣區的貨櫃港，矽谷的海上門戶。' },
+  newyork:    { name:'紐約紐澤西港', flag:'🇺🇸', country:'美國', tip:'美國東岸最大的港口。' },
+  vancouver:  { name:'溫哥華港', flag:'🇨🇦', country:'加拿大', tip:'加拿大最大的港口，面向太平洋。' },
+  melbourne:  { name:'墨爾本港', flag:'🇦🇺', country:'澳洲', tip:'澳洲最大的貨櫃港，在澳洲東南角。' },
+  sydney:     { name:'雪梨港（植物學灣）', flag:'🇦🇺', country:'澳洲', tip:'雪梨的貨櫃碼頭在植物學灣，澳洲第二大貨櫃港。' },
+  brisbane:   { name:'布里斯本港', flag:'🇦🇺', country:'澳洲', tip:'澳洲東北昆士蘭州的主要港口。' }
+};
+
+/* 題庫：每條航線取材自航商公告的真實航線（簡化，只留重要港口）
+   group：同一局不會出現兩題同 group；stops：依序要填的港口（最後一個就是目的地）；decoys：干擾選項（不在這條航線上的真實港口） */
+const ROUTES = [
+  { group:'歐洲', region:'台灣 → 歐洲', from:'kaohsiung', to:'英國南安普敦', stops:['singapore','suez','southampton'],
+    decoys:['panama','losangeles','sydney','santos'],
+    note:'亞洲到歐洲最短的路是穿過麻六甲海峽、經過新加坡，再走紅海與蘇伊士運河進入地中海。2024～2026 年紅海局勢緊張，很多船改繞非洲好望角，多走 1～2 週；現在各航商正陸續回到蘇伊士運河。',
+    src:'參考：MSC Griffin、ONE FE3 亞歐航線' },
+  { group:'歐洲', region:'台灣 → 歐洲', from:'kaohsiung', to:'德國漢堡', stops:['caimep','singapore','suez','rotterdam','hamburg'],
+    decoys:['panama','newyork','brisbane','vancouver'],
+    note:'船從越南南部、新加坡一路往西，過蘇伊士運河後穿越直布羅陀海峽、英吉利海峽，先到歐洲最大港鹿特丹，再往東到漢堡。',
+    src:'參考：ONE FE3 亞歐航線' },
+  { group:'歐洲', region:'台灣 → 地中海', from:'kaohsiung', to:'西班牙巴塞隆納', stops:['singapore','suez','piraeus','genoa','barcelona'],
+    decoys:['panama','losangeles','melbourne','santos'],
+    note:'出了蘇伊士運河就是地中海，船由東往西走：先到希臘的比雷埃夫斯，再到義大利熱那亞，最後到西班牙巴塞隆納。',
+    src:'參考：ONE MD2 亞洲－地中海航線' },
+  { group:'中東南亞', region:'台灣 → 中東', from:'kaohsiung', to:'沙烏地阿拉伯達曼', stops:['singapore','jebelali','dammam'],
+    decoys:['suez','rotterdam','panama','sydney'],
+    note:'到波斯灣不用經過蘇伊士運河！船從新加坡橫越印度洋，穿過荷莫茲海峽後，先到中東最大港杜拜傑貝阿里，再深入波斯灣到沙烏地的達曼。',
+    src:'參考：ONE AG1 亞洲－波斯灣航線' },
+  { group:'中東南亞', region:'東南亞 → 印度', from:'laemchabang', to:'印度蒙德拉', stops:['singapore','nhavasheva','mundra'],
+    decoys:['busan','losangeles','durban','hamburg'],
+    note:'泰國的貨先往南到新加坡，繞過馬來半島進入印度洋，沿印度西岸北上：先到孟買的那瓦舍瓦港，再往北到蒙德拉。',
+    src:'參考：ONE TIG 泰國－印度－波斯灣航線' },
+  { group:'北美', region:'台灣 → 美西', from:'kaohsiung', to:'美國奧克蘭', stops:['keelung','losangeles','oakland'],
+    decoys:['singapore','panama','rotterdam','sydney'],
+    note:'船從高雄出發，先在北台灣的基隆裝貨，再橫越太平洋。到了美國先停最大港洛杉磯，再往北到舊金山灣區的奧克蘭。',
+    src:'參考：ONE PS4 跨太平洋航線' },
+  { group:'北美', region:'台灣 → 美東', from:'kaohsiung', to:'美國紐約', stops:['busan','panama','newyork'],
+    decoys:['sydney','durban','hamburg','nhavasheva'],
+    note:'船先北上到韓國釜山收貨，再橫越太平洋。要到美國東岸，不用繞南美洲，而是穿過巴拿馬運河進入大西洋，再北上到紐約。',
+    src:'參考：ONE EC1 亞洲－美東航線' },
+  { group:'大洋洲', region:'台灣 → 澳洲', from:'kaohsiung', to:'澳洲布里斯本', stops:['melbourne','sydney','brisbane'],
+    decoys:['losangeles','rotterdam','jebelali','santos'],
+    note:'這條航線先直奔澳洲東南角的墨爾本，再沿著東岸一路往北卸貨：雪梨、最後是布里斯本。也有航線反過來繞，航商會依貨量安排順序。',
+    src:'參考：Hapag-Lloyd CAT 中澳台航線' },
+  { group:'非洲', region:'中國 → 非洲', from:'shanghai', to:'南非德班', stops:['singapore','portlouis','durban'],
+    decoys:['suez','panama','rotterdam','sydney'],
+    note:'到南非不用走蘇伊士運河：船從新加坡橫越印度洋，在模里西斯的路易港中途停靠，再到非洲南部最大港德班。',
+    src:'參考：MSC Ingwe 亞洲－南非航線' },
+  { group:'南美', region:'中國 → 南美東岸', from:'shanghai', to:'巴西桑托斯', stops:['hongkong','singapore','santos'],
+    decoys:['losangeles','hamburg','jebelali','newyork'],
+    note:'船從上海南下經香港、新加坡，進入印度洋後繞過非洲南端的好望角，橫越南大西洋到巴西的桑托斯，是很長的一段航程。',
+    src:'參考：Maersk ASAS2 亞洲－南美東岸航線' },
+  { group:'南美', region:'中國 → 南美西岸', from:'shanghai', to:'智利聖安東尼奧', stops:['busan','yokohama','manzanillo','callao','sanantonio'],
+    decoys:['singapore','santos','rotterdam','sydney'],
+    note:'船經韓國釜山、日本橫濱後橫越太平洋，沿美洲西岸一路往南：墨西哥曼薩尼約、秘魯卡亞俄，最後到智利聖安東尼奧。',
+    src:'參考：MSC Andes 亞洲－南美西岸航線' },
+  { group:'亞洲', region:'中國 → 東南亞', from:'shanghai', to:'泰國林查班', stops:['ningbo','hcmc','laemchabang'],
+    decoys:['busan','sydney','colombo','jebelali'],
+    note:'上海出發先到隔壁的寧波舟山港裝貨，再沿著海岸南下到越南胡志明市，最後進入泰國灣到林查班。',
+    src:'參考：ONE CVT 中國－越南－泰國航線' }
+];
+/* =================================== */
+
+const app = document.getElementById('app');
+const snd = k => { try { window.GameSound && GameSound.play(k); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const P = id => PORTS[id];
+let picks = [], qi = 0, route = null, cards = [], slots = [], cur = 0, busy = false, tries = 0, firstTry = 0, retries = 0, t0 = 0;
+
+function home() {
+  app.innerHTML = `<section class="hero">
+    <span class="pill">${esc(CONFIG.DEPT)} × 跨境物流小挑戰</span>
+    <h1>貨櫃船<em>航線大挑戰</em></h1>
+    <p class="sub">跨境電商把商品賣到全世界，大部分都要靠貨櫃船。<br>從台灣出發到英國、美國、巴西……沿途會停靠哪些港口呢？</p>
+    <div class="journey">🇹🇼<i>➜</i>🇸🇬<i>➜</i>🚢<i>➜</i>🇬🇧</div>
+    <p class="sub"><b>每局 ${CONFIG.ROUNDS} 條真實航線</b>，把沿途港口依序填進空格。<br>答錯會告訴你正確航線，看懂了再答一次，${CONFIG.ROUNDS} 題全對就通關！</p>
+    <div class="rules"><span>🌍 ${CONFIG.ROUNDS} 條航線</span><span>👆 點選填入</span><span>💡 答錯有解說</span><span>🏆 全對通關</span></div>
+    <button class="primary" onclick="start()">開船出發 🚢</button>
+    <p class="hint">免登入・沒有時間限制・填錯的格子點一下可以拿回來</p>
+  </section>`;
+}
+
+function pickRoutes() {
+  const used = new Set(), out = [];
+  for (const r of shuffle(ROUTES)) { if (used.has(r.group)) continue; used.add(r.group); out.push(r); if (out.length === CONFIG.ROUNDS) break; }
+  return out;
+}
+
+function start() {
+  snd('start');
+  picks = pickRoutes(); qi = 0; firstTry = 0; retries = 0; t0 = Date.now();
+  if (window.LTU) LTU.track('ship-route', 'start');
+  loadQuestion();
+}
+
+function loadQuestion() { route = picks[qi]; tries = 0; newAttempt(); }
+
+function newAttempt() {
+  cards = shuffle([...route.stops, ...route.decoys]);
+  slots = Array(route.stops.length).fill(null); cur = 0; busy = false;
+  render(); window.scrollTo(0, 0);
+}
+
+const N = () => route.stops.length;
+const filled = () => slots.filter(v => v !== null).length;
+
+function render() {
+  const o = P(route.from), dest = P(route.stops[N() - 1]);
+  app.innerHTML = `<div class="topline"><span class="pill">第 ${qi + 1} / ${picks.length} 題</span>
+      <span class="stats">✅ 一次答對 ${firstTry} 題</span>
+      <button class="secondary" onclick="home()">回首頁</button></div>
+    <div class="progress"><div style="width:${qi / picks.length * 100}%"></div></div>
+    <div class="ask"><span class="region">${esc(route.region)}</span>
+      <div class="trip">${o.flag} ${esc(o.name)} <i>➜ 🚢 ➜</i> ${dest.flag} ${esc(route.to)}</div>
+      <p>這艘貨櫃船沿途依序會停靠哪些港口？點港口卡片填進<b>閃爍的空格</b>，最後一格是目的地。</p></div>
+    <div class="board">
+      <div class="panel"><h3>🗺️ 航線（共 ${N()} 站）</h3><ol class="slots" id="slots"></ol>
+        <button class="primary submit hidden" id="submit" onclick="check()">送出航線 ✅</button></div>
+      <div class="panel"><h3>⚓ 港口卡片</h3><div class="pool" id="pool"></div></div>
+    </div>`;
+  document.getElementById('pool').innerHTML = cards.map(id => {
+    const p = P(id);
+    return `<button class="port" id="c-${id}" onclick="pick('${id}')"><span class="fl">${p.flag}</span><span class="nm">${esc(p.name)}</span><span class="ct">${esc(p.country)}</span><span class="tip">${esc(p.tip)}</span></button>`;
+  }).join('');
+  draw();
+}
+
+function draw() {
+  const f = filled(), full = f === N(), o = P(route.from);
+  const head = `<li><div class="slot origin"><span class="n">⚓</span><span class="t">${o.flag} ${esc(o.name)}<small>出發港</small></span></div></li>`;
+  document.getElementById('slots').innerHTML = head + slots.map((v, i) => {
+    const last = i === N() - 1;
+    const cls = v !== null ? 'done' : (i === cur && !full) ? 'now' : '';
+    const t = v !== null ? `${P(v).flag} ${esc(P(v).name)}<small>${esc(P(v).country)}</small>` : i === cur ? '← 填這格' : '？';
+    const label = v !== null ? `第 ${i + 1} 站：${P(v).name}，點一下拿回` : `第 ${i + 1} 站：空格`;
+    return `<li><button class="slot ${cls}" onclick="slotTap(${i})" aria-label="${esc(label)}"><span class="n">${i + 1}</span><span class="t">${t}</span>${last ? '<span class="end">🏁 目的地</span>' : ''}</button></li>`;
+  }).join('');
+  cards.forEach(id => document.getElementById('c-' + id).classList.toggle('used', slots.includes(id)));
+  const sub = document.getElementById('submit');
+  sub.classList.toggle('hidden', !full);
+  if (full) sub.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function nextEmpty(from) {
+  for (let k = 0; k < N(); k++) { const i = (from + k) % N(); if (slots[i] === null) return i; }
+  return -1;
+}
+function pick(id) {
+  if (busy || slots.includes(id) || filled() === N()) return;
+  slots[cur] = id;
+  const nx = nextEmpty(cur + 1); if (nx >= 0) cur = nx;
+  draw();
+}
+function slotTap(i) {
+  if (busy) return;
+  if (slots[i] !== null) slots[i] = null;
+  cur = i; draw();
+}
+
+function routeList() {
+  const o = P(route.from);
+  return `<ol class="route"><li class="o"><span class="fl">${o.flag}</span><div><b>出發：${esc(o.name)}</b><span class="ct">${esc(o.country)}</span><p>${esc(o.tip)}</p></div></li>` +
+    route.stops.map((id, i) => { const p = P(id); return `<li><span class="fl">${p.flag}</span><div><b>${i + 1}. ${esc(p.name)}</b><span class="ct">${esc(p.country)}</span><p>${esc(p.tip)}</p></div></li>`; }).join('') + '</ol>';
+}
+
+function modal(html, btnText, onNext, after = '') {
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="card" role="dialog" aria-modal="true">${html}<button class="primary" id="mbtn">${btnText}</button>${after}</div>`;
+  document.body.appendChild(m);
+  const b = m.querySelector('#mbtn'); b.focus({ preventScroll: true });
+  b.onclick = () => { m.remove(); onNext(); };
+}
+
+function check() {
+  if (busy || filled() < N()) return;
+  busy = true; tries++;
+  const ok = slots.every((v, i) => v === route.stops[i]);
+  const last = qi === picks.length - 1;
+  if (ok) {
+    snd('correct');
+    if (tries === 1) firstTry++;
+    modal(`<div class="big">${tries === 1 ? '🎉' : '👍'}</div><h2>${tries === 1 ? '一次就答對！' : '這次答對了！'}</h2>
+      <div class="note">💡 ${esc(route.note)}</div>`,
+      last ? '看結果 🏆' : '下一條航線 ➜', () => { if (last) win(); else { qi++; loadQuestion(); } },
+      `<h3 style="margin:18px 0 0;text-align:left">⚓ 沿途港口小百科</h3>${routeList()}<p class="hint" style="text-align:left">${esc(route.src)}</p>`);
+    return;
+  }
+  snd('wrong'); retries++;
+  const right = slots.filter((v, i) => v === route.stops[i]).length;
+  if (window.LTU) LTU.track('ship-route', 'check', { score: Math.round(right / N() * 100), result: `${route.region}：對 ${right}/${N()}`, cleared: false });
+  modal(`<div class="big">🧭</div><h2>航線走錯了！</h2><p class="hint">對了 ${right} / ${N()} 站。看看正確航線，記住後再答一次：</p>
+    <div class="cmp"><div><h4>你的答案</h4><ol>${slots.map((v, i) => `<li class="${v === route.stops[i] ? 'y' : 'x'}">${v === route.stops[i] ? '✅' : '❌'} ${esc(P(v).name)}</li>`).join('')}</ol></div>
+    <div><h4>正確航線</h4><ol>${route.stops.map((id, i) => `<li>${i + 1}. ${esc(P(id).name)}</li>`).join('')}</ol></div></div>
+    <div class="note">💡 ${esc(route.note)}</div>`,
+    '看懂了，再答一次 🔁', newAttempt,
+    `<h3 style="margin:18px 0 0;text-align:left">⚓ 沿途港口小百科</h3>${routeList()}`);
+}
+
+function win() {
+  snd('win');
+  const sec = Math.round((Date.now() - t0) / 1000);
+  const time = sec >= 60 ? `${Math.floor(sec / 60)} 分 ${sec % 60} 秒` : `${sec} 秒`;
+  const n = picks.length;
+  const title = firstTry === n ? '航線規劃大師' : firstTry >= n - 1 ? '全球物流經理' : '認真學習的見習船長';
+  const score = Math.round(firstTry / n * 100);
+  if (window.LTU) LTU.track('ship-route', 'finish', { score, result: title, cleared: true, firstTry, retries, seconds: sec });
+  app.innerHTML = `<section class="result card">
+      <div class="medal">🏆</div><span class="pill">${n} 條航線全部完成</span>
+      <h2>${title}！</h2>
+      <div class="scorebox"><div><b>${firstTry} / ${n}</b>一次答對</div><div><b>${time}</b>花費時間</div></div>
+      <div class="prize"><b>🎁 通關獎勵</b><br>在下方留下資料就能拿到兌換碼，請出示給攤位老師領獎。獎品內容與數量依現場公告。</div>
+      <div class="buttons"><button class="primary" onclick="start()">換 3 條航線再玩</button><button class="secondary" onclick="home()">回首頁</button></div>
+    </section>
+    <section class="card section"><h3>📮 留下資料，領取兌換碼</h3>
+      <p class="hint">留下聯絡方式，我們會提供${esc(CONFIG.COLLEGE)}與招生資訊給你。</p><div id="lead"></div></section>
+    <section class="card section"><h3 style="margin-top:0">🗺️ 你這局走過的航線</h3>
+      ${picks.map(r => `<h4>${P(r.from).flag} ${esc(P(r.from).name)} ➜ ${esc(r.to)}</h4>
+        <p class="chain">${[r.from, ...r.stops].map(id => `${P(id).flag} ${esc(P(id).name)}`).join(' ➜ ')}</p>`).join('')}
+      <p class="hint">航運公司會依貨量、油價、天候與國際局勢調整停靠港，所以同一個目的地可能有好幾種走法。</p></section>
+    <section class="card section"><h3>🎓 ${esc(CONFIG.COLLEGE)}・${esc(CONFIG.DEPT)}</h3>
+      <p>跨境電商不只是把商品放上網路，還要懂得<b>貨怎麼送到全世界</b>：走哪條航線、在哪個港口轉運、要花多少時間和運費。</p>
+      <ol class="flow">${CONFIG.FIELDS.map(c => `<li><span class="ic">${c.ic}</span><div><b>${esc(c.name)}</b><p>${esc(c.text)}</p></div></li>`).join('')}</ol>
+      <p>${esc(CONFIG.SCHOOL)}${esc(CONFIG.COLLEGE)}歡迎對國際商務、電商與物流有興趣的你！</p></section>`;
+  if (window.LTU) LTU.leadForm(document.getElementById('lead'), { game: 'ship-route', result: `${title}（一次答對 ${firstTry}/${n}，${time}）`, codePrefix: 'LTU' });
+  window.scrollTo(0, 0);
+}
+
+home();
+</script>
+</body>
+</html>
