@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>毛孩夢想店長｜嶺東科技大學</title>
-<meta name="description" content="當一日寵物店老闆，看看你有沒有經營天分！嶺東科技大學企業管理系招生互動遊戲。">
+<meta name="description" content="當一日寵物店老闆，看看你有沒有經營天分！嶺東科技大學商管學院招生互動遊戲。">
 <meta property="og:title" content="🐾 毛孩夢想店長｜你有當老闆的天分嗎？">
 <meta property="og:description" content="3 分鐘開一間你的夢想寵物店，完成遊戲領取專屬證書＋小禮物！">
 <link rel="icon" href="../assets/logo.png">
@@ -229,7 +229,7 @@ label{font-weight:700;font-size:14px}
 /* ========= 請依實際情況修改 ========= */
 const CONFIG = {
   SCHOOL: '嶺東科技大學',
-  DEPT: '企業管理系',
+  DEPT: '商管學院',
   PROGRAM: '寵物創意經營學程', // ← 請改成正式名稱
   LOGO: '../assets/logo.png'   // 共用校徽（所有遊戲共用 assets 資料夾）
   // Google 試算表網址統一在 ../assets/ltu-data.js 的 LTU_ENDPOINT 設定
@@ -322,7 +322,7 @@ function finishStage1(){
   const featOk=S.feat===BEST_FEAT[S.shopType], custOk=S.cust===BEST_CUST[S.shopType];
   S.c1=Math.min(100, 55 + (featOk?22:10) + (custOk?18:8) + Math.floor(Math.random()*6));
   let fb=`${t[0]}${t[1]} × ${f[0]}${f[1]} × ${c[0]}${c[1]}<br>`;
-  fb+= featOk ? '✅ 賣點跟店型超搭！這就是企管課會教的<b>「差異化策略」</b>，讓你跟別人不一樣。' : '💡 很有想像力！企管課會教你怎麼用<b>「市場分析」</b>，把點子變成真正能賺錢的生意。';
+  fb+= featOk ? '✅ 賣點跟店型超搭！這就是商管課程會教的<b>「差異化策略」</b>，讓你跟別人不一樣。' : '💡 很有想像力！商管課程會教你怎麼用<b>「市場分析」</b>，把點子變成真正能賺錢的生意。';
   fb+= custOk ? '<br>🎯 目標客群也抓得很準！' : '<br>🧭 換個客群也許會有新藍海喔！';
   $('shopName').textContent=`${t[0]} ${S.shopName}`;
   $('shopDesc').innerHTML=fb;
@@ -401,8 +401,8 @@ function end2(){
   S.miss=G2.miss;
   $('e2a').textContent=G2.served; $('e2b').textContent=G2.coins; $('e2c').textContent=G2.miss;
   $('e2d').innerHTML = G2.miss<=3
-    ? '🌟 客人幾乎都滿意！這就是企管課的<b>「服務管理」與「顧客滿意度」</b>。'
-    : '📚 客人等太久會流失！企管課會教你用<b>「人力排班」與「流程設計」</b>解決這個問題。';
+    ? '🌟 客人幾乎都滿意！這就是商管課程的<b>「服務管理」與「顧客滿意度」</b>。'
+    : '📚 客人等太久會流失！商管課程會教你用<b>「人力排班」與「流程設計」</b>解決這個問題。';
   $('end2').classList.remove('hide'); beep(500,.3);
 }
 $('btnTo3').onclick=()=>{ show('s-s3'); initStage3(); };
@@ -451,7 +451,7 @@ $('btnNext3').onclick=()=>{ ei++; ei<EVENTS.length?renderEvent():showResult(); }
 
 /* ---------- 結果 ---------- */
 const TYPES={
-all:{e:'👑',t:'全能寵物 CEO',d:'創意、口碑、獲利你都很強！你天生就是當老闆的料，企管系正是你施展才華的舞台。'},
+all:{e:'👑',t:'全能寵物 CEO',d:'創意、口碑、獲利你都很強！你天生就是當老闆的料，商管學院正是你施展才華的舞台。'},
 c:{e:'🎨',t:'創意行銷鬼才',d:'你的點子超多，很會創造話題！適合往品牌行銷、企劃與創業的方向發展。'},
 r:{e:'💖',t:'暖心口碑店長',d:'你很重視顧客的感受，客人都會愛上你的店！適合服務管理與連鎖經營。'},
 p:{e:'📈',t:'精算獲利大亨',d:'你對數字與成本很敏銳，能把生意經營得又穩又賺錢！適合財務與經營管理。'}
