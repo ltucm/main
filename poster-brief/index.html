@@ -78,7 +78,8 @@ h1 em{font-style:normal;color:var(--main)}
 .modal .card{max-width:560px;width:100%;text-align:center;max-height:calc(100vh - 28px);overflow-y:auto}
 .modal h2{margin:6px 0 8px;font-size:28px}
 .modal .big{font-size:56px;line-height:1.1}
-.zoom svg{display:block;width:auto;max-width:100%;max-height:calc(100vh - 220px);margin:0 auto 14px;border-radius:14px;box-shadow:0 6px 18px #0003}
+.zoom svg{display:block;width:auto;max-width:100%;max-height:calc(100vh - 200px);margin:0 auto 14px;border-radius:14px;box-shadow:0 6px 18px #0003}
+.znav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}.znav h2{margin:0!important;font-size:24px!important}.znav button{min-width:64px}
 .zoom .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .zoom .row button{flex:1 1 160px}
 .check{list-style:none;padding:0;margin:10px 0;text-align:left;display:grid;gap:6px}
@@ -159,197 +160,292 @@ const CONFIG = {
 
 /* 照片：Unsplash 免費授權照片（Unsplash License，可免費商用）。換照片只要改這裡的代號 */
 const PHOTOS = {
-  sheep:     'photo-1484557985045-edf25e08da73', // 綠色草原上的白色綿羊
-  sheepSnow: 'photo-1647533314117-fbaa85073c52', // 雪地上的羊群
-  mango:     'photo-1623065422902-30a2d299bbe4', // 芒果冰沙與芒果
-  bubbleTea: 'photo-1774979300628-12e379acea7b', // 珍珠奶茶
-  mooncake:  'photo-1782029680974-e07c93389f52', // 月餅與茶壺
-  zongzi:    'photo-1590330813083-fc22d4b6a48c', // 粽子
-  xmas:      'photo-1761295142589-8dc02f83a514', // 聖誕樹與禮物
-  jackDark:  'photo-1633628569245-1a939e025ebb', // 黑暗中的南瓜燈
-  berry:     'photo-1695217682346-c03f0a540806', // 草莓莓果甜點
-  choco:     'photo-1640806354740-d47c98c190ea', // 巧克力杯子蛋糕
-  kitten:    'photo-1560114928-40f1f1eb26a0',   // 草地上的橘色小貓
-  puppy:     'photo-1600804340584-c7db2eacf0bf', // 草地上的黃金獵犬幼犬
-  beach:     'photo-1603477849227-705c424d1d80', // 白天的椰子樹海灘
-  seaNight:  'photo-1536183922588-166604504d5e', // 月光下的海
-  hotCoffee: 'photo-1766747021051-b2d2e8610883', // 冒熱氣的咖啡
-  iced:      'photo-1461023058943-07fcbe16d735', // 冰拿鐵
-  iced2:     'photo-1517701550927-30cf4ba1dba5', // 冰咖啡
-  couple:    'photo-1542557497-4c7b03d0d245',   // 海邊約會晚餐的情侶
-  food:      'photo-1737625774896-54104d4afc22', // 一桌食物（沒有人）
-  run:       'photo-1613936360976-8f35cf0e5461', // 一群人在馬路上跑步
-  bike:      'photo-1517649763962-0c623066013b', // 一群人騎腳踏車
-  cocoa:     'photo-1637572815755-c4b80092dce1', // 加棉花糖的熱可可
-  jack:      'photo-1477516561410-f0b5dd8319e4', // 夜晚發光的南瓜燈
-  squash:    'photo-1508298593117-02b95f83abca'  // 一堆普通南瓜
+  sheep:      'photo-1484557985045-edf25e08da73', // 綠色草原上的白色綿羊
+  sheepSnow:  'photo-1647533314117-fbaa85073c52', // 雪地上的羊群
+  mango:      'photo-1623065422902-30a2d299bbe4', // 芒果冰沙與芒果
+  bubbleTea:  'photo-1774979300628-12e379acea7b', // 珍珠奶茶
+  mooncake:   'photo-1782029680974-e07c93389f52', // 月餅與茶壺
+  zongzi:     'photo-1590330813083-fc22d4b6a48c', // 粽子
+  xmas:       'photo-1761295142589-8dc02f83a514', // 聖誕樹與禮物
+  jackDark:   'photo-1633628569245-1a939e025ebb', // 南瓜燈（萬聖節）
+  berry:      'photo-1695217682346-c03f0a540806', // 草莓莓果甜點
+  choco:      'photo-1640806354740-d47c98c190ea', // 巧克力杯子蛋糕
+  kitten:     'photo-1560114928-40f1f1eb26a0',   // 草地上的橘色小貓
+  puppy:      'photo-1600804340584-c7db2eacf0bf', // 草地上的黃金獵犬幼犬
+  beach:      'photo-1603477849227-705c424d1d80', // 白天的椰子樹海灘
+  seaNight:   'photo-1536183922588-166604504d5e', // 月光下的海
+  hotCoffee:  'photo-1766747021051-b2d2e8610883', // 冒熱氣的咖啡
+  iced:       'photo-1461023058943-07fcbe16d735', // 冰拿鐵
+  iced2:      'photo-1517701550927-30cf4ba1dba5', // 冰咖啡
+  roses:      'photo-1623776025811-fd139155a39b', // 白天盛開的粉紅玫瑰
+  sunflower:  'photo-1597848212624-a19eb35e2651', // 藍天下的向日葵花田
+  run:        'photo-1613936360976-8f35cf0e5461', // 一群人在馬路上跑步
+  bike:       'photo-1517649763962-0c623066013b', // 一群人騎腳踏車
+  cocoa:      'photo-1637572815755-c4b80092dce1', // 加棉花糖的熱可可
+  jack:       'photo-1604227878600-00157ecb7c74', // 木桌上的南瓜燈
+  squash:     'photo-1508298593117-02b95f83abca', // 一堆普通南瓜
+  stationery: 'photo-1456735190827-d1262f71b8a3', // 筆與彩色紙文具
+  icecream:   'photo-1497034825429-c343d7c6a68f', // 草莓冰淇淋甜筒
+  chocoIce:   'photo-1562790879-dfde82829db0',   // 巧克力冰淇淋
+  gym:        'photo-1757924284732-4189190321cf', // 大窗戶明亮健身房
+  watermelon: 'photo-1587049352846-4a222e784d38', // 白桌上的西瓜
+  pizza:      'photo-1688437172390-8788c0ec155a'  // 料多的披薩
 };
-const photoURL = (k, w = 720) => `https://images.unsplash.com/${PHOTOS[k]}?auto=format&fit=crop&w=${w}&h=${Math.round(w * 4 / 3)}&q=70`;
+const photoURL = k => `https://images.unsplash.com/${PHOTOS[k]}?auto=format&fit=crop&w=720&h=480&q=72`;
 
 /* 題庫
    brief：客戶需求原文（<b> 是重點）；points：驗收重點（解說用）
-   base：正確海報；wrong：干擾海報＝正確海報只改一個關鍵細節（set 改設定），why 是錯在哪
-   group：同一局不會出現兩題同 group
-   海報設定：photo 照片、brand 店名、title 標題、sub 副標、band 標題底色、titlePos 標題位置(top/bottom)、badge 貼紙文字、badgeColor 貼紙顏色 */
+   base：正確的 DM。photo 照片、brand 店名、title 標題、sub 標語、badge 貼紙、band 主色、badgeColor 貼紙顏色、
+         rows 品項表（[名稱, 規格, 價格/數值]，最多 3 列）、when 日期列、cta 最下方色條文字
+   wrong：干擾 DM＝正確 DM 只改一個關鍵細節。set 改欄位、row 改某一列（{列號:[...]}，從 0 數）、drop 刪掉某一列；why 是錯在哪
+   group：同一局不會出現兩題同 group */
 const QUESTIONS = [
-  { id:'sheep', group:'牧場', ic:'🐑', who:'綿羊牧場・王老闆', what:'暑假活動海報',
-    brief:'牧場暑假要辦活動！照片要用<b>綠色草原上的綿羊</b>，標題寫<b>「綿羊牧場夏日祭」</b>，貼紙寫<b>「門票半價」</b>。',
-    points:['綠色草原上的綿羊照片','標題「綿羊牧場夏日祭」','貼紙「門票半價」'],
-    base:{ photo:'sheep', brand:'綿羊牧場', title:'綿羊牧場夏日祭', sub:'7/20–8/31 每天開放', badge:'門票半價', band:'#2b8a3e' },
+  { id:'sheep', group:'動物', ic:'🐑', who:'綿羊牧場・王老闆', what:'暑假活動 DM',
+    brief:'牧場暑假活動！照片用<b>綠色草原上的綿羊</b>，<b>全票 200 元</b>、<b>兒童票 100 元</b>，活動期間<b>7/20～8/31</b>。',
+    points:['綠色草原上的綿羊照片','全票 200 元','兒童票 100 元','活動期間 7/20～8/31'],
+    base:{ photo:'sheep', brand:'綿羊牧場', title:'綿羊牧場夏日祭', sub:'和小綿羊一起過暑假', badge:'暑假限定', band:'#2b8a3e', badgeColor:'#f08c00',
+      rows:[['全票','12 歲以上','$200'],['兒童票','3～12 歲','$100'],['餵羊體驗','每人 1 份','$50']], when:'活動期間 7/20～8/31', cta:'每天 9:00～17:00 開放' },
     wrong:[
       { set:{ photo:'sheepSnow' }, why:['照片是雪地裡的羊，客戶要綠色草原（夏天）'] },
-      { set:{ badge:'門票8折' }, why:['貼紙寫「門票8折」，客戶要「門票半價」'] },
-      { set:{ title:'綿羊牧場冬日祭' }, why:['標題寫成「綿羊牧場冬日祭」，客戶要「夏日祭」'] }
+      { row:{ 1:['兒童票','3～12 歲','$150'] }, why:['兒童票寫 150 元，客戶要 100 元'] },
+      { set:{ when:'活動期間 7/2～8/31' }, why:['活動從 7/2 開始，客戶要 7/20'] }
     ],
-    tip:'客戶寫下的照片、標題、優惠，就是設計師交稿時的「驗收標準」。每一條都對到，客戶才會說 OK！' },
+    tip:'票價、日期這些數字，就是客戶的「驗收標準」。一個數字錯，整批 DM 就要重印！' },
 
-  { id:'mango', group:'飲料', ic:'🥤', who:'夏天果茶舖・林店長', what:'新品上市海報',
-    brief:'新品「芒果冰沙」要上市！照片要放<b>芒果冰沙</b>，海報<b>主色用橘黃色</b>，貼紙寫<b>「第二杯半價」</b>。',
-    points:['芒果冰沙的照片','主色是橘黃色','貼紙「第二杯半價」'],
-    base:{ photo:'mango', brand:'夏天果茶舖', title:'芒果冰沙新上市', sub:'夏天就是要喝冰的', badge:'第二杯半價', band:'#f08c00', badgeColor:'#e03131' },
+  { id:'mango', group:'飲料', ic:'🥤', who:'夏天果茶舖・林店長', what:'新品上市 DM',
+    brief:'新品<b>芒果冰沙</b>上市！<b>大杯 700cc 75 元</b>、<b>中杯 500cc 60 元</b>，貼紙寫<b>「第二杯半價」</b>。',
+    points:['芒果冰沙的照片','大杯 700cc 75 元','中杯 500cc 60 元','貼紙「第二杯半價」'],
+    base:{ photo:'mango', brand:'夏天果茶舖', title:'芒果冰沙新上市', sub:'愛文芒果現打 夏天就喝這杯', badge:'第二杯半價', band:'#f08c00', badgeColor:'#e03131',
+      rows:[['芒果冰沙','大杯 700cc','$75'],['芒果冰沙','中杯 500cc','$60']], when:'販售期間 6/1～8/31', cta:'全台 32 家門市同步開賣' },
     wrong:[
       { set:{ photo:'bubbleTea' }, why:['照片是珍珠奶茶，不是新品芒果冰沙'] },
-      { set:{ band:'#d6336c' }, why:['主色變成粉紅色，客戶要橘黃色'] },
+      { row:{ 1:['芒果冰沙','中杯 300cc','$60'] }, why:['中杯寫成 300cc，客戶要 500cc'] },
       { set:{ badge:'買一送一' }, why:['貼紙寫「買一送一」，客戶的優惠是「第二杯半價」'] }
     ],
-    tip:'優惠內容寫錯是行銷大忌！「買一送一」和「第二杯半價」成本差很多，印錯了店家可能要賠錢。' },
+    tip:'容量和價格是顧客比價的依據。300cc 和 500cc 差很多，寫錯了顧客會覺得被騙！' },
 
-  { id:'moon', group:'節慶', ic:'🥮', who:'月光餅舖・陳師傅', what:'中秋禮盒海報',
-    brief:'中秋節禮盒海報：照片要放<b>月餅</b>，標題寫<b>「月圓人團圓」</b>，副標題寫<b>「中秋禮盒 預購中」</b>。',
-    points:['月餅的照片','標題「月圓人團圓」','副標題「中秋禮盒 預購中」'],
-    base:{ photo:'mooncake', brand:'月光餅舖', title:'月圓人團圓', sub:'中秋禮盒 預購中', band:'#c92a2a' },
+  { id:'moon', group:'節慶', ic:'🥮', who:'月光餅舖・陳師傅', what:'中秋禮盒 DM',
+    brief:'中秋禮盒 DM：照片放<b>月餅</b>，<b>月餅禮盒 8 入 680 元</b>，<b>9/10 前</b>預購打<b>9 折</b>。',
+    points:['月餅的照片','月餅禮盒 8 入 680 元','9/10 前預購 9 折'],
+    base:{ photo:'mooncake', brand:'月光餅舖', title:'月圓人團圓', sub:'手工月餅禮盒 預購中', badge:'預購9折', band:'#c92a2a', badgeColor:'#f08c00',
+      rows:[['經典月餅禮盒','8 入','$680'],['蛋黃酥禮盒','6 入','$420']], when:'中秋節 9/25（五）前到貨', cta:'9/10 前預購 享 9 折' },
     wrong:[
       { set:{ photo:'zongzi' }, why:['照片是粽子（端午節），不是月餅'] },
-      { set:{ sub:'端午禮盒 預購中' }, why:['副標題寫成「端午禮盒」，節日搞錯了'] },
-      { set:{ title:'花好月圓夜' }, why:['標題寫成「花好月圓夜」，客戶指定「月圓人團圓」'] }
+      { row:{ 0:['經典月餅禮盒','6 入','$680'] }, why:['月餅禮盒寫成 6 入，客戶要 8 入'] },
+      { set:{ cta:'9/20 前預購 享 9 折' }, why:['預購截止寫成 9/20，客戶要 9/10'] }
     ],
-    tip:'節慶海報要抓住大家心中的「符號」：中秋＝月餅、滿月。符號對了，看的人一秒就懂。' },
+    tip:'「幾入」「幾元」「幾號前」是禮盒 DM 的三大重點，顧客就是看這些決定要不要買。' },
 
-  { id:'xmas', group:'節慶', ic:'🎄', who:'森林百貨・行銷部', what:'聖誕特賣海報',
-    brief:'聖誕節特賣海報：照片要有<b>聖誕樹和禮物</b>，貼紙寫<b>「全館8折」</b>，標題放在<b>海報最上面</b>。',
-    points:['聖誕樹和禮物的照片','貼紙「全館8折」','標題在最上面'],
-    base:{ photo:'xmas', brand:'森林百貨', title:'聖誕快樂購', sub:'12/20–12/25 限定', badge:'全館8折', band:'#2b8a3e', badgeColor:'#e03131' },
+  { id:'xmas', group:'節慶', ic:'🎄', who:'森林百貨・行銷部', what:'聖誕特賣 DM',
+    brief:'聖誕特賣：照片要有<b>聖誕樹和禮物</b>，<b>全館 8 折</b>，滿額禮是<b>滿 2000 送 200</b>。',
+    points:['聖誕樹和禮物的照片','全館 8 折','滿 2000 送 200'],
+    base:{ photo:'xmas', brand:'森林百貨', title:'聖誕快樂購', sub:'挑一份禮物 送給重要的人', badge:'全館8折', band:'#2b8a3e', badgeColor:'#e03131',
+      rows:[['全館商品','','8 折'],['滿額禮','滿 $2000','送 $200'],['會員加碼','生日當月','再 95 折']], when:'活動期間 12/20～12/25', cta:'每天營業到晚上 10 點' },
     wrong:[
       { set:{ photo:'jackDark' }, why:['照片是萬聖節的南瓜燈，不是聖誕節'] },
-      { set:{ badge:'全館9折' }, why:['貼紙寫「全館9折」，客戶要「全館8折」'] },
-      { set:{ titlePos:'bottom' }, why:['標題放在最下面，客戶要放在最上面'] }
+      { row:{ 1:['滿額禮','滿 $3000','送 $200'] }, why:['滿額禮寫成滿 3000 送 200，客戶要滿 2000'] },
+      { set:{ badge:'全館9折' }, row:{ 0:['全館商品','','9 折'] }, why:['寫成全館 9 折，客戶要 8 折'] }
     ],
-    tip:'折扣數字是消費者最在意的資訊，一個數字錯，整批海報就要重印。行銷人交稿前一定要再核對一次！' },
+    tip:'折扣數字是消費者最在意的資訊。「滿 2000」印成「滿 3000」，顧客到櫃台就會吵架了！' },
 
-  { id:'berry', group:'甜點', ic:'🍓', who:'小甜甜烘焙坊・張小姐', what:'草莓季海報',
-    brief:'草莓季海報：照片要放<b>草莓甜點</b>，海報<b>主色用粉紅色</b>，標題寫<b>「草莓季限定」</b>。',
-    points:['草莓甜點的照片','主色是粉紅色','標題「草莓季限定」'],
-    base:{ photo:'berry', brand:'小甜甜烘焙坊', title:'草莓季限定', sub:'每天限量 50 份', band:'#e64980', badge:'新品', badgeColor:'#f08c00' },
+  { id:'berry', group:'甜點', ic:'🍓', who:'小甜甜烘焙坊・張小姐', what:'草莓季 DM',
+    brief:'草莓季 DM：照片放<b>草莓甜點</b>，品項要列<b>3 種</b>，<b>草莓塔 120 元</b>，<b>每天限量 50 份</b>。',
+    points:['草莓甜點的照片','品項 3 種','草莓塔 120 元','每天限量 50 份'],
+    base:{ photo:'berry', brand:'小甜甜烘焙坊', title:'草莓季限定', sub:'大湖草莓 每天新鮮直送', badge:'季節限定', band:'#e64980', badgeColor:'#f08c00',
+      rows:[['草莓塔','1 個','$120'],['草莓鮮奶油蛋糕','1 片','$150'],['草莓奶酪','1 杯','$80']], when:'販售期間 1/10～3/31', cta:'每天限量 50 份 賣完為止' },
     wrong:[
       { set:{ photo:'choco' }, why:['照片是巧克力杯子蛋糕，不是草莓甜點'] },
-      { set:{ band:'#1c7ed6' }, why:['主色變成藍色，客戶要粉紅色'] },
-      { set:{ title:'莓果季限定' }, why:['標題寫成「莓果季限定」，客戶要「草莓季限定」'] }
+      { drop:2, why:['品項只列了 2 種，客戶要 3 種'] },
+      { set:{ cta:'每天限量 30 份 賣完為止' }, why:['限量寫成 30 份，客戶要 50 份'] }
     ],
-    tip:'商品照一定要「放對產品」：草莓季卻放巧克力蛋糕，顧客來店會覺得被騙，這就是「廣告不實」。' },
+    tip:'商品照一定要放對產品，品項也要一個不漏。少列一樣商品，就少一個賣出去的機會。' },
 
-  { id:'cats', group:'動物', ic:'🐾', who:'愛心動物之家・志工隊', what:'認養活動海報',
-    brief:'這次是<b>貓咪</b>認養會！照片主角要是<b>貓咪</b>，副標題一定要寫<b>「以認養代替購買」</b>，貼紙寫日期<b>「4/12 週六」</b>。',
-    points:['貓咪的照片','副標題「以認養代替購買」','貼紙「4/12 週六」'],
-    base:{ photo:'kitten', brand:'愛心動物之家', title:'貓咪找家日', sub:'以認養代替購買', badge:'4/12 週六', band:'#7048e8', badgeColor:'#f08c00' },
+  { id:'cats', group:'動物', ic:'🐾', who:'愛心動物之家・志工隊', what:'貓咪認養會 DM',
+    brief:'<b>貓咪</b>認養會：日期<b>4/12（六）</b>，時間<b>下午 1 點～5 點</b>，現場有<b>20 隻</b>貓咪等你。',
+    points:['貓咪的照片','日期 4/12（六）','下午 1 點～5 點（13:00～17:00）','現場 20 隻'],
+    base:{ photo:'kitten', brand:'愛心動物之家', title:'貓咪找家日', sub:'以認養代替購買', badge:'免費入場', band:'#7048e8', badgeColor:'#f08c00',
+      rows:[['活動日期','','4/12（六）'],['活動時間','','13:00～17:00'],['現場貓咪','','20 隻']], when:'地點：市民廣場 A 區', cta:'認養請攜帶身分證' },
     wrong:[
       { set:{ photo:'puppy' }, why:['照片是小狗，這次是貓咪認養會'] },
-      { set:{ sub:'可愛貓咪特價中' }, why:['副標題寫「可愛貓咪特價中」，認養不是賣寵物，訊息完全錯了'] },
-      { set:{ badge:'4/21 週六' }, why:['日期寫成 4/21，客戶要 4/12'] }
+      { row:{ 0:['活動日期','','4/21（六）'] }, why:['日期寫成 4/21，客戶要 4/12'] },
+      { row:{ 2:['現場貓咪','','30 隻'] }, why:['寫現場 30 隻，客戶說 20 隻'] }
     ],
-    tip:'照片再可愛，「文案」傳達的訊息錯了也沒用。行銷要先想清楚：這張海報想讓大家做什麼？' },
+    tip:'4/12 和 4/21 只是數字順序顛倒，卻是完全不同的日子。日期是活動 DM 最不能錯的地方！' },
 
-  { id:'beach', group:'戶外', ic:'🏖️', who:'藍海觀光協會・黃專員', what:'海洋季活動海報',
-    brief:'夏日海洋季海報：照片要用<b>白天、陽光下的海灘</b>，標題寫<b>「夏日海洋季」</b>，副標題寫<b>「7/1 起 熱鬧開跑」</b>。',
-    points:['白天陽光海灘的照片','標題「夏日海洋季」','副標題「7/1 起 熱鬧開跑」'],
-    base:{ photo:'beach', brand:'藍海觀光協會', title:'夏日海洋季', sub:'7/1 起 熱鬧開跑', band:'#1971c2' },
+  { id:'beach', group:'戶外', ic:'🏖️', who:'藍海觀光協會・黃專員', what:'海洋季 DM',
+    brief:'海洋季 DM：照片用<b>白天的海灘</b>，<b>衝浪體驗 1 小時 800 元</b>，<b>前 100 名</b>報名送防曬乳。',
+    points:['白天海灘的照片','衝浪體驗 1 小時 800 元','前 100 名送防曬乳'],
+    base:{ photo:'beach', brand:'藍海觀光協會', title:'夏日海洋季', sub:'陽光、沙灘、浪花等你來', badge:'7/1開幕', band:'#1971c2', badgeColor:'#f08c00',
+      rows:[['衝浪體驗','1 小時','$800'],['立槳 SUP','1 小時','$600'],['沙灘排球','每場 1 小時','免費']], when:'活動期間 7/1～8/31', cta:'前 100 名報名 送防曬乳' },
     wrong:[
-      { set:{ photo:'seaNight' }, why:['照片是晚上的海，客戶要白天、陽光下的海灘'] },
-      { set:{ sub:'7/10 起 熱鬧開跑' }, why:['日期寫成 7/10，客戶要 7/1'] },
-      { set:{ title:'夏日沙灘季' }, why:['標題寫成「夏日沙灘季」，客戶要「夏日海洋季」'] }
+      { set:{ photo:'seaNight' }, why:['照片是晚上的海，客戶要白天的海灘'] },
+      { row:{ 0:['衝浪體驗','2 小時','$800'] }, why:['衝浪寫成 2 小時，客戶要 1 小時'] },
+      { set:{ cta:'前 50 名報名 送防曬乳' }, why:['寫成前 50 名，客戶要前 100 名'] }
     ],
-    tip:'觀光海報賣的是「氣氛」：藍天、陽光、海灘，讓人想立刻出門。照片選錯，感覺就完全不同。' },
+    tip:'觀光 DM 賣的是「氣氛」加「划算」：白天陽光的照片讓人想出門，正確的價格讓人敢報名。' },
 
-  { id:'latte', group:'飲料', ic:'☕', who:'楓葉咖啡・吳老闆', what:'冬季飲品海報',
-    brief:'寒流來了要推熱飲！照片要放<b>冒著熱氣的熱咖啡</b>，標題寫<b>「暖暖熱拿鐵」</b>，貼紙寫<b>「第二杯10元」</b>。',
-    points:['冒熱氣的熱咖啡照片','標題「暖暖熱拿鐵」','貼紙「第二杯10元」'],
-    base:{ photo:'hotCoffee', brand:'楓葉咖啡', title:'暖暖熱拿鐵', sub:'寒流限定 早上 7 點開賣', badge:'第二杯10元', band:'#8b5a2b', badgeColor:'#e8590c' },
+  { id:'latte', group:'飲料', ic:'☕', who:'楓葉咖啡・吳老闆', what:'冬季熱飲 DM',
+    brief:'熱拿鐵 DM：照片放<b>冒熱氣的熱咖啡</b>，<b>大杯 480cc 70 元</b>，活動到<b>1/31</b>為止。',
+    points:['冒熱氣的熱咖啡照片','大杯 480cc 70 元','活動到 1/31'],
+    base:{ photo:'hotCoffee', brand:'楓葉咖啡', title:'暖暖熱拿鐵', sub:'寒流來了 來杯熱的', badge:'第二杯10元', band:'#8b5a2b', badgeColor:'#e8590c',
+      rows:[['熱拿鐵','大杯 480cc','$70'],['熱拿鐵','中杯 360cc','$55']], when:'活動期間 12/1～1/31', cta:'每天早上 7 點開門' },
     wrong:[
       { set:{ photo:'iced' }, why:['照片是加冰塊的冰咖啡，客戶要熱咖啡'] },
-      { set:{ badge:'第二杯半價' }, why:['貼紙寫「第二杯半價」，客戶要「第二杯10元」'] },
-      { set:{ title:'暖暖熱可可' }, why:['標題寫成「暖暖熱可可」，品名錯了！'] }
+      { row:{ 0:['熱拿鐵','大杯 500cc','$70'] }, why:['大杯寫成 500cc，客戶要 480cc'] },
+      { set:{ when:'活動期間 12/1～1/13' }, why:['活動結束寫成 1/13，客戶要 1/31'] }
     ],
-    tip:'品名只差一兩個字，就變成另一個商品！文字類的錯誤最容易被忽略，校稿要一個字一個字看。' },
+    tip:'480 和 500 很像，1/31 和 1/13 也很像。越像的數字越容易看錯，校稿時要特別小心！' },
 
-  { id:'love', group:'節慶', ic:'💝', who:'甜蜜小館・李經理', what:'情人節套餐海報',
-    brief:'情人節雙人套餐海報：照片要有<b>一對情侶在用餐</b>，主色用<b>粉紅色</b>，副標題寫<b>「2/14 限定」</b>。',
-    points:['情侶用餐的照片','主色是粉紅色','副標題「2/14 限定」'],
-    base:{ photo:'couple', brand:'甜蜜小館', title:'情人節雙人套餐', sub:'2/14 限定', badge:'雙人1314元', band:'#d6336c', badgeColor:'#f03e3e' },
+  { id:'love', group:'節慶', ic:'💝', who:'甜蜜小館・李經理', what:'情人節套餐 DM',
+    brief:'情人節 DM：照片用<b>粉紅玫瑰</b>，<b>雙人套餐 1314 元</b>，<b>前 30 組</b>訂位送一朵玫瑰。',
+    points:['粉紅玫瑰的照片','雙人套餐 1314 元','前 30 組送玫瑰'],
+    base:{ photo:'roses', brand:'甜蜜小館', title:'情人節雙人套餐', sub:'和最愛的人 一起吃頓好料', badge:'2/14限定', band:'#d6336c', badgeColor:'#f03e3e',
+      rows:[['雙人套餐','2 人份','$1314'],['加購小蛋糕','6 吋','$520']], when:'2/14（六）晚上 5 點～10 點', cta:'前 30 組訂位 送一朵玫瑰' },
     wrong:[
-      { set:{ photo:'food' }, why:['照片只有一桌食物，沒有情侶'] },
-      { set:{ sub:'3/14 限定' }, why:['日期寫成 3/14，客戶要 2/14'] },
-      { set:{ band:'#1c7ed6' }, why:['主色變成藍色，客戶要粉紅色'] }
+      { set:{ photo:'sunflower' }, why:['照片是向日葵，客戶要粉紅玫瑰'] },
+      { row:{ 0:['雙人套餐','2 人份','$1413'] }, why:['套餐寫成 1413 元，客戶要 1314 元（一生一世）'] },
+      { set:{ cta:'前 50 組訂位 送一朵玫瑰' }, why:['寫成前 50 組，客戶要前 30 組'] }
     ],
-    tip:'活動日期寫錯，顧客就會在錯的日子跑來。日期、時間、地點，是活動海報最重要的三件事。' },
+    tip:'1314 是「一生一世」的諧音，這種有意義的價格叫「心理定價」，寫錯就失去意義了！' },
 
-  { id:'run', group:'戶外', ic:'🏃', who:'健康城市路跑協會', what:'路跑活動海報',
-    brief:'春季路跑海報：照片要是<b>一群人在路上跑步</b>，副標題寫<b>「3/22（六）早上 7 點起跑」</b>，貼紙寫<b>「免費報名」</b>。',
-    points:['一群人跑步的照片','副標題「3/22（六）早上 7 點起跑」','貼紙「免費報名」'],
-    base:{ photo:'run', brand:'健康城市路跑協會', title:'春季健康路跑', sub:'3/22（六）早上 7 點起跑', badge:'免費報名', band:'#0ca678', badgeColor:'#f08c00' },
+  { id:'run', group:'運動', ic:'🏃', who:'健康城市路跑協會', what:'路跑活動 DM',
+    brief:'路跑 DM：照片用<b>一群人在跑步</b>，<b>5K 免費</b>、<b>10K 報名費 300 元</b>，<b>3/1 報名截止</b>。',
+    points:['一群人跑步的照片','5K 免費','10K 報名費 300 元','3/1 報名截止'],
+    base:{ photo:'run', brand:'健康城市路跑協會', title:'春季健康路跑', sub:'一起跑出好體力', badge:'5K免費', band:'#0ca678', badgeColor:'#f08c00',
+      rows:[['5K 健康組','','免費'],['10K 挑戰組','','$300'],['起跑時間','3/22（日）','早上 7:00']], when:'集合地點：中央公園大草坪', cta:'報名截止 3/1' },
     wrong:[
       { set:{ photo:'bike' }, why:['照片是騎腳踏車，不是路跑'] },
-      { set:{ sub:'3/22（六）晚上 7 點起跑' }, why:['副標題寫「晚上 7 點」，客戶要早上 7 點'] },
-      { set:{ badge:'報名費500' }, why:['貼紙寫「報名費500」，客戶要「免費報名」'] }
+      { row:{ 1:['10K 挑戰組','','$500'] }, why:['10K 報名費寫成 500 元，客戶要 300 元'] },
+      { set:{ cta:'報名截止 3/10' }, why:['報名截止寫成 3/10，客戶要 3/1'] }
     ],
-    tip:'「早上」和「晚上」只差一個字，跑者卻會整個錯過活動。重要資訊要特別放大、再三確認。' },
+    tip:'截止日寫晚了，主辦單位會收到超過名額的報名；寫早了，又會少收很多人。' },
 
-  { id:'cocoa', group:'飲料', ic:'☃️', who:'暖冬甜品屋・周店長', what:'冬季飲品海報',
-    brief:'冬季熱可可海報：照片要放<b>加了棉花糖的熱可可</b>，貼紙寫<b>「買一送一」</b>，標題要用<b>深紅色</b>當底色。',
-    points:['棉花糖熱可可的照片','貼紙「買一送一」','標題底色是深紅色'],
-    base:{ photo:'cocoa', brand:'暖冬甜品屋', title:'暖暖熱可可', sub:'寒流來襲 一起取暖', badge:'買一送一', band:'#a51d2d', badgeColor:'#f08c00' },
+  { id:'cocoa', group:'飲料', ic:'☃️', who:'暖冬甜品屋・周店長', what:'冬季熱可可 DM',
+    brief:'熱可可 DM：照片放<b>加棉花糖的熱可可</b>，<b>買一送一</b>只在<b>下午 2 點～4 點</b>，活動<b>12/1～12/31</b>。',
+    points:['棉花糖熱可可的照片','買一送一 下午 2～4 點（14:00～16:00）','活動 12/1～12/31'],
+    base:{ photo:'cocoa', brand:'暖冬甜品屋', title:'暖暖熱可可', sub:'寒流來襲 一起取暖', badge:'買一送一', band:'#a51d2d', badgeColor:'#f08c00',
+      rows:[['棉花糖熱可可','450cc','$65'],['買一送一時段','每天','14:00～16:00']], when:'活動期間 12/1～12/31', cta:'外帶內用都適用' },
     wrong:[
       { set:{ photo:'iced2' }, why:['照片是冰咖啡，客戶要棉花糖熱可可'] },
-      { set:{ badge:'第二杯半價' }, why:['貼紙寫「第二杯半價」，客戶要「買一送一」'] },
-      { set:{ band:'#1864ab' }, why:['標題底色是藍色，客戶要深紅色'] }
+      { row:{ 1:['買一送一時段','每天','15:00～17:00'] }, why:['時段寫成 3 點～5 點，客戶要 2 點～4 點'] },
+      { set:{ when:'活動期間 12/1～12/13' }, why:['活動結束寫成 12/13，客戶要 12/31'] }
     ],
-    tip:'顏色會影響感覺：深紅色讓人覺得溫暖，藍色比較清涼。品牌指定的顏色，就是它的「識別色」。' },
+    tip:'限時優惠的「時段」很重要：寫錯時間，顧客跑來卻買不到，店家的信用就沒了。' },
 
-  { id:'halloween', group:'節慶', ic:'🎃', who:'星光遊樂園・企劃部', what:'萬聖節活動海報',
-    brief:'萬聖節派對海報：照片要用<b>晚上發光的南瓜燈</b>，標題寫<b>「萬聖節變裝派對」</b>，標題要放在<b>海報最下面</b>。',
-    points:['晚上發光南瓜燈的照片','標題「萬聖節變裝派對」','標題在最下面'],
-    base:{ photo:'jack', brand:'星光遊樂園', title:'萬聖節變裝派對', sub:'10/31（六）晚上 6 點', band:'#5f3dc4', titlePos:'bottom' },
+  { id:'halloween', group:'節慶', ic:'🎃', who:'星光遊樂園・企劃部', what:'萬聖節派對 DM',
+    brief:'萬聖節派對：照片用<b>刻臉的南瓜燈</b>，<b>預售票 299 元</b>、<b>現場票 399 元</b>，<b>晚上 6 點</b>開始。',
+    points:['刻臉南瓜燈的照片','預售票 299 元','現場票 399 元','晚上 6 點開始'],
+    base:{ photo:'jack', brand:'星光遊樂園', title:'萬聖節變裝派對', sub:'不給糖就搗蛋！', badge:'變裝折$50', band:'#5f3dc4', badgeColor:'#f08c00',
+      rows:[['預售票','10/20 前','$299'],['現場票','10/31 當天','$399'],['開始時間','10/31（六）','晚上 6:00']], when:'地點：夢幻廣場 主舞台', cta:'變裝入場 再折 $50' },
     wrong:[
-      { set:{ photo:'squash' }, why:['照片是一堆普通南瓜，沒有刻臉、也沒有發光'] },
-      { set:{ titlePos:'top' }, why:['標題放在最上面，客戶要放在最下面'] },
-      { set:{ title:'萬聖節糖果派對' }, why:['標題寫成「萬聖節糖果派對」，客戶要「變裝派對」'] }
+      { set:{ photo:'squash' }, why:['照片是一堆普通南瓜，沒有刻臉'] },
+      { row:{ 0:['預售票','10/20 前','$349'] }, why:['預售票寫成 349 元，客戶要 299 元'] },
+      { row:{ 2:['開始時間','10/31（六）','晚上 8:00'] }, why:['開始時間寫成晚上 8 點，客戶要 6 點'] }
     ],
-    tip:'版面配置也是需求的一部分：海報可能要貼在特定位置，標題放錯地方，可能會被擋住看不到。' }
+    tip:'預售票比現場票便宜，是讓大家「提早下決定」的行銷手法，價格寫錯就沒有吸引力了。' },
+
+  { id:'boba', group:'飲料', ic:'🧋', who:'好茶日日・蔡老闆', what:'招牌珍奶 DM',
+    brief:'珍奶 DM：品項要列<b>3 種尺寸</b>，<b>中杯 500cc 55 元</b>，<b>大杯 700cc 65 元</b>。',
+    points:['列出 3 種尺寸','中杯 500cc 55 元','大杯 700cc 65 元'],
+    base:{ photo:'bubbleTea', brand:'好茶日日', title:'招牌珍珠奶茶', sub:'Q 彈珍珠 每天現煮', badge:'人氣第一', band:'#9c6b30', badgeColor:'#e03131',
+      rows:[['小杯','360cc','$45'],['中杯','500cc','$55'],['大杯','700cc','$65']], when:'營業時間 10:00～22:00', cta:'自備環保杯 折 $5' },
+    wrong:[
+      { drop:0, why:['只列了 2 種尺寸，客戶要 3 種'] },
+      { row:{ 1:['中杯','450cc','$55'] }, why:['中杯寫成 450cc，客戶要 500cc'] },
+      { row:{ 2:['大杯','700cc','$75'] }, why:['大杯寫成 75 元，客戶要 65 元'] }
+    ],
+    tip:'價目表是顧客點餐的依據。容量、價格對不上，店員每天都要跟客人解釋，很麻煩！' },
+
+  { id:'school', group:'生活', ic:'✏️', who:'文青文具店・許店長', what:'開學季 DM',
+    brief:'開學季 DM：<b>筆記本 3 本 99 元</b>、<b>原子筆 10 支 100 元</b>，優惠只到<b>9/5</b>。',
+    points:['筆記本 3 本 99 元','原子筆 10 支 100 元','優惠到 9/5'],
+    base:{ photo:'stationery', brand:'文青文具店', title:'開學季文具特賣', sub:'新學期 新文具 新心情', badge:'學生價', band:'#1971c2', badgeColor:'#f08c00',
+      rows:[['筆記本','3 本','$99'],['原子筆','10 支','$100'],['螢光筆','5 色組','$75']], when:'優惠期間 8/20～9/5', cta:'出示學生證 再打 95 折' },
+    wrong:[
+      { row:{ 0:['筆記本','2 本','$99'] }, why:['筆記本寫成 2 本 99 元，客戶要 3 本'] },
+      { row:{ 1:['原子筆','5 支','$100'] }, why:['原子筆寫成 5 支 100 元，客戶要 10 支'] },
+      { set:{ when:'優惠期間 8/20～9/15' }, why:['優惠寫到 9/15，客戶只到 9/5'] }
+    ],
+    tip:'「3 本 99 元」這種組合價叫「組合促銷」，數量寫錯，算起來就變成另一個價格了。' },
+
+  { id:'icecream', group:'甜點', ic:'🍦', who:'冰雪甜筒屋・游小姐', what:'冰淇淋 DM',
+    brief:'冰淇淋 DM：照片放<b>草莓冰淇淋甜筒</b>，<b>單球 50 元</b>、<b>雙球 90 元</b>，<b>每週三</b>第二支半價。',
+    points:['草莓冰淇淋甜筒的照片','單球 50 元','雙球 90 元','每週三第二支半價'],
+    base:{ photo:'icecream', brand:'冰雪甜筒屋', title:'草莓冰淇淋季', sub:'酸酸甜甜 夏天的味道', badge:'夏季限定', band:'#f06595', badgeColor:'#f08c00',
+      rows:[['單球','甜筒','$50'],['雙球','甜筒','$90'],['三球','杯裝','$120']], when:'販售期間 5/1～9/30', cta:'每週三 第二支半價' },
+    wrong:[
+      { set:{ photo:'chocoIce' }, why:['照片是巧克力冰淇淋，客戶要草莓甜筒'] },
+      { row:{ 1:['雙球','甜筒','$95'] }, why:['雙球寫成 95 元，客戶要 90 元'] },
+      { set:{ cta:'每週五 第二支半價' }, why:['寫成每週五，客戶要每週三'] }
+    ],
+    tip:'固定某一天的優惠（例如週三）能讓平常生意比較差的日子也有人潮，這叫「離峰促銷」。' },
+
+  { id:'gym', group:'運動', ic:'🏋️', who:'活力健身中心・高教練', what:'健身房開幕 DM',
+    brief:'健身房開幕 DM：<b>月費 888 元</b>、<b>學生月費 688 元</b>，<b>前 100 名</b>免入會費，<b>6/1</b>開幕。',
+    points:['月費 888 元','學生月費 688 元','前 100 名免入會費','6/1 開幕'],
+    base:{ photo:'gym', brand:'活力健身中心', title:'盛大開幕', sub:'24 小時營業 想練就練', badge:'6/1開幕', band:'#e8590c', badgeColor:'#1971c2',
+      rows:[['一般月費','每月','$888'],['學生月費','憑學生證','$688'],['入會費','前 100 名','免費']], when:'開幕日 6/1（一）早上 8 點', cta:'現在預約 免費體驗 1 次' },
+    wrong:[
+      { row:{ 0:['一般月費','每月','$999'] }, why:['月費寫成 999 元，客戶要 888 元'] },
+      { row:{ 2:['入會費','前 50 名','免費'] }, why:['寫成前 50 名免入會費，客戶要前 100 名'] },
+      { set:{ badge:'6/10開幕', when:'開幕日 6/10（三）早上 8 點' }, why:['開幕日寫成 6/10，客戶要 6/1'] }
+    ],
+    tip:'「前 100 名」是製造搶先感的行銷手法，名額寫錯可能讓店家多送很多優惠。' },
+
+  { id:'melon', group:'美食', ic:'🍉', who:'果然好水果行・鄭老闆', what:'西瓜節 DM',
+    brief:'西瓜節 DM：照片放<b>西瓜</b>，<b>西瓜汁 700cc 60 元</b>，<b>整顆西瓜每斤 25 元</b>，滿<b>500 元免運</b>。',
+    points:['西瓜的照片','西瓜汁 700cc 60 元','整顆西瓜每斤 25 元','滿 500 元免運'],
+    base:{ photo:'watermelon', brand:'果然好水果行', title:'夏日西瓜節', sub:'在地小農 當天現採', badge:'產地直送', band:'#2f9e44', badgeColor:'#e03131',
+      rows:[['西瓜汁','700cc','$60'],['整顆西瓜','每斤','$25'],['西瓜切盤','1 盒','$80']], when:'活動期間 7/1～7/15', cta:'滿 $500 免運費' },
+    wrong:[
+      { set:{ photo:'mango' }, why:['照片是芒果冰沙，不是西瓜'] },
+      { row:{ 0:['西瓜汁','500cc','$60'] }, why:['西瓜汁寫成 500cc，客戶要 700cc'] },
+      { row:{ 1:['整顆西瓜','每斤','$35'] }, why:['西瓜寫成每斤 35 元，客戶要 25 元'] }
+    ],
+    tip:'水果用「每斤」計價，顧客會自己算總價。單價差 10 元，一顆西瓜就差上百元！' },
+
+  { id:'pizza', group:'美食', ic:'🍕', who:'義起吃披薩・何店長', what:'週末披薩 DM',
+    brief:'披薩 DM：<b>12 吋大披薩 399 元</b>，<b>第二個 199 元</b>，外送<b>滿 500 元免運</b>。',
+    points:['12 吋大披薩 399 元','第二個 199 元','外送滿 500 元免運'],
+    base:{ photo:'pizza', brand:'義起吃披薩', title:'週末披薩派對', sub:'現烤披薩 熱騰騰送到家', badge:'第二個$199', band:'#c92a2a', badgeColor:'#f08c00',
+      rows:[['大披薩','12 吋','$399'],['小披薩','9 吋','$259'],['第二個大披薩','','$199']], when:'週五～週日 限定', cta:'外送滿 $500 免運費' },
+    wrong:[
+      { row:{ 0:['大披薩','10 吋','$399'] }, why:['大披薩寫成 10 吋，客戶要 12 吋'] },
+      { set:{ badge:'第二個$299' }, row:{ 2:['第二個大披薩','','$299'] }, why:['第二個寫成 299 元，客戶要 199 元'] },
+      { set:{ cta:'外送滿 $800 免運費' }, why:['免運門檻寫成 800 元，客戶要 500 元'] }
+    ],
+    tip:'「滿額免運」能讓顧客多點一點湊滿門檻，門檻設多少，是行銷人要精算的數字。' }
 ];
 /* =================================== */
 
-/* ---------- 海報排版（真實照片＋文字、貼紙都由程式排版） ---------- */
+/* ---------- DM 排版（真實照片＋品項價目、日期、優惠都由程式排版） ---------- */
 let uid = 0;
-function poster(spec) {
-  const s = { titlePos:'top', ...spec }, id = 'p' + (++uid), topT = s.titlePos === 'top';
-  const BAND = 112, by = topT ? 0 : 400 - BAND;
-  const fs = Math.min(38, 268 / s.title.length), ss = Math.min(19, 268 / s.sub.length);
-  let o = `<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="海報"><defs>
-    <linearGradient id="${id}g" x1="0" y1="${topT ? 0 : 1}" x2="0" y2="${topT ? 1 : 0}"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".45" stop-color="#000" stop-opacity="0"/></linearGradient>
-    <clipPath id="${id}c"><rect width="300" height="400" rx="6"/></clipPath></defs><g clip-path="url(#${id}c)">
-    <rect width="300" height="400" fill="#e9e3e6"/><text x="150" y="205" text-anchor="middle" font-size="15" fill="#8a7a84">📷 照片載入中…</text>
-    <image href="${photoURL(s.photo)}" width="300" height="400" preserveAspectRatio="xMidYMid slice"/>
-    <rect width="300" height="400" fill="url(#${id}g)"/>`;
-  // 標題區
-  o += `<rect y="${by}" width="300" height="${BAND}" fill="${s.band}" opacity=".94"/>
-    <rect x="22" y="${by + (topT ? BAND - 4 : 0)}" width="256" height="4" fill="#fff" opacity=".7"/>
-    <text x="150" y="${by + 30}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" opacity=".9" letter-spacing="3">${esc(s.brand)}</text>
-    <text x="150" y="${by + 68}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="900" fill="#fff">${esc(s.title)}</text>
-    <text x="150" y="${by + 96}" text-anchor="middle" font-size="${ss.toFixed(1)}" font-weight="700" fill="#fff8e1">${esc(s.sub)}</text>`;
-  // 貼紙
+function fit(t, max, w) { return Math.min(max, w / Math.max(1, [...String(t)].reduce((n, c) => n + (c.charCodeAt(0) < 256 ? .56 : 1), 0))); }
+function poster(s) {
+  const id = 'p' + (++uid), B = s.band;
+  let o = `<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="DM 海報"><defs><clipPath id="${id}c"><rect width="300" height="400" rx="6"/></clipPath><clipPath id="${id}p"><rect x="0" y="66" width="300" height="160"/></clipPath></defs><g clip-path="url(#${id}c)">
+    <rect width="300" height="400" fill="#fff"/>
+    <rect y="0" width="300" height="66" fill="${B}"/><circle cx="292" cy="6" r="44" fill="#fff" opacity=".12"/><circle cx="6" cy="64" r="26" fill="#fff" opacity=".1"/>
+    <text x="150" y="20" text-anchor="middle" font-size="11" font-weight="700" fill="#fff" opacity=".92" letter-spacing="2">${esc(s.brand)}</text>
+    <text x="150" y="54" text-anchor="middle" font-size="${fit(s.title, 31, 270).toFixed(1)}" font-weight="900" fill="#fff">${esc(s.title)}</text>
+    <g clip-path="url(#${id}p)"><rect y="66" width="300" height="160" fill="#eee6ea"/><text x="150" y="150" text-anchor="middle" font-size="14" fill="#8a7a84">📷 照片載入中…</text>
+    <image href="${photoURL(s.photo)}" x="0" y="66" width="300" height="160" preserveAspectRatio="xMidYMid slice"/></g>
+    <rect y="226" width="300" height="28" fill="${B}" opacity=".12"/>
+    <text x="150" y="245" text-anchor="middle" font-size="${fit(s.sub, 15, 270).toFixed(1)}" font-weight="800" fill="${B}">${esc(s.sub)}</text>`;
+  const rows = s.rows || [], rh = rows.length >= 3 ? 25 : 31, y0 = 262 + (3 - rows.length) * 6;
+  rows.forEach((r, i) => {
+    const y = y0 + i * rh + 15;
+    o += `<text x="14" y="${y}" font-size="${fit(r[0], 14.5, 120).toFixed(1)}" font-weight="800" fill="#2b1d2a">${esc(r[0])}</text>`;
+    if (r[1]) o += `<text x="174" y="${y}" text-anchor="end" font-size="${fit(r[1], 12.5, 70).toFixed(1)}" font-weight="700" fill="#6a5867">${esc(r[1])}</text>`;
+    o += `<text x="287" y="${y + 1}" text-anchor="end" font-size="${fit(r[2], 18, 104).toFixed(1)}" font-weight="900" fill="${B}">${esc(r[2])}</text>`;
+    if (i < rows.length - 1) o += `<line x1="14" y1="${y + rh / 2 - 2}" x2="286" y2="${y + rh / 2 - 2}" stroke="#d9cdd4" stroke-dasharray="2 3"/>`;
+  });
+  o += `<text x="150" y="350" text-anchor="middle" font-size="${fit('📅 ' + s.when, 13.5, 270).toFixed(1)}" font-weight="800" fill="#3d2f3b">📅 ${esc(s.when)}</text>
+    <rect y="362" width="300" height="38" fill="${B}"/><text x="150" y="387" text-anchor="middle" font-size="${fit(s.cta, 17, 270).toFixed(1)}" font-weight="900" fill="#fff">${esc(s.cta)}</text>`;
   if (s.badge) {
-    const t = s.badge, lines = t.length > 3 ? [t.slice(0, Math.ceil(t.length / 2)), t.slice(Math.ceil(t.length / 2))] : [t];
-    const cy = topT ? BAND + 52 : 60;
-    o += `<g transform="translate(238 ${cy}) rotate(-10)"><circle r="44" fill="#000" opacity=".18" cx="2" cy="4"/><circle r="44" fill="${s.badgeColor || '#e03131'}" stroke="#fff" stroke-width="4"/><circle r="36" fill="none" stroke="#ffffff99" stroke-width="1.5" stroke-dasharray="3 3"/>` +
-      lines.map((l, i) => `<text y="${(lines.length === 1 ? 8 : -3 + i * 22)}" text-anchor="middle" font-size="${lines.length === 1 ? 22 : Math.min(19, 72 / l.length)}" font-weight="900" fill="#fff">${esc(l)}</text>`).join('') + `</g>`;
+    const t = s.badge, n = [...t].length, cut = t.indexOf('$') > 0 ? t.indexOf('$') : Math.ceil(n / 2), lines = n > 4 ? [t.slice(0, cut), t.slice(cut)] : [t];
+    o += `<g transform="translate(250 196) rotate(-10)"><circle r="40" fill="#000" opacity=".2" cx="2" cy="4"/><circle r="40" fill="${s.badgeColor || '#e03131'}" stroke="#fff" stroke-width="4"/><circle r="33" fill="none" stroke="#ffffffaa" stroke-width="1.5" stroke-dasharray="3 3"/>` +
+      lines.map((l, i) => `<text y="${(lines.length === 1 ? 7 : -3 + i * 20)}" text-anchor="middle" font-size="${fit(l, lines.length === 1 ? 19 : 17, 64).toFixed(1)}" font-weight="900" fill="#fff">${esc(l)}</text>`).join('') + `</g>`;
   }
   return o + `</g></svg>`;
 }
@@ -363,7 +459,11 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const LABELS = ['A', 'B', 'C', 'D'];
 let picks = [], qi = 0, q = null, opts = [], score = 0, log = [], t0 = 0, timer = null, busy = false;
 
-function specOf(q, w) { return w ? { ...q.base, ...(w.set || {}) } : q.base; }
+function specOf(q, w) {
+  if (!w) return q.base;
+  const rows = q.base.rows.map((r, i) => (w.row && w.row[i]) || r).filter((r, i) => i !== w.drop);
+  return { ...q.base, ...(w.set || {}), rows };
+}
 function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
 
 function home() {
@@ -373,9 +473,9 @@ function home() {
     <span class="pill">${esc(CONFIG.COLLEGE)} × 行銷設計小挑戰</span>
     <h1>海報<em>提案大挑戰</em></h1>
     <p class="sub">行銷人每天都在接客戶的案子：做海報、拍廣告、辦活動。<br>第一步，就是<b>看懂客戶到底要什麼</b>！</p>
-    <div class="demo"><div class="bubble">「照片要用<b>綠色草原上的綿羊</b>，標題寫<b>「綿羊牧場夏日祭」</b>…」</div><i>➜</i>${poster(specOf(demo, demo.wrong[1]))}${poster(demo.base)}${poster(specOf(demo, demo.wrong[0]))}</div>
+    <div class="demo"><div class="bubble">「照片用<b>綠色草原上的綿羊</b>，<b>全票 200 元</b>、<b>兒童票 100 元</b>…」</div><i>➜</i>${poster(specOf(demo, demo.wrong[1]))}${poster(demo.base)}${poster(specOf(demo, demo.wrong[0]))}</div>
     <p class="sub"><b>每局 ${CONFIG.ROUNDS} 位客戶</b>。客戶需求單只給你看 <b>${CONFIG.READ_SECONDS} 秒</b>，<br>時間到就翻頁，從 4 張海報中選出<b>最符合需求</b>的那一張！</p>
-    <div class="rules"><span>⏱️ ${CONFIG.READ_SECONDS} 秒記重點</span><span>🖼️ 4 選 1</span><span>✅ 選對得 1 分</span><span>💡 每題有解說</span></div>
+    <div class="rules"><span>⏱️ ${CONFIG.READ_SECONDS} 秒記重點</span><span>🔢 看清楚數字</span><span>🖼️ 4 選 1</span><span>✅ 選對得 1 分</span><span>💡 每題有解說</span></div>
     <button class="primary" onclick="start()">接案開始 🎨</button>
     <p class="hint">免登入・題目每局隨機・選海報時沒有時間限制</p>
   </section>`;
@@ -429,7 +529,7 @@ function showPosters(auto) {
   const variants = [{ spec: q.base, ok: true, why: [] }, ...q.wrong.map(w => ({ spec: specOf(q, w), ok: false, why: w.why }))];
   opts = shuffle(variants).map((v, i) => ({ ...v, label: LABELS[i] }));
   app.innerHTML = topline() + `<div class="ask"><h2>${q.ic} 哪一張最符合「${esc(q.who.split('・')[0])}」的需求？</h2>
-    <p>${auto ? '⏰ 時間到！' : ''}需求單已經收起來了，靠記憶選選看。點海報可以放大看清楚。</p></div>
+    <p>${auto ? '⏰ 時間到！' : ''}需求單已經收起來了，靠記憶選選看。<b>點海報放大</b>，看清楚價格、容量和日期！</p></div>
     <div class="posters">${opts.map((v, i) => `<button class="pbtn" onclick="zoom(${i})" aria-label="海報 ${v.label}，點一下放大"><span class="lb">${v.label}</span>${poster(v.spec)}<span class="zm">🔍 點我放大</span></button>`).join('')}</div>`;
   window.scrollTo(0, 0);
 }
@@ -443,9 +543,12 @@ function modal(html, cls = '') {
 
 function zoom(i) {
   if (busy) return;
-  const v = opts[i];
-  const m = modal(`<h2 style="margin-top:0">海報 ${v.label}</h2>${poster(v.spec)}
-    <div class="row"><button class="secondary" id="zb">← 再看看別張</button><button class="primary" id="zc">✅ 就選這張</button></div>`, 'zoom');
+  document.querySelectorAll('.modal').forEach(m => m.remove());
+  const v = opts[i], n = opts.length;
+  const m = modal(`<div class="znav"><button class="secondary" id="zp" aria-label="上一張">‹ ${opts[(i + n - 1) % n].label}</button><h2>海報 ${v.label}</h2><button class="secondary" id="zn" aria-label="下一張">${opts[(i + 1) % n].label} ›</button></div>${poster(v.spec)}
+    <div class="row"><button class="secondary" id="zb">✕ 關閉</button><button class="primary" id="zc">✅ 就選海報 ${v.label}</button></div>`, 'zoom');
+  m.querySelector('#zp').onclick = () => zoom((i + n - 1) % n);
+  m.querySelector('#zn').onclick = () => zoom((i + 1) % n);
   m.querySelector('#zb').onclick = () => m.remove();
   m.querySelector('#zc').onclick = () => { m.remove(); choose(i); };
   m.onclick = e => { if (e.target === m) m.remove(); };
