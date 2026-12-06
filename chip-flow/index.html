@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1f5fbf">
 <title>晶片誕生記｜嶺東科技大學</title>
-<meta name="description" content="一粒沙怎麼變成晶片？把 10 道半導體製程排對順序，挑戰通關！嶺東科技大學招生互動遊戲。">
-<meta property="og:title" content="🔬 晶片誕生記｜你能把 10 道製程排對嗎？">
-<meta property="og:description" content="從沙子到晶片，把半導體製程排出正確順序，全對通關領兌換碼！">
+<meta name="description" content="一粒沙怎麼變成晶片？把 12 道半導體製程排對順序，全對拿滿分！嶺東科技大學招生互動遊戲。">
+<meta property="og:title" content="🔬 晶片誕生記｜你能把 12 道製程排對嗎？">
+<meta property="og:description" content="從晶圓到晶片，把 12 道半導體製程排出正確順序，全對通關領兌換碼！">
 <link rel="icon" href="../assets/logo.png">
 <style>
 :root{--blue:#1f5fbf;--dblue:#163f80;--cyan:#22b8cf;--ink:#1c2a44;--muted:#4f5f7a;--line:#d3e0f5;--ok:#1f9d63;--bad:#d64545;--gold:#f2b632}
@@ -57,11 +57,22 @@ h1 em{font-style:normal;color:var(--blue)}
 .slot.now .t{color:var(--blue)}
 @keyframes glow{50%{box-shadow:0 0 0 8px #1f5fbf11}}
 .pool{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.step{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:104px;padding:12px 8px;border-radius:20px;border:2px solid var(--line);background:#fff;box-shadow:0 5px 0 #d6e2f6;font-weight:800;font-size:18px;line-height:1.3;transition:transform .12s,border-color .12s}
+.board{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+@media(min-width:900px){.pool{grid-template-columns:repeat(3,1fr)}}
+.step{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;min-height:120px;padding:12px 8px;border-radius:20px;border:2px solid var(--line);background:#fff;box-shadow:0 5px 0 #d6e2f6;font-weight:800;font-size:18px;line-height:1.3;transition:transform .12s,border-color .12s}
 .step .ic{font-size:36px;line-height:1}
 .step:hover{transform:translateY(-3px);border-color:#8fb0e6}
 .step:active{transform:translateY(3px);box-shadow:0 2px 0 #d6e2f6}
 .step.used{display:none}
+.step .nm{font-size:18px}
+.step .tip{font-size:14px;font-weight:600;color:var(--muted);line-height:1.4}
+.slots li{display:block}
+.slot{width:100%;text-align:left;cursor:pointer}
+.submit{width:100%;margin-top:14px}
+.mark{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:left;font-size:15px}
+.mark li{display:flex;gap:4px;align-items:center;background:#f3f7ff;border-radius:10px;padding:6px 8px}
+.mark li.x{background:#fff0f0}
+.modal{overflow-y:auto}.modal .card{max-height:calc(100vh - 32px);overflow-y:auto}
 .step.bad{animation:shake .4s;border-color:var(--bad);background:#fff0f0}
 @keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
 /* 提示框 */
@@ -96,12 +107,13 @@ footer{text-align:center;font-size:15px;color:#5d6b84;line-height:1.8;padding:18
 footer a{color:inherit;font-weight:700}
 @media(max-width:720px){
   .board{grid-template-columns:1fr;gap:16px}
-  .slots{grid-template-columns:repeat(5,1fr);gap:6px}
+  .slots{grid-template-columns:repeat(4,1fr);gap:6px}
   .slot{flex-direction:column;justify-content:center;gap:2px;min-height:66px;padding:5px 2px;font-size:13px;text-align:center;line-height:1.2}
+  .board{grid-template-columns:1fr}
+  .step{min-height:108px;padding:10px 6px}.step .ic{font-size:30px}.step .tip{font-size:13px}
   .slot .n{width:24px;height:24px;font-size:13px}
   .slot .t{word-break:keep-all}
   .slot.now .t{font-size:0}.slot.now .t::after{content:'選';font-size:13px}
-  .step{min-height:92px;font-size:17px}
   .card{padding:18px}
   header span{display:none}
   .journey{font-size:40px;gap:4px}.journey i{font-size:20px}
@@ -121,124 +133,146 @@ footer a{color:inherit;font-weight:700}
 /* ========= 請依實際情況修改 ========= */
 const CONFIG = {
   SCHOOL: '嶺東科技大學',
-  PROGRAM: '半導體學程'   // ← 請改成正式學程名稱
+  PROGRAM: '半導體學程',
+  COURSES: [   // 學程四門課（共 12 學分）
+    { ic:'🧪', name:'半導體基本概念', text:'認識什麼是半導體、晶片能做什麼，以及台灣在全球產業的位置。' },
+    { ic:'🏭', name:'半導體製程介紹', text:'用白話看懂一片晶圓變成晶片的主要步驟，就像這個遊戲。' },
+    { ic:'📊', name:'ERP 企業資源規劃', text:'學會用系統管理採購、生產、庫存與出貨，是科技廠每天都在用的工具。' },
+    { ic:'📣', name:'半導體行銷推廣', text:'了解晶片怎麼賣給全世界的客戶，學習科技產業的行銷與業務。' }
+  ]
 };
-/* 10 道製程（教學簡化版）：順序就是正確答案，請老師審閱文字 */
+/* 12 道製程（教學簡化版）：陣列順序就是正確答案，請老師審閱文字
+   tip：卡片上的一句白話說明；text：結果頁的詳細說明 */
 const STEPS = [
-  { ic:'🏖️', name:'矽砂純化', phase:'材料',
-    text:'從石英砂（二氧化矽）提煉出純度極高的多晶矽，晶片用的矽純度要達 99.999999999%（11 個 9）。' },
-  { ic:'🔥', name:'拉晶長晶', phase:'材料',
-    text:'把多晶矽在高溫中熔化，用晶種慢慢旋轉拉起，長成一整根圓柱形的「單晶矽晶棒」。' },
-  { ic:'🔪', name:'切片拋光', phase:'材料',
-    text:'把晶棒切成薄片，再研磨、拋光到像鏡子一樣平滑，就是一片片的「晶圓」。' },
-  { ic:'🌫️', name:'氧化', phase:'前段',
-    text:'在高溫爐管中讓晶圓表面長出一層二氧化矽薄膜，當作保護層與絕緣層。' },
-  { ic:'🧴', name:'塗佈光阻', phase:'前段',
-    text:'在晶圓上均勻塗上一層對光敏感的「光阻」，就像相機底片，準備把電路圖案印上去。' },
-  { ic:'💡', name:'曝光顯影', phase:'前段',
-    text:'用光透過「光罩」把電路圖案照到光阻上，再用顯影液洗出圖案，這一步也叫「微影」。' },
-  { ic:'⚗️', name:'蝕刻', phase:'前段',
-    text:'把沒有光阻保護的部分去除，在晶圓上刻出電路的形狀，之後再把剩下的光阻清掉。' },
-  { ic:'⚛️', name:'離子佈植', phase:'前段',
-    text:'把硼、磷等離子打進矽裡，改變矽的導電特性，做出電晶體的開關結構。' },
-  { ic:'🔗', name:'金屬導線', phase:'前段',
-    text:'沉積銅等金屬，把數十億個電晶體連接起來，形成多層的電路線路。' },
-  { ic:'📦', name:'測試封裝', phase:'後段',
-    text:'先測試晶圓上每顆晶片，再切割成一顆顆晶粒，裝進外殼並接上接腳，最後測試合格才出貨。' }
+  { ic:'💿', name:'矽晶圓製造', phase:'材料', tip:'把沙子提煉成矽，做成圓圓的薄片',
+    text:'從沙子提煉出超高純度的矽，長成圓柱狀的晶棒，再切成薄片、拋光到像鏡子一樣，就是晶片的「地基」晶圓。' },
+  { ic:'🌫️', name:'氧化', phase:'前段', tip:'在晶圓表面長一層保護膜',
+    text:'把晶圓放進高溫爐，讓表面長出一層二氧化矽薄膜，當作保護層與絕緣層。' },
+  { ic:'🧴', name:'光阻塗佈', phase:'前段', tip:'塗上一層怕光的「底片」',
+    text:'在晶圓上均勻塗一層對光敏感的光阻，就像相機底片，準備把電路圖案印上去。' },
+  { ic:'💡', name:'曝光', phase:'前段', tip:'用光把電路圖案照上去',
+    text:'光線穿過畫有電路的「光罩」，把圖案照到光阻上，這是製程中最精密、最貴的步驟之一。' },
+  { ic:'🖼️', name:'顯影', phase:'前段', tip:'洗掉照過光的地方，圖案浮現',
+    text:'用顯影液把曝光過的光阻洗掉，電路圖案就像沖洗照片一樣出現在晶圓上。' },
+  { ic:'⚗️', name:'蝕刻', phase:'前段', tip:'照著圖案把多餘的材料刻掉',
+    text:'把沒有光阻保護的部分去掉，在晶圓上刻出電路形狀，完成後再把剩下的光阻清除。' },
+  { ic:'⚛️', name:'離子佈植', phase:'前段', tip:'打入特殊原子，讓矽能導電',
+    text:'把硼、磷等離子打進矽裡（也叫離子植入），改變導電特性，做出電晶體這個「小開關」。' },
+  { ic:'🧱', name:'薄膜沉積', phase:'前段', tip:'一層層鋪上金屬和絕緣層',
+    text:'在晶圓上鋪上金屬或絕緣薄膜，用來做導線，把數十億個電晶體連接起來。' },
+  { ic:'🪞', name:'化學機械研磨', phase:'前段', tip:'把表面磨平，才能再疊下一層',
+    text:'簡稱 CMP，用化學藥劑加上研磨把表面磨得非常平，下一層電路才疊得上去。' },
+  { ic:'🔍', name:'晶圓測試', phase:'後段', tip:'檢查每顆晶片能不能正常運作',
+    text:'用探針逐一測試晶圓上的每一顆晶片，把不合格的標記起來，良率高低直接影響公司獲利。' },
+  { ic:'🔪', name:'切割', phase:'後段', tip:'把晶圓切成一顆顆小晶片',
+    text:'用鑽石刀或雷射把晶圓切開，變成一顆顆獨立的晶粒（die）。' },
+  { ic:'📦', name:'封裝測試', phase:'後段', tip:'裝進外殼保護好，最後檢查出貨',
+    text:'把晶粒裝進外殼、接上接腳保護起來，再做最後測試，合格的晶片才出貨給客戶。' }
 ];
 /* =================================== */
 
+const N = STEPS.length;
 const app = document.getElementById('app');
 const snd = k => { try { window.GameSound && GameSound.play(k); } catch (e) {} };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-let order = [], filled = 0, resets = 0, wrongs = 0, t0 = 0, busy = false;
+let order = [], slots = [], cur = 0, resets = 0, t0 = 0, busy = false;
 
 function home() {
   app.innerHTML = `<section class="hero">
-    <span class="pill">半導體 × 製程 × 商管挑戰</span>
+    <span class="pill">半導體學程 × 製程小挑戰</span>
     <h1>晶片<em>誕生記</em></h1>
-    <p class="sub">手機、電腦、AI 都少不了晶片，<br>但一粒沙子要怎麼變成晶片呢？</p>
+    <p class="sub">手機、電腦、AI 都少不了晶片，<br>但一片晶圓要經過哪些製程才會變成晶片呢？</p>
     <div class="journey">🏖️<i>➜</i>💿<i>➜</i>🔬<i>➜</i>📱</div>
-    <p class="sub"><b>把 10 道製程排出正確順序</b>，選錯就要從頭再來，<br>10 步全對就通關！</p>
-    <div class="rules"><span>🔢 10 道製程</span><span>👆 依序點選</span><span>🔁 選錯重來</span><span>🏆 全對通關</span></div>
+    <p class="sub"><b>把 ${N} 道製程依序填進 ${N} 個空格</b>，<br>${N} 格全對才算滿分，有錯就重新開始！</p>
+    <div class="rules"><span>🔢 ${N} 道製程</span><span>👆 點選填入</span><span>✅ 全對滿分</span><span>🔁 有錯重來</span></div>
     <button class="primary" onclick="start()">開始製造晶片 🔬</button>
-    <p class="hint">免登入・沒有時間限制・選錯會告訴你正確答案</p>
+    <p class="hint">免登入・沒有時間限制・填錯的格子點一下可以拿回來</p>
   </section>`;
 }
 
 function start() {
   snd('start');
-  resets = 0; wrongs = 0; t0 = Date.now();
+  resets = 0; t0 = Date.now();
   if (window.LTU) LTU.track('chip-flow', 'start');
   newRound();
 }
 
 function newRound() {
-  order = shuffle(STEPS.map((_, i) => i)); filled = 0; busy = false;
+  order = shuffle(STEPS.map((_, i) => i)); slots = Array(N).fill(null); cur = 0; busy = false;
   render(); window.scrollTo(0, 0);
 }
 
+const filledCount = () => slots.filter(v => v !== null).length;
+
 function render() {
-  app.innerHTML = `<div class="topline"><span class="pill">第 ${filled < 10 ? filled + 1 : 10} / 10 步</span>
+  app.innerHTML = `<div class="topline"><span class="pill" id="count"></span>
       <span class="stats">🔁 重來 ${resets} 次</span>
       <button class="secondary" onclick="home()">回首頁</button></div>
-    <div class="progress"><div style="width:${filled * 10}%"></div></div>
-    <div class="ask"><h2 id="ask">第 ${filled + 1} 步是什麼？</h2><p>從下方選出這一步的製程，點一下就會放進去。</p></div>
+    <div class="progress"><div></div></div>
+    <div class="ask"><h2 id="ask"></h2><p>點下方的製程卡片，就會填進<b>閃爍的空格</b>；填錯了點一下空格可以拿回來。</p></div>
     <div class="board">
-      <div class="panel slotsP"><h3>🏭 晶片生產線</h3><ol class="slots" id="slots"></ol></div>
+      <div class="panel slotsP"><h3>🏭 晶片生產線</h3><ol class="slots" id="slots"></ol>
+        <button class="primary submit" id="submit" onclick="check()">送出答案 ✅</button></div>
       <div class="panel"><h3>🧩 製程卡片</h3><div class="pool" id="pool"></div></div>
     </div>`;
   document.getElementById('pool').innerHTML = order.map(i =>
-    `<button class="step" data-i="${i}" onclick="pick(${i},this)"><span class="ic">${STEPS[i].ic}</span>${esc(STEPS[i].name)}</button>`).join('');
-  drawSlots();
+    `<button class="step" id="c${i}" onclick="pick(${i})"><span class="ic">${STEPS[i].ic}</span><span class="nm">${esc(STEPS[i].name)}</span><span class="tip">${esc(STEPS[i].tip)}</span></button>`).join('');
+  draw();
 }
 
-function drawSlots() {
-  document.getElementById('slots').innerHTML = STEPS.map((s, i) => {
-    const cls = i < filled ? 'done' : i === filled ? 'now' : '';
-    const t = i < filled ? `${s.ic} ${esc(s.name)}` : i === filled ? '← 選這一步' : '？';
-    return `<li class="slot ${cls}"><span class="n">${i + 1}</span><span class="t">${t}</span></li>`;
+function draw() {
+  const f = filledCount(), full = f === N;
+  document.getElementById('slots').innerHTML = slots.map((v, i) => {
+    const cls = v !== null ? 'done' : (i === cur && !full) ? 'now' : '';
+    const t = v !== null ? `${STEPS[v].ic} ${esc(STEPS[v].name)}` : i === cur ? '← 填這格' : '？';
+    const label = v !== null ? `第 ${i + 1} 格：${STEPS[v].name}，點一下拿回` : `第 ${i + 1} 格：空格`;
+    return `<li><button class="slot ${cls}" onclick="slotTap(${i})" aria-label="${esc(label)}"><span class="n">${i + 1}</span><span class="t">${t}</span></button></li>`;
   }).join('');
-  document.querySelector('.progress div').style.width = filled * 10 + '%';
-  document.querySelector('.topline .pill').textContent = `第 ${Math.min(filled + 1, 10)} / 10 步`;
-  const ask = document.getElementById('ask'); if (ask) ask.textContent = `第 ${filled + 1} 步是什麼？`;
+  STEPS.forEach((_, i) => document.getElementById('c' + i).classList.toggle('used', slots.includes(i)));
+  document.querySelector('.progress div').style.width = (f / N * 100) + '%';
+  document.getElementById('count').textContent = `已填 ${f} / ${N} 格`;
+  document.getElementById('ask').textContent = full ? '全部填好了！確認後按「送出答案」' : `第 ${cur + 1} 道製程是什麼？`;
+  const sub = document.getElementById('submit');
+  sub.classList.toggle('hidden', !full);
+  if (full) sub.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 
-function pick(i, btn) {
+function nextEmpty(from) {
+  for (let k = 0; k < N; k++) { const i = (from + k) % N; if (slots[i] === null) return i; }
+  return -1;
+}
+
+function pick(i) {
+  if (busy || slots.includes(i) || filledCount() === N) return;
+  slots[cur] = i;
+  const nx = nextEmpty(cur + 1); if (nx >= 0) cur = nx;
+  draw();
+}
+
+function slotTap(i) {
   if (busy) return;
-  if (i === filled) {
-    snd('correct');
-    btn.classList.add('used');
-    filled++;
-    drawSlots();
-    toast(`✅ 第 ${filled} 步：${STEPS[i].name}`);
-    if (filled === 10) { busy = true; setTimeout(win, 700); }
-    return;
-  }
-  busy = true; wrongs++; snd('wrong');
-  btn.classList.add('bad');
-  setTimeout(() => wrong(i), 450);
+  if (slots[i] !== null) slots[i] = null;   // 拿回卡片
+  cur = i;
+  draw();
 }
 
-function wrong(i) {
-  const right = STEPS[filled], picked = STEPS[i];
+function check() {
+  if (busy || filledCount() < N) return;
+  const ok = slots.filter((v, i) => v === i).length;
+  if (ok === N) { busy = true; setTimeout(win, 300); return; }
+  busy = true; snd('wrong');
+  if (window.LTU) LTU.track('chip-flow', 'check', { score: Math.round(ok / N * 100), result: `答對 ${ok}/${N}`, cleared: false });
   const m = document.createElement('div'); m.className = 'modal';
   m.innerHTML = `<div class="card" role="dialog" aria-modal="true">
-      <div class="big">💥</div><h2>選錯了，要重來！</h2>
-      <div class="explain">第 ${filled + 1} 步應該是 <b>${right.ic} ${esc(right.name)}</b><br>${esc(right.text)}</div>
-      <div class="explain">你選的 <b>${picked.ic} ${esc(picked.name)}</b> 是第 ${i + 1} 步。</div>
-      <p class="hint">記住順序，再挑戰一次！</p>
-      <button class="primary" id="again">從第 1 步重新開始 🔁</button></div>`;
+      <div class="big">💥</div><h2>答對 ${ok} / ${N} 格</h2>
+      <p class="hint">要 ${N} 格全對才算滿分，再挑戰一次！</p>
+      <ol class="mark">${slots.map((v, i) => `<li class="${v === i ? 'y' : 'x'}"><span>${v === i ? '✅' : '❌'}</span>${i + 1}. ${esc(STEPS[v].name)}</li>`).join('')}</ol>
+      <p class="hint">小提示：先有晶圓，再「塗光阻 → 曝光 → 顯影 → 蝕刻」把圖案刻上去，最後才測試、切割、封裝。</p>
+      <button class="primary" id="again">重新開始 🔁</button></div>`;
   document.body.appendChild(m);
   const b = m.querySelector('#again'); b.focus();
   b.onclick = () => { m.remove(); resets++; newRound(); };
-}
-
-function toast(msg) {
-  document.querySelectorAll('.toast').forEach(t => t.remove());
-  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
-  document.body.appendChild(t); setTimeout(() => t.remove(), 1400);
 }
 
 function win() {
@@ -246,9 +280,9 @@ function win() {
   const sec = Math.round((Date.now() - t0) / 1000);
   const time = sec >= 60 ? `${Math.floor(sec / 60)} 分 ${sec % 60} 秒` : `${sec} 秒`;
   const title = resets === 0 ? '製程大師' : resets <= 2 ? '晶圓廠工程師' : '堅持到底的製程新秀';
-  if (window.LTU) LTU.track('chip-flow', 'finish', { score: 100, result: title, cleared: true, resets, wrongs, seconds: sec });
+  if (window.LTU) LTU.track('chip-flow', 'finish', { score: 100, result: title, cleared: true, resets, seconds: sec });
   app.innerHTML = `<section class="result card">
-      <div class="medal">🏆</div><span class="pill">10 道製程全對・恭喜通關</span>
+      <div class="medal">🏆</div><span class="pill">${N} 道製程全對・滿分 100</span>
       <h2>${title}！</h2>
       <div class="scorebox"><div><b>${resets}</b>重來次數</div><div><b>${time}</b>花費時間</div></div>
       <div class="prize"><b>🎁 通關獎勵</b><br>在下方留下資料就能拿到兌換碼，請出示給攤位老師領獎。獎品內容與數量依現場公告。</div>
@@ -257,14 +291,15 @@ function win() {
     <section class="card section"><h3>📮 留下資料，領取兌換碼</h3>
       <p class="hint">留下聯絡方式，我們會提供${esc(CONFIG.PROGRAM)}與招生資訊給你。</p><div id="lead"></div></section>
     <section class="card section">
-      <h3 style="margin-top:0">🔬 一粒沙變成晶片的旅程</h3>
+      <h3 style="margin-top:0">🔬 晶片從無到有的 ${N} 道製程</h3>
       <ol class="flow">${STEPS.map((s, i) => `<li><span class="ic">${s.ic}</span><div><b>${i + 1}. ${esc(s.name)}</b><span class="phase${s.phase === '後段' ? ' back' : ''}">${s.phase}</span><p>${esc(s.text)}</p></div></li>`).join('')}</ol>
-      <p class="hint" style="text-align:left">實際產線中，塗佈光阻到蝕刻、離子佈植這些步驟會重複幾十次，一層一層把電路疊上去，一顆先進晶片可能要上千道工序、花好幾個月才完成。</p>
+      <p class="hint" style="text-align:left">實際產線中，光阻塗佈到化學機械研磨這些步驟會重複幾十次，一層一層把電路疊上去，一顆先進晶片可能要上千道工序、花好幾個月才完成。</p>
     </section>
-    <section class="card section"><h3>為什麼商管學院要學半導體？</h3>
-      <p>臺灣是全球半導體重鎮，從晶圓製造到封裝測試都有世界級企業。產業除了需要工程師，也需要懂<b>生產管理、供應鏈、品質管理、國際貿易與財務</b>的人才。</p>
-      <p>嶺東${esc(CONFIG.PROGRAM)}讓你同時看懂製程與產業，成為科技業需要的跨領域管理人才。</p></section>`;
-  if (window.LTU) LTU.leadForm(document.getElementById('lead'), { game: 'chip-flow', result: `${title}（重來 ${resets} 次，${time}）`, codePrefix: 'LTU' });
+    <section class="card section"><h3>🎓 商管學院${esc(CONFIG.PROGRAM)}（12 學分・4 門課）</h3>
+      <p>不用是理工科也能學！我們只學<b>看得懂產業的概念</b>，再加上商管專長，成為科技業需要的跨領域人才。</p>
+      <ol class="flow">${CONFIG.COURSES.map(c => `<li><span class="ic">${c.ic}</span><div><b>${esc(c.name)}</b><p>${esc(c.text)}</p></div></li>`).join('')}</ol>
+      <p>臺灣是全球半導體重鎮，產業除了需要工程師，也需要懂<b>生產管理、ERP、供應鏈、行銷與國際貿易</b>的人才。</p></section>`;
+  if (window.LTU) LTU.leadForm(document.getElementById('lead'), { game: 'chip-flow', result: `${title}（滿分，重來 ${resets} 次，${time}）`, codePrefix: 'LTU' });
   window.scrollTo(0, 0);
 }
 
