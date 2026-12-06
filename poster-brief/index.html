@@ -34,7 +34,7 @@ h1 em{font-style:normal;color:var(--main)}
 .demo{display:flex;justify-content:center;align-items:center;gap:10px;margin:18px 0 6px;flex-wrap:wrap}
 .demo .bubble{background:#fff;border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:10px 14px;font-size:16px;max-width:240px;text-align:left;line-height:1.5}
 .demo i{font-style:normal;font-size:26px;color:#d9a3b8}
-.demo svg{width:78px;border-radius:8px;box-shadow:0 4px 10px #0002}
+.demo svg{width:96px;border-radius:8px;box-shadow:0 4px 10px #0002}
 .rules{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
 .rules span{background:#fff;border-radius:16px;padding:11px 16px;font-weight:800;font-size:17px;border:2px solid var(--line)}
 .hint{font-size:17px;color:var(--muted);line-height:1.65}
@@ -137,7 +137,7 @@ footer a{color:inherit;font-weight:700}
 <body>
 <header><b>🎨 嶺東科技大學・商管學院</b><span>好的行銷，從聽懂客戶開始</span></header>
 <main class="wrap" id="app"></main>
-<footer>招生攤位互動學習｜海報皆為程式繪製的示意圖，客戶與店名均為虛構。<br><a href="../">🎮 更多商管學院互動遊戲</a></footer>
+<footer>招生攤位互動學習｜客戶與店名均為虛構；海報照片來自 <a href="https://unsplash.com/" target="_blank" rel="noopener">Unsplash</a>（Unsplash License 免費授權）。<br><a href="../">🎮 更多商管學院互動遊戲</a></footer>
 
 <script src="../assets/ltu-data.js?v=3"></script>
 <script src="../world-money/sound.js?v=1"></script>
@@ -157,270 +157,203 @@ const CONFIG = {
   ]
 };
 
+/* 照片：Unsplash 免費授權照片（Unsplash License，可免費商用）。換照片只要改這裡的代號 */
+const PHOTOS = {
+  sheep:     'photo-1484557985045-edf25e08da73', // 綠色草原上的白色綿羊
+  sheepSnow: 'photo-1647533314117-fbaa85073c52', // 雪地上的羊群
+  mango:     'photo-1623065422902-30a2d299bbe4', // 芒果冰沙與芒果
+  bubbleTea: 'photo-1774979300628-12e379acea7b', // 珍珠奶茶
+  mooncake:  'photo-1782029680974-e07c93389f52', // 月餅與茶壺
+  zongzi:    'photo-1590330813083-fc22d4b6a48c', // 粽子
+  xmas:      'photo-1761295142589-8dc02f83a514', // 聖誕樹與禮物
+  jackDark:  'photo-1633628569245-1a939e025ebb', // 黑暗中的南瓜燈
+  berry:     'photo-1695217682346-c03f0a540806', // 草莓莓果甜點
+  choco:     'photo-1640806354740-d47c98c190ea', // 巧克力杯子蛋糕
+  kitten:    'photo-1560114928-40f1f1eb26a0',   // 草地上的橘色小貓
+  puppy:     'photo-1600804340584-c7db2eacf0bf', // 草地上的黃金獵犬幼犬
+  beach:     'photo-1603477849227-705c424d1d80', // 白天的椰子樹海灘
+  seaNight:  'photo-1536183922588-166604504d5e', // 月光下的海
+  hotCoffee: 'photo-1766747021051-b2d2e8610883', // 冒熱氣的咖啡
+  iced:      'photo-1461023058943-07fcbe16d735', // 冰拿鐵
+  iced2:     'photo-1517701550927-30cf4ba1dba5', // 冰咖啡
+  couple:    'photo-1542557497-4c7b03d0d245',   // 海邊約會晚餐的情侶
+  food:      'photo-1737625774896-54104d4afc22', // 一桌食物（沒有人）
+  run:       'photo-1613936360976-8f35cf0e5461', // 一群人在馬路上跑步
+  bike:      'photo-1517649763962-0c623066013b', // 一群人騎腳踏車
+  cocoa:     'photo-1637572815755-c4b80092dce1', // 加棉花糖的熱可可
+  jack:      'photo-1477516561410-f0b5dd8319e4', // 夜晚發光的南瓜燈
+  squash:    'photo-1508298593117-02b95f83abca'  // 一堆普通南瓜
+};
+const photoURL = (k, w = 720) => `https://images.unsplash.com/${PHOTOS[k]}?auto=format&fit=crop&w=${w}&h=${Math.round(w * 4 / 3)}&q=70`;
+
 /* 題庫
    brief：客戶需求原文（<b> 是重點）；points：驗收重點（解說用）
-   base：正確海報；wrong：干擾海報＝正確海報只改關鍵細節（set 改設定、items 改數量），why 是錯在哪
+   base：正確海報；wrong：干擾海報＝正確海報只改一個關鍵細節（set 改設定），why 是錯在哪
    group：同一局不會出現兩題同 group
-   海報設定：scene 場景(summer/spring/autumn/winter/night/beach/beachNight/plain)、items 物件與數量、
-            title 標題、sub 副標、band 標題底色、titlePos 標題位置(top/bottom)、badge 貼紙文字、bg 純色背景… */
+   海報設定：photo 照片、brand 店名、title 標題、sub 副標、band 標題底色、titlePos 標題位置(top/bottom)、badge 貼紙文字、badgeColor 貼紙顏色 */
 const QUESTIONS = [
   { id:'sheep', group:'牧場', ic:'🐑', who:'綿羊牧場・王老闆', what:'暑假活動海報',
-    brief:'我們牧場暑假要辦活動！海報上請畫<b>7 隻小綿羊</b>和<b>3 棵樹</b>，場景要是<b>夏天</b>，標題寫<b>「綿羊牧場夏日祭」</b>。',
-    points:['7 隻小綿羊','3 棵樹','夏天的場景','標題「綿羊牧場夏日祭」'],
-    base:{ scene:'summer', items:{ tree:3, sheep:7 }, title:'綿羊牧場夏日祭', sub:'7/20–8/31 每天開放', band:'#2b8a3e' },
+    brief:'牧場暑假要辦活動！照片要用<b>綠色草原上的綿羊</b>，標題寫<b>「綿羊牧場夏日祭」</b>，貼紙寫<b>「門票半價」</b>。',
+    points:['綠色草原上的綿羊照片','標題「綿羊牧場夏日祭」','貼紙「門票半價」'],
+    base:{ photo:'sheep', brand:'綿羊牧場', title:'綿羊牧場夏日祭', sub:'7/20–8/31 每天開放', badge:'門票半價', band:'#2b8a3e' },
     wrong:[
-      { items:{ sheep:6 }, why:['綿羊只有 6 隻，客戶要 7 隻'] },
-      { set:{ scene:'autumn' }, why:['畫成秋天（橘色樹葉、落葉），客戶要夏天'] },
-      { items:{ tree:2, sheep:6 }, why:['只有 2 棵樹，客戶要 3 棵','綿羊只有 6 隻'] }
+      { set:{ photo:'sheepSnow' }, why:['照片是雪地裡的羊，客戶要綠色草原（夏天）'] },
+      { set:{ badge:'門票8折' }, why:['貼紙寫「門票8折」，客戶要「門票半價」'] },
+      { set:{ title:'綿羊牧場冬日祭' }, why:['標題寫成「綿羊牧場冬日祭」，客戶要「夏日祭」'] }
     ],
-    tip:'客戶寫下的數量、季節、標題，就是設計師交稿時的「驗收標準」。每一條都對到，客戶才會說 OK！' },
+    tip:'客戶寫下的照片、標題、優惠，就是設計師交稿時的「驗收標準」。每一條都對到，客戶才會說 OK！' },
 
   { id:'mango', group:'飲料', ic:'🥤', who:'夏天果茶舖・林店長', what:'新品上市海報',
-    brief:'新品「芒果冰沙」要上市！海報<b>主色用橘黃色</b>，畫<b>2 杯飲料</b>，<b>右上角</b>貼一張寫<b>「第二杯半價」</b>的貼紙。',
-    points:['主色是橘黃色','2 杯飲料','右上角有貼紙','貼紙寫「第二杯半價」'],
-    base:{ scene:'plain', bg:'#fff1cc', band:'#f08c00', items:{ cup:2 }, drink:'#ffb52e', title:'芒果冰沙新上市', sub:'夏天就是要喝冰的', badge:'第二杯半價', badgeColor:'#e8590c' },
+    brief:'新品「芒果冰沙」要上市！照片要放<b>芒果冰沙</b>，海報<b>主色用橘黃色</b>，貼紙寫<b>「第二杯半價」</b>。',
+    points:['芒果冰沙的照片','主色是橘黃色','貼紙「第二杯半價」'],
+    base:{ photo:'mango', brand:'夏天果茶舖', title:'芒果冰沙新上市', sub:'夏天就是要喝冰的', badge:'第二杯半價', band:'#f08c00', badgeColor:'#e03131' },
     wrong:[
-      { set:{ band:'#d6336c', bg:'#ffe3ef', drink:'#f783ac' }, why:['主色變成粉紅色，客戶要橘黃色'] },
-      { items:{ cup:3 }, why:['畫了 3 杯飲料，客戶要 2 杯'] },
+      { set:{ photo:'bubbleTea' }, why:['照片是珍珠奶茶，不是新品芒果冰沙'] },
+      { set:{ band:'#d6336c' }, why:['主色變成粉紅色，客戶要橘黃色'] },
       { set:{ badge:'買一送一' }, why:['貼紙寫「買一送一」，客戶的優惠是「第二杯半價」'] }
     ],
     tip:'優惠內容寫錯是行銷大忌！「買一送一」和「第二杯半價」成本差很多，印錯了店家可能要賠錢。' },
 
   { id:'moon', group:'節慶', ic:'🥮', who:'月光餅舖・陳師傅', what:'中秋禮盒海報',
-    brief:'中秋節月餅禮盒的海報：要是<b>晚上</b>，天上掛著<b>圓圓的滿月</b>，地上有<b>4 隻小白兔</b>，標題寫<b>「月圓人團圓」</b>。',
-    points:['晚上的場景','圓圓的滿月','4 隻小白兔','標題「月圓人團圓」'],
-    base:{ scene:'night', moon:'full', items:{ rabbit:4 }, title:'月圓人團圓', sub:'中秋月餅禮盒 預購中', band:'#c92a2a' },
+    brief:'中秋節禮盒海報：照片要放<b>月餅</b>，標題寫<b>「月圓人團圓」</b>，副標題寫<b>「中秋禮盒 預購中」</b>。',
+    points:['月餅的照片','標題「月圓人團圓」','副標題「中秋禮盒 預購中」'],
+    base:{ photo:'mooncake', brand:'月光餅舖', title:'月圓人團圓', sub:'中秋禮盒 預購中', band:'#c92a2a' },
     wrong:[
-      { set:{ moon:'crescent' }, why:['天上是彎彎的月亮，中秋節要圓圓的滿月'] },
-      { items:{ rabbit:3 }, why:['只有 3 隻兔子，客戶要 4 隻'] },
-      { set:{ scene:'summer' }, why:['畫成大太陽的白天，客戶要晚上'] }
+      { set:{ photo:'zongzi' }, why:['照片是粽子（端午節），不是月餅'] },
+      { set:{ sub:'端午禮盒 預購中' }, why:['副標題寫成「端午禮盒」，節日搞錯了'] },
+      { set:{ title:'花好月圓夜' }, why:['標題寫成「花好月圓夜」，客戶指定「月圓人團圓」'] }
     ],
-    tip:'節慶海報要抓住大家心中的「符號」：中秋＝滿月、玉兔。符號對了，看的人一秒就懂。' },
+    tip:'節慶海報要抓住大家心中的「符號」：中秋＝月餅、滿月。符號對了，看的人一秒就懂。' },
 
   { id:'xmas', group:'節慶', ic:'🎄', who:'森林百貨・行銷部', what:'聖誕特賣海報',
-    brief:'聖誕節特賣海報：場景是<b>下雪的冬天</b>，畫<b>1 棵聖誕樹</b>和<b>5 個禮物盒</b>，貼紙寫<b>「全館8折」</b>。',
-    points:['下雪的冬天','1 棵聖誕樹','5 個禮物盒','貼紙寫「全館8折」'],
-    base:{ scene:'winter', items:{ xtree:1, gift:5 }, title:'聖誕快樂購', sub:'12/20–12/25 限定', badge:'全館8折', band:'#2b8a3e', badgeColor:'#e03131' },
+    brief:'聖誕節特賣海報：照片要有<b>聖誕樹和禮物</b>，貼紙寫<b>「全館8折」</b>，標題放在<b>海報最上面</b>。',
+    points:['聖誕樹和禮物的照片','貼紙「全館8折」','標題在最上面'],
+    base:{ photo:'xmas', brand:'森林百貨', title:'聖誕快樂購', sub:'12/20–12/25 限定', badge:'全館8折', band:'#2b8a3e', badgeColor:'#e03131' },
     wrong:[
+      { set:{ photo:'jackDark' }, why:['照片是萬聖節的南瓜燈，不是聖誕節'] },
       { set:{ badge:'全館9折' }, why:['貼紙寫「全館9折」，客戶要「全館8折」'] },
-      { items:{ gift:4 }, why:['只有 4 個禮物盒，客戶要 5 個'] },
-      { set:{ scene:'spring' }, why:['沒有下雪，畫成開花的春天，客戶要冬天'] }
+      { set:{ titlePos:'bottom' }, why:['標題放在最下面，客戶要放在最上面'] }
     ],
     tip:'折扣數字是消費者最在意的資訊，一個數字錯，整批海報就要重印。行銷人交稿前一定要再核對一次！' },
 
-  { id:'cupcake', group:'甜點', ic:'🧁', who:'小甜甜烘焙坊・張小姐', what:'草莓季海報',
-    brief:'草莓季限定杯子蛋糕！海報<b>背景用粉紅色</b>，畫<b>6 個杯子蛋糕</b>，每個上面都要有<b>一顆草莓</b>，標題寫「草莓季限定」。',
-    points:['粉紅色背景','6 個杯子蛋糕','上面放草莓','標題「草莓季限定」'],
-    base:{ scene:'plain', bg:'#ffe0ea', band:'#e64980', items:{ cupcake:6 }, topping:'berry', title:'草莓季限定', sub:'每天限量 50 顆' },
+  { id:'berry', group:'甜點', ic:'🍓', who:'小甜甜烘焙坊・張小姐', what:'草莓季海報',
+    brief:'草莓季海報：照片要放<b>草莓甜點</b>，海報<b>主色用粉紅色</b>，標題寫<b>「草莓季限定」</b>。',
+    points:['草莓甜點的照片','主色是粉紅色','標題「草莓季限定」'],
+    base:{ photo:'berry', brand:'小甜甜烘焙坊', title:'草莓季限定', sub:'每天限量 50 份', band:'#e64980', badge:'新品', badgeColor:'#f08c00' },
     wrong:[
-      { set:{ topping:'choco' }, why:['蛋糕上放的是巧克力，客戶要草莓'] },
-      { items:{ cupcake:5 }, why:['只有 5 個杯子蛋糕，客戶要 6 個'] },
-      { set:{ bg:'#dbeafe', band:'#1c7ed6' }, why:['背景變成藍色，客戶要粉紅色'] }
+      { set:{ photo:'choco' }, why:['照片是巧克力杯子蛋糕，不是草莓甜點'] },
+      { set:{ band:'#1c7ed6' }, why:['主色變成藍色，客戶要粉紅色'] },
+      { set:{ title:'莓果季限定' }, why:['標題寫成「莓果季限定」，客戶要「草莓季限定」'] }
     ],
-    tip:'商品圖一定要「畫對產品」：草莓季卻放巧克力，顧客來店會覺得被騙，這就是「廣告不實」。' },
+    tip:'商品照一定要「放對產品」：草莓季卻放巧克力蛋糕，顧客來店會覺得被騙，這就是「廣告不實」。' },
 
-  { id:'pets', group:'動物', ic:'🐾', who:'愛心動物之家・志工隊', what:'認養活動海報',
-    brief:'寵物認養活動海報：要畫<b>3 隻貓</b>和<b>2 隻狗</b>，場景是<b>春天</b>，副標題一定要寫<b>「以認養代替購買」</b>。',
-    points:['3 隻貓','2 隻狗','春天的場景','副標題「以認養代替購買」'],
-    base:{ scene:'spring', items:{ tree:2, cat:3, dog:2 }, title:'毛孩找家日', sub:'以認養代替購買', band:'#7048e8' },
+  { id:'cats', group:'動物', ic:'🐾', who:'愛心動物之家・志工隊', what:'認養活動海報',
+    brief:'這次是<b>貓咪</b>認養會！照片主角要是<b>貓咪</b>，副標題一定要寫<b>「以認養代替購買」</b>，貼紙寫日期<b>「4/12 週六」</b>。',
+    points:['貓咪的照片','副標題「以認養代替購買」','貼紙「4/12 週六」'],
+    base:{ photo:'kitten', brand:'愛心動物之家', title:'貓咪找家日', sub:'以認養代替購買', badge:'4/12 週六', band:'#7048e8', badgeColor:'#f08c00' },
     wrong:[
-      { items:{ cat:2, dog:3 }, why:['貓狗數量反了：只有 2 隻貓、卻有 3 隻狗'] },
-      { set:{ scene:'autumn' }, why:['畫成秋天，客戶要春天'] },
-      { set:{ sub:'可愛寵物特價中' }, why:['副標題寫「可愛寵物特價中」，認養活動不是在賣寵物，訊息完全錯了'] }
+      { set:{ photo:'puppy' }, why:['照片是小狗，這次是貓咪認養會'] },
+      { set:{ sub:'可愛貓咪特價中' }, why:['副標題寫「可愛貓咪特價中」，認養不是賣寵物，訊息完全錯了'] },
+      { set:{ badge:'4/21 週六' }, why:['日期寫成 4/21，客戶要 4/12'] }
     ],
-    tip:'圖畫得再可愛，「文案」傳達的訊息錯了也沒用。行銷要先想清楚：這張海報想讓大家做什麼？' },
+    tip:'照片再可愛，「文案」傳達的訊息錯了也沒用。行銷要先想清楚：這張海報想讓大家做什麼？' },
 
   { id:'beach', group:'戶外', ic:'🏖️', who:'藍海觀光協會・黃專員', what:'海洋季活動海報',
-    brief:'夏日海洋季海報：<b>白天的海灘</b>，沙灘上有<b>2 把遮陽傘</b>，天上有<b>5 隻海鷗</b>，標題寫「夏日海洋季」。',
-    points:['白天的海灘','2 把遮陽傘','5 隻海鷗','標題「夏日海洋季」'],
-    base:{ scene:'beach', items:{ umbrella:2, gull:5 }, title:'夏日海洋季', sub:'7/1 起 熱鬧開跑', band:'#1971c2' },
+    brief:'夏日海洋季海報：照片要用<b>白天、陽光下的海灘</b>，標題寫<b>「夏日海洋季」</b>，副標題寫<b>「7/1 起 熱鬧開跑」</b>。',
+    points:['白天陽光海灘的照片','標題「夏日海洋季」','副標題「7/1 起 熱鬧開跑」'],
+    base:{ photo:'beach', brand:'藍海觀光協會', title:'夏日海洋季', sub:'7/1 起 熱鬧開跑', band:'#1971c2' },
     wrong:[
-      { items:{ gull:4 }, why:['海鷗只有 4 隻，客戶要 5 隻'] },
-      { items:{ umbrella:1 }, why:['只有 1 把遮陽傘，客戶要 2 把'] },
-      { set:{ scene:'beachNight' }, why:['畫成晚上的海灘，客戶要白天'] }
+      { set:{ photo:'seaNight' }, why:['照片是晚上的海，客戶要白天、陽光下的海灘'] },
+      { set:{ sub:'7/10 起 熱鬧開跑' }, why:['日期寫成 7/10，客戶要 7/1'] },
+      { set:{ title:'夏日沙灘季' }, why:['標題寫成「夏日沙灘季」，客戶要「夏日海洋季」'] }
     ],
-    tip:'觀光海報賣的是「氣氛」：白天、陽光、海鷗，讓人想立刻出門。場景畫錯，感覺就完全不同。' },
+    tip:'觀光海報賣的是「氣氛」：藍天、陽光、海灘，讓人想立刻出門。照片選錯，感覺就完全不同。' },
 
-  { id:'latte', group:'飲料', ic:'☕', who:'楓葉咖啡・吳老闆', what:'秋季新品海報',
-    brief:'秋季新品海報：場景要有<b>秋天的感覺</b>，畫<b>3 杯咖啡</b>，貼紙寫<b>「新品上市」</b>，標題就是品名<b>「楓糖拿鐵」</b>。',
-    points:['秋天的場景','3 杯咖啡','貼紙寫「新品上市」','標題「楓糖拿鐵」'],
-    base:{ scene:'autumn', items:{ tree:2, coffee:3 }, title:'楓糖拿鐵', sub:'秋天限定 暖心上市', badge:'新品上市', band:'#8b5a2b', badgeColor:'#e8590c' },
+  { id:'latte', group:'飲料', ic:'☕', who:'楓葉咖啡・吳老闆', what:'冬季飲品海報',
+    brief:'寒流來了要推熱飲！照片要放<b>冒著熱氣的熱咖啡</b>，標題寫<b>「暖暖熱拿鐵」</b>，貼紙寫<b>「第二杯10元」</b>。',
+    points:['冒熱氣的熱咖啡照片','標題「暖暖熱拿鐵」','貼紙「第二杯10元」'],
+    base:{ photo:'hotCoffee', brand:'楓葉咖啡', title:'暖暖熱拿鐵', sub:'寒流限定 早上 7 點開賣', badge:'第二杯10元', band:'#8b5a2b', badgeColor:'#e8590c' },
     wrong:[
-      { set:{ scene:'summer' }, why:['畫成綠油油的夏天，客戶要秋天的感覺'] },
-      { items:{ coffee:4 }, why:['畫了 4 杯咖啡，客戶要 3 杯'] },
-      { set:{ title:'焦糖拿鐵' }, why:['標題寫成「焦糖拿鐵」，品名錯了！客戶的新品是「楓糖拿鐵」'] }
+      { set:{ photo:'iced' }, why:['照片是加冰塊的冰咖啡，客戶要熱咖啡'] },
+      { set:{ badge:'第二杯半價' }, why:['貼紙寫「第二杯半價」，客戶要「第二杯10元」'] },
+      { set:{ title:'暖暖熱可可' }, why:['標題寫成「暖暖熱可可」，品名錯了！'] }
     ],
-    tip:'品名只差一個字，就變成另一個商品！文字類的錯誤最容易被忽略，校稿要一個字一個字看。' },
+    tip:'品名只差一兩個字，就變成另一個商品！文字類的錯誤最容易被忽略，校稿要一個字一個字看。' },
 
   { id:'love', group:'節慶', ic:'💝', who:'甜蜜小館・李經理', what:'情人節套餐海報',
-    brief:'情人節雙人套餐海報：<b>整張要粉紅色系</b>，畫<b>5 顆愛心</b>，副標題寫活動日期<b>「2/14 限定」</b>。',
-    points:['粉紅色系','5 顆愛心','副標題「2/14 限定」'],
-    base:{ scene:'plain', bg:'#ffe3ee', band:'#d6336c', items:{ heart:5 }, heartC:'#f03e3e', title:'情人節雙人套餐', sub:'2/14 限定' },
+    brief:'情人節雙人套餐海報：照片要有<b>一對情侶在用餐</b>，主色用<b>粉紅色</b>，副標題寫<b>「2/14 限定」</b>。',
+    points:['情侶用餐的照片','主色是粉紅色','副標題「2/14 限定」'],
+    base:{ photo:'couple', brand:'甜蜜小館', title:'情人節雙人套餐', sub:'2/14 限定', badge:'雙人1314元', band:'#d6336c', badgeColor:'#f03e3e' },
     wrong:[
+      { set:{ photo:'food' }, why:['照片只有一桌食物，沒有情侶'] },
       { set:{ sub:'3/14 限定' }, why:['日期寫成 3/14，客戶要 2/14'] },
-      { items:{ heart:4 }, why:['只有 4 顆愛心，客戶要 5 顆'] },
-      { set:{ bg:'#dbeafe', band:'#1c7ed6', heartC:'#4dabf7' }, why:['變成藍色系，客戶要粉紅色系'] }
+      { set:{ band:'#1c7ed6' }, why:['主色變成藍色，客戶要粉紅色'] }
     ],
     tip:'活動日期寫錯，顧客就會在錯的日子跑來。日期、時間、地點，是活動海報最重要的三件事。' },
 
   { id:'run', group:'戶外', ic:'🏃', who:'健康城市路跑協會', what:'路跑活動海報',
-    brief:'春季路跑海報：場景是<b>春天</b>，天空飄著<b>6 顆氣球</b>，副標題寫<b>「3/22（六）早上 7 點起跑」</b>。',
-    points:['春天的場景','6 顆氣球','副標題「3/22（六）早上 7 點起跑」'],
-    base:{ scene:'spring', items:{ tree:3, balloon:6 }, title:'春季健康路跑', sub:'3/22（六）早上 7 點起跑', band:'#0ca678' },
+    brief:'春季路跑海報：照片要是<b>一群人在路上跑步</b>，副標題寫<b>「3/22（六）早上 7 點起跑」</b>，貼紙寫<b>「免費報名」</b>。',
+    points:['一群人跑步的照片','副標題「3/22（六）早上 7 點起跑」','貼紙「免費報名」'],
+    base:{ photo:'run', brand:'健康城市路跑協會', title:'春季健康路跑', sub:'3/22（六）早上 7 點起跑', badge:'免費報名', band:'#0ca678', badgeColor:'#f08c00' },
     wrong:[
-      { items:{ balloon:5 }, why:['只有 5 顆氣球，客戶要 6 顆'] },
+      { set:{ photo:'bike' }, why:['照片是騎腳踏車，不是路跑'] },
       { set:{ sub:'3/22（六）晚上 7 點起跑' }, why:['副標題寫「晚上 7 點」，客戶要早上 7 點'] },
-      { set:{ scene:'winter' }, why:['畫成下雪的冬天，客戶要春天'] }
+      { set:{ badge:'報名費500' }, why:['貼紙寫「報名費500」，客戶要「免費報名」'] }
     ],
     tip:'「早上」和「晚上」只差一個字，跑者卻會整個錯過活動。重要資訊要特別放大、再三確認。' },
 
   { id:'cocoa', group:'飲料', ic:'☃️', who:'暖冬甜品屋・周店長', what:'冬季飲品海報',
-    brief:'冬季熱可可海報：場景要<b>下雪</b>，畫<b>2 杯熱可可</b>，貼紙寫<b>「買一送一」</b>，標題要用<b>深紅色</b>當底色。',
-    points:['下雪的場景','2 杯熱可可','貼紙寫「買一送一」','標題底色是深紅色'],
-    base:{ scene:'winter', items:{ tree:2, coffee:2 }, title:'暖暖熱可可', sub:'寒流來襲 一起取暖', badge:'買一送一', band:'#a51d2d', badgeColor:'#f08c00' },
+    brief:'冬季熱可可海報：照片要放<b>加了棉花糖的熱可可</b>，貼紙寫<b>「買一送一」</b>，標題要用<b>深紅色</b>當底色。',
+    points:['棉花糖熱可可的照片','貼紙「買一送一」','標題底色是深紅色'],
+    base:{ photo:'cocoa', brand:'暖冬甜品屋', title:'暖暖熱可可', sub:'寒流來襲 一起取暖', badge:'買一送一', band:'#a51d2d', badgeColor:'#f08c00' },
     wrong:[
+      { set:{ photo:'iced2' }, why:['照片是冰咖啡，客戶要棉花糖熱可可'] },
       { set:{ badge:'第二杯半價' }, why:['貼紙寫「第二杯半價」，客戶要「買一送一」'] },
-      { set:{ band:'#1864ab' }, why:['標題底色是藍色，客戶要深紅色'] },
-      { set:{ scene:'autumn' }, items:{ coffee:3 }, why:['沒有下雪（畫成秋天）','畫了 3 杯，客戶要 2 杯'] }
+      { set:{ band:'#1864ab' }, why:['標題底色是藍色，客戶要深紅色'] }
     ],
     tip:'顏色會影響感覺：深紅色讓人覺得溫暖，藍色比較清涼。品牌指定的顏色，就是它的「識別色」。' },
 
-  { id:'duck', group:'牧場', ic:'🦆', who:'親子農場・劉園長', what:'親子活動海報',
-    brief:'親子活動海報：畫<b>6 隻小鴨</b>和<b>1 棵樹</b>，場景是<b>夏天</b>，標題要放在<b>海報最下面</b>。',
-    points:['6 隻小鴨','1 棵樹','夏天的場景','標題放在最下面'],
-    base:{ scene:'summer', titlePos:'bottom', items:{ tree:1, duck:6 }, title:'小鴨池塘親子日', sub:'週末親子免費入園', band:'#e67700' },
+  { id:'halloween', group:'節慶', ic:'🎃', who:'星光遊樂園・企劃部', what:'萬聖節活動海報',
+    brief:'萬聖節派對海報：照片要用<b>晚上發光的南瓜燈</b>，標題寫<b>「萬聖節變裝派對」</b>，標題要放在<b>海報最下面</b>。',
+    points:['晚上發光南瓜燈的照片','標題「萬聖節變裝派對」','標題在最下面'],
+    base:{ photo:'jack', brand:'星光遊樂園', title:'萬聖節變裝派對', sub:'10/31（六）晚上 6 點', band:'#5f3dc4', titlePos:'bottom' },
     wrong:[
+      { set:{ photo:'squash' }, why:['照片是一堆普通南瓜，沒有刻臉、也沒有發光'] },
       { set:{ titlePos:'top' }, why:['標題放在最上面，客戶要放在最下面'] },
-      { items:{ duck:5 }, why:['只有 5 隻小鴨，客戶要 6 隻'] },
-      { set:{ scene:'spring' }, items:{ tree:2 }, why:['畫成春天（粉紅花樹）','有 2 棵樹，客戶要 1 棵'] }
+      { set:{ title:'萬聖節糖果派對' }, why:['標題寫成「萬聖節糖果派對」，客戶要「變裝派對」'] }
     ],
     tip:'版面配置也是需求的一部分：海報可能要貼在特定位置，標題放錯地方，可能會被擋住看不到。' }
 ];
 /* =================================== */
 
-/* ---------- SVG 海報繪製（全部程式產生，不用外部圖片） ---------- */
-const SCENES = {
-  summer:{ sky:['#6cc4f2','#d8f2ff'], ground:['#7cc95a','#5fae40'], tree:'green', deco:'sun' },
-  spring:{ sky:['#a6d8ff','#fff0f6'], ground:['#a6dc7a','#88c75c'], tree:'pink', deco:'petals' },
-  autumn:{ sky:['#ffbf80','#fff0d9'], ground:['#d99d42','#bf832e'], tree:'orange', deco:'leaves' },
-  winter:{ sky:['#a9c3dc','#eef4fa'], ground:['#ffffff','#dbe7f2'], tree:'bare', deco:'snow' },
-  night:{ sky:['#141d45','#384b8c'], ground:['#2e5a3b','#23492f'], tree:'night', deco:'moon' },
-  beach:{ sky:['#6cc4f2','#d8f2ff'], sea:'#2f9bd6', sand:'#f5d48a', deco:'sun' },
-  beachNight:{ sky:['#141d45','#384b8c'], sea:'#1d3f78', sand:'#a8925f', deco:'moon' }
-};
-const KIND = { tree:'back', xtree:'back', umbrella:'back', balloon:'sky', gull:'sky' };  // 其他都是前景
-const BALLOON = ['#ff6b6b','#ffd43b','#4dabf7','#69db7c','#da77f2','#ff922b','#f783ac'];
+/* ---------- 海報排版（真實照片＋文字、貼紙都由程式排版） ---------- */
 let uid = 0;
-
-function rng(seed) { return () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function hash(s) { let h = 7; for (const c of s) h = Math.imul(h, 31) + c.charCodeAt(0) | 0; return h; }
-const T = (x, y, k, body) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(2)})">${body}</g>`;
-
-const ICON = {
-  sheep: () => `<g stroke="#3a3a3a" stroke-width="3" stroke-linecap="round"><line x1="-9" y1="-9" x2="-9" y2="0"/><line x1="-2" y1="-9" x2="-2" y2="0"/><line x1="6" y1="-9" x2="6" y2="0"/></g>
-    <g fill="#fff" stroke="#b9b9b9" stroke-width="1.2"><circle cx="-11" cy="-17" r="8"/><circle cx="-2" cy="-22" r="9"/><circle cx="7" cy="-18" r="8"/><circle cx="-6" cy="-12" r="8"/><circle cx="5" cy="-11" r="8"/></g>
-    <ellipse cx="15" cy="-19" rx="6" ry="7.5" fill="#3a3a3a"/><circle cx="17" cy="-21" r="1.6" fill="#fff"/>`,
-  duck: () => `<ellipse cx="-2" cy="-10" rx="14" ry="9.5" fill="#ffd43b" stroke="#e0a800" stroke-width="1.2"/><path d="M-8 -12 q6 6 12 0" fill="none" stroke="#e0a800" stroke-width="2"/>
-    <circle cx="9" cy="-23" r="8" fill="#ffd43b" stroke="#e0a800" stroke-width="1.2"/><path d="M16 -24 L24 -21 L16 -18 Z" fill="#f76707"/><circle cx="11" cy="-25" r="1.7" fill="#222"/>`,
-  cat: () => `<path d="M10 -6 Q24 -8 19 -24" fill="none" stroke="#e8890c" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="0" cy="-10" rx="11" ry="10" fill="#f4a340"/>
-    <path d="M-9 -30 L-8 -42 L-1 -35 Z M9 -30 L8 -42 L1 -35 Z" fill="#f4a340"/><circle cx="0" cy="-27" r="10" fill="#f4a340"/>
-    <path d="M-6 -33 l2 4 M0 -35 v4 M6 -33 l-2 4" stroke="#c96f06" stroke-width="1.6"/><circle cx="-4" cy="-27" r="1.7" fill="#222"/><circle cx="4" cy="-27" r="1.7" fill="#222"/>
-    <path d="M-1.5 -23.5 h3 l-1.5 1.8 z" fill="#e8590c"/><g stroke="#7a4a1a" stroke-width=".8"><line x1="-4" y1="-22" x2="-14" y2="-24"/><line x1="-4" y1="-21" x2="-14" y2="-19"/><line x1="4" y1="-22" x2="14" y2="-24"/><line x1="4" y1="-21" x2="14" y2="-19"/></g>`,
-  dog: () => `<path d="M10 -12 q8 -4 8 -12" fill="none" stroke="#a8693a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="0" cy="-10" rx="12" ry="10" fill="#c98b55"/>
-    <circle cx="0" cy="-27" r="10" fill="#c98b55"/><ellipse cx="-10" cy="-25" rx="4.5" ry="9" fill="#6b3f1d"/><ellipse cx="10" cy="-25" rx="4.5" ry="9" fill="#6b3f1d"/>
-    <ellipse cx="0" cy="-22" rx="5.5" ry="4.5" fill="#f3d6b5"/><circle cx="0" cy="-24" r="2.2" fill="#222"/><circle cx="-4" cy="-29" r="1.7" fill="#222"/><circle cx="4" cy="-29" r="1.7" fill="#222"/>`,
-  rabbit: () => `<ellipse cx="-5" cy="-42" rx="3.8" ry="11" fill="#fff" stroke="#c9c9d6" stroke-width="1"/><ellipse cx="5" cy="-42" rx="3.8" ry="11" fill="#fff" stroke="#c9c9d6" stroke-width="1"/>
-    <ellipse cx="-5" cy="-42" rx="1.6" ry="7" fill="#ffc9de"/><ellipse cx="5" cy="-42" rx="1.6" ry="7" fill="#ffc9de"/>
-    <ellipse cx="0" cy="-10" rx="11" ry="10" fill="#fff" stroke="#c9c9d6" stroke-width="1"/><circle cx="0" cy="-26" r="9" fill="#fff" stroke="#c9c9d6" stroke-width="1"/>
-    <circle cx="-3.5" cy="-27" r="1.6" fill="#e64980"/><circle cx="3.5" cy="-27" r="1.6" fill="#e64980"/><circle cx="0" cy="-23" r="1.3" fill="#f783ac"/>`,
-  cup: s => `<path d="M-13 -46 L13 -46 L10 0 L-10 0 Z" fill="${s.drink || '#ffb52e'}" stroke="#fff" stroke-width="2"/><path d="M-9 -42 L-7 -6" stroke="#ffffff88" stroke-width="3" stroke-linecap="round"/>
-    <rect x="-15" y="-50" width="30" height="6" rx="3" fill="#fff"/><rect x="3" y="-68" width="4.5" height="20" rx="2" fill="#e03131" transform="rotate(12 5 -50)"/>
-    <g fill="#4a2c17"><circle cx="-5" cy="-5" r="2.4"/><circle cx="1" cy="-4" r="2.4"/><circle cx="6" cy="-6" r="2.4"/><circle cx="-2" cy="-9" r="2.4"/><circle cx="4" cy="-10" r="2.4"/></g>`,
-  coffee: () => `<path d="M-8 -38 q-4 -5 0 -10 M0 -38 q-4 -5 0 -10 M8 -38 q-4 -5 0 -10" fill="none" stroke="#ffffffcc" stroke-width="2" stroke-linecap="round"/>
-    <path d="M13 -26 q11 0 11 8 q0 8 -11 8" fill="none" stroke="#8b5a2b" stroke-width="4"/><rect x="-15" y="-32" width="28" height="32" rx="5" fill="#fff7ec" stroke="#8b5a2b" stroke-width="2.5"/>
-    <ellipse cx="-1" cy="-30" rx="11" ry="2.6" fill="#7a4a24"/><path d="M-1 -19 c-3 -4 -8 0 0 6 c8 -6 3 -10 0 -6z" fill="#e8590c"/>`,
-  cupcake: s => `<path d="M-13 -18 L13 -18 L9 0 L-9 0 Z" fill="#f783ac"/><g stroke="#e64980" stroke-width="1.5"><line x1="-6" y1="-18" x2="-4.5" y2="0"/><line x1="0" y1="-18" x2="0" y2="0"/><line x1="6" y1="-18" x2="4.5" y2="0"/></g>
-    <g fill="#fffaf0" stroke="#f1d9c2" stroke-width="1"><circle cx="-8" cy="-21" r="7"/><circle cx="8" cy="-21" r="7"/><circle cx="0" cy="-25" r="8.5"/><circle cx="0" cy="-32" r="6"/></g>` +
-    (s.topping === 'choco'
-      ? `<rect x="-5" y="-45" width="10" height="9" rx="1.5" fill="#5c3a21" transform="rotate(-12 0 -40)"/><path d="M-4 -43 h7" stroke="#8a5a36" stroke-width="1.2" transform="rotate(-12 0 -40)"/>`
-      : `<path d="M0 -36 C-7 -38 -7 -46 0 -47 C7 -46 7 -38 0 -36Z" fill="#e03131"/><path d="M-4 -47 L0 -44 L4 -47 L0 -50Z" fill="#2f9e44"/><g fill="#ffe066"><circle cx="-2" cy="-42" r=".9"/><circle cx="2" cy="-41" r=".9"/><circle cx="0" cy="-39" r=".9"/></g>`),
-  gift: () => `<rect x="-14" y="-26" width="28" height="26" rx="2" fill="#e03131"/><rect x="-16" y="-30" width="32" height="7" rx="2" fill="#c92a2a"/>
-    <rect x="-3" y="-30" width="6" height="30" fill="#ffd43b"/><ellipse cx="-6" cy="-34" rx="6" ry="4" fill="none" stroke="#ffd43b" stroke-width="3"/><ellipse cx="6" cy="-34" rx="6" ry="4" fill="none" stroke="#ffd43b" stroke-width="3"/>`,
-  heart: s => `<path d="M0 0 C-20 -14 -20 -36 -7 -36 C-3 -36 0 -32 0 -29 C0 -32 3 -36 7 -36 C20 -36 20 -14 0 0Z" fill="${s.heartC || '#f03e3e'}" stroke="#fff" stroke-width="2"/><ellipse cx="-7" cy="-27" rx="3" ry="4.5" fill="#ffffff77"/>`,
-  tree: s => {
-    const st = s._tree;
-    if (st === 'bare') return `<rect x="-4" y="-50" width="8" height="50" fill="#7a5233"/><g stroke="#7a5233" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M0 -34 L-16 -50"/><path d="M0 -42 L15 -58"/><path d="M0 -50 L-8 -66"/><path d="M0 -50 L4 -70"/></g>
-      <g fill="#fff"><ellipse cx="-14" cy="-51" rx="5" ry="2.2"/><ellipse cx="13" cy="-58" rx="5" ry="2.2"/><ellipse cx="-7" cy="-66" rx="4" ry="2"/><ellipse cx="4" cy="-70" rx="4" ry="2"/></g>`;
-    const c = { green:['#3fa34d','#2f8a3c'], pink:['#f7a1c4','#ef7fae'], orange:['#f08a2b','#d9480f'], night:['#2c7a4b','#1f5f39'] }[st] || ['#3fa34d','#2f8a3c'];
-    return `<rect x="-5" y="-36" width="10" height="36" rx="2" fill="#8b5a2b"/><circle cx="-14" cy="-44" r="15" fill="${c[1]}"/><circle cx="14" cy="-44" r="15" fill="${c[1]}"/><circle cx="0" cy="-58" r="21" fill="${c[0]}"/>` +
-      (st === 'pink' ? `<g fill="#fff"><circle cx="-8" cy="-60" r="2"/><circle cx="7" cy="-54" r="2"/><circle cx="-14" cy="-44" r="2"/><circle cx="12" cy="-40" r="2"/><circle cx="2" cy="-70" r="2"/></g>` : '');
-  },
-  xtree: () => `<rect x="-5" y="-14" width="10" height="14" fill="#8b5a2b"/><path d="M-30 -12 L0 -48 L30 -12Z M-24 -34 L0 -66 L24 -34Z M-17 -54 L0 -82 L17 -54Z" fill="#2b8a3e"/>
-    <path d="M0 -94 l3.5 7 7.5 1 -5.5 5 1.5 7.5 -7 -3.5 -7 3.5 1.5 -7.5 -5.5 -5 7.5 -1z" fill="#ffd43b"/><g><circle cx="-12" cy="-20" r="3" fill="#e03131"/><circle cx="10" cy="-24" r="3" fill="#ffd43b"/><circle cx="-6" cy="-42" r="3" fill="#ffd43b"/><circle cx="9" cy="-46" r="3" fill="#e03131"/><circle cx="-3" cy="-62" r="2.6" fill="#e03131"/></g>`,
-  umbrella: () => `<line x1="0" y1="0" x2="0" y2="-52" stroke="#5c4033" stroke-width="3"/><path d="M-32 -50 C-28 -90 28 -90 32 -50 Z" fill="#e03131"/><path d="M-11 -50 L0 -80 L11 -50Z" fill="#fff"/><path d="M-32 -50 C-31 -62 -27 -70 -22 -74 L-22 -50Z M32 -50 C31 -62 27 -70 22 -74 L22 -50Z" fill="#fff"/><circle cx="0" cy="-80" r="2.5" fill="#5c4033"/>`,
-  balloon: (s, i) => `<path d="M0 -26 q-4 7 0 13 q4 7 0 13" fill="none" stroke="#666" stroke-width="1.3"/><ellipse cx="0" cy="-40" rx="11" ry="14" fill="${BALLOON[i % BALLOON.length]}"/><path d="M-2 -26 h4 l-2 3z" fill="${BALLOON[i % BALLOON.length]}"/><ellipse cx="-4" cy="-45" rx="3" ry="5" fill="#ffffff77"/>`,
-  gull: s => `<path d="M-14 0 Q-7 -9 0 0 Q7 -9 14 0" fill="none" stroke="${s._dark ? '#ffffff' : '#34495e'}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
-};
-const ICON_W = { tree:56, xtree:64, umbrella:66, cup:34, coffee:42, cupcake:30, gift:34, heart:42 };
-
-function poster(spec, seedKey) {
-  const s = { titlePos:'top', ...spec }, id = 'p' + (++uid), R = rng(hash(seedKey || s.title));
-  const sc = SCENES[s.scene], plain = s.scene === 'plain';
-  s._tree = sc && sc.tree; s._dark = s.scene === 'night' || s.scene === 'beachNight';
-  const BAND = 86, top = s.titlePos === 'top' ? BAND : 0, bot = top + 314, gy = plain ? top + 112 : top + 160;
-  let o = `<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="海報"><defs><linearGradient id="${id}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sc ? sc.sky[0] : s.bg}"/><stop offset="1" stop-color="${sc ? sc.sky[1] : s.bg}"/></linearGradient><clipPath id="${id}c"><rect width="300" height="400" rx="6"/></clipPath></defs><g clip-path="url(#${id}c)">`;
-  o += `<rect y="${top}" width="300" height="314" fill="url(#${id}s)"/>`;
-  // 背景裝飾
-  if (plain) {
-    for (let i = 0; i < 14; i++) o += `<circle cx="${(R() * 300).toFixed(0)}" cy="${(top + R() * 314).toFixed(0)}" r="${(4 + R() * 14).toFixed(0)}" fill="#ffffff" opacity=".45"/>`;
-  } else {
-    const d = sc.deco;
-    if (d === 'sun') o += `<g transform="translate(44 ${top + 42})"><g stroke="#ffc400" stroke-width="3" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a => `<line x1="0" y1="-24" x2="0" y2="-31" transform="rotate(${a})"/>`).join('')}</g><circle r="18" fill="#ffd43b"/></g>`;
-    if (d === 'moon') {
-      for (let i = 0; i < 16; i++) o += `<circle cx="${(90 + R() * 205).toFixed(0)}" cy="${(top + 8 + R() * (gy - top - 60)).toFixed(0)}" r="${(0.8 + R() * 1.4).toFixed(1)}" fill="#fff" opacity=".9"/>`;
-      o += s.moon === 'crescent'
-        ? `<circle cx="48" cy="${top + 44}" r="21" fill="#fff3bf"/><circle cx="59" cy="${top + 37}" r="19" fill="${sc.sky[0]}"/>`
-        : `<circle cx="48" cy="${top + 44}" r="30" fill="#fff3bf" opacity=".2"/><circle cx="48" cy="${top + 44}" r="21" fill="#fff3bf"/><circle cx="41" cy="${top + 40}" r="4" fill="#f1e2a0"/><circle cx="54" cy="${top + 50}" r="3" fill="#f1e2a0"/>`;
-    }
-    if (d === 'petals') for (let i = 0; i < 14; i++) { const x = R() * 300, y = top + 10 + R() * (gy - top - 10); o += `<ellipse rx="3.5" ry="2" fill="#f78fb3" opacity=".85" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(R() * 180).toFixed(0)})"/>`; }
-    if (d === 'leaves') for (let i = 0; i < 14; i++) { const x = R() * 300, y = top + 10 + R() * (gy - top); o += `<path d="M0 -4 Q5 0 0 4 Q-5 0 0 -4Z" fill="${R() > .5 ? '#e8590c' : '#f59f00'}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${(R() * 180).toFixed(0)}) scale(1.4)"/>`; }
-  }
-  // 地面
-  if (sc && sc.ground) o += `<path d="M0 ${gy} Q75 ${gy - 16} 150 ${gy} T300 ${gy - 4} V${bot} H0Z" fill="${sc.ground[0]}"/><path d="M0 ${gy + 30} Q90 ${gy + 18} 180 ${gy + 32} T300 ${gy + 26} V${bot} H0Z" fill="${sc.ground[1]}" opacity=".45"/>`;
-  if (sc && sc.sea) o += `<rect y="${gy - 24}" width="300" height="40" fill="${sc.sea}"/><path d="M0 ${gy - 12} q15 -6 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0" fill="none" stroke="#ffffff88" stroke-width="2"/><path d="M0 ${gy + 14} Q150 ${gy + 2} 300 ${gy + 14} V${bot} H0Z" fill="${sc.sand}"/>`;
-  if (sc && sc.deco === 'snow') for (let i = 0; i < 40; i++) o += `<circle cx="${(R() * 300).toFixed(0)}" cy="${(top + R() * 300).toFixed(0)}" r="${(1.2 + R() * 2).toFixed(1)}" fill="#fff" opacity=".95"/>`;
-  // 物件
-  const list = k => Object.entries(s.items).filter(([n]) => (KIND[n] || 'front') === k);
-  const back = list('back').flatMap(([n, c]) => Array(c).fill(n));
-  back.forEach((n, i) => { const x = (i + .5) * 300 / back.length + (back.length > 1 ? (R() - .5) * 14 : 0), y = sc && sc.sea ? gy + 100 : gy + 14; o += T(x, y, n === 'xtree' ? 1.2 : n === 'umbrella' ? 1.3 : 1, ICON[n](s, i)); });
-  const front = list('front').flatMap(([n, c]) => Array(c).fill(n));
-  if (front.length) {
-    const rows = front.length <= (plain ? 3 : 4) ? [front] : [front.slice(0, Math.ceil(front.length / 2)), front.slice(Math.ceil(front.length / 2))];
-    const maxK = plain ? 2.3 : 1.45, area = bot - gy;
-    rows.forEach((row, r) => {
-      const y = rows.length === 1 ? bot - (plain ? 54 : 22) : (r === 0 ? gy + area * (plain ? .38 : .48) : bot - (plain ? 22 : 14));
-      const w = 284 / row.length;
-      row.forEach((n, i) => { const k = Math.min(maxK, (w - 6) / (ICON_W[n] || 44)); o += T(8 + w * (i + .5) + (r % 2 ? 0 : 0), y, k, ICON[n](s, i)); });
-    });
-  }
-  const sky = list('sky').flatMap(([n, c]) => Array(c).fill(n));
-  if (sky.length) {
-    const x0 = 82, x1 = s.badge ? 196 : 288, step = (x1 - x0) / sky.length;
-    sky.forEach((n, i) => { const x = x0 + step * (i + .5), y = n === 'balloon' ? top + (i % 2 ? 108 : 86) : top + (i % 2 ? 62 : 38); o += T(x, y, n === 'gull' ? 1.05 : 1.05, ICON[n](s, i)); });
-  }
-  // 標題
-  const by = s.titlePos === 'top' ? 0 : 314, fs = Math.min(36, 264 / s.title.length), ss = Math.min(18, 272 / s.sub.length);
-  o += `<rect y="${by}" width="300" height="${BAND}" fill="${s.band}"/><rect y="${by + (s.titlePos === 'top' ? BAND - 5 : 0)}" width="300" height="5" fill="#ffffff55"/>`;
-  o += `<text x="150" y="${by + 44}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="900" fill="#fff">${esc(s.title)}</text>`;
-  o += `<text x="150" y="${by + 72}" text-anchor="middle" font-size="${ss.toFixed(1)}" font-weight="700" fill="#fff8e1">${esc(s.sub)}</text>`;
+function poster(spec) {
+  const s = { titlePos:'top', ...spec }, id = 'p' + (++uid), topT = s.titlePos === 'top';
+  const BAND = 112, by = topT ? 0 : 400 - BAND;
+  const fs = Math.min(38, 268 / s.title.length), ss = Math.min(19, 268 / s.sub.length);
+  let o = `<svg viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="海報"><defs>
+    <linearGradient id="${id}g" x1="0" y1="${topT ? 0 : 1}" x2="0" y2="${topT ? 1 : 0}"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".45" stop-color="#000" stop-opacity="0"/></linearGradient>
+    <clipPath id="${id}c"><rect width="300" height="400" rx="6"/></clipPath></defs><g clip-path="url(#${id}c)">
+    <rect width="300" height="400" fill="#e9e3e6"/><text x="150" y="205" text-anchor="middle" font-size="15" fill="#8a7a84">📷 照片載入中…</text>
+    <image href="${photoURL(s.photo)}" width="300" height="400" preserveAspectRatio="xMidYMid slice"/>
+    <rect width="300" height="400" fill="url(#${id}g)"/>`;
+  // 標題區
+  o += `<rect y="${by}" width="300" height="${BAND}" fill="${s.band}" opacity=".94"/>
+    <rect x="22" y="${by + (topT ? BAND - 4 : 0)}" width="256" height="4" fill="#fff" opacity=".7"/>
+    <text x="150" y="${by + 30}" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" opacity=".9" letter-spacing="3">${esc(s.brand)}</text>
+    <text x="150" y="${by + 68}" text-anchor="middle" font-size="${fs.toFixed(1)}" font-weight="900" fill="#fff">${esc(s.title)}</text>
+    <text x="150" y="${by + 96}" text-anchor="middle" font-size="${ss.toFixed(1)}" font-weight="700" fill="#fff8e1">${esc(s.sub)}</text>`;
   // 貼紙
   if (s.badge) {
     const t = s.badge, lines = t.length > 3 ? [t.slice(0, Math.ceil(t.length / 2)), t.slice(Math.ceil(t.length / 2))] : [t];
-    o += `<g transform="translate(240 ${top + 54}) rotate(-10)"><circle r="40" fill="${s.badgeColor || '#e03131'}" stroke="#fff" stroke-width="4"/><circle r="33" fill="none" stroke="#ffffff88" stroke-width="1.5" stroke-dasharray="3 3"/>` +
-      lines.map((l, i) => `<text y="${(lines.length === 1 ? 7 : -3 + i * 21)}" text-anchor="middle" font-size="${lines.length === 1 ? 21 : 18}" font-weight="900" fill="#fff">${esc(l)}</text>`).join('') + `</g>`;
+    const cy = topT ? BAND + 52 : 60;
+    o += `<g transform="translate(238 ${cy}) rotate(-10)"><circle r="44" fill="#000" opacity=".18" cx="2" cy="4"/><circle r="44" fill="${s.badgeColor || '#e03131'}" stroke="#fff" stroke-width="4"/><circle r="36" fill="none" stroke="#ffffff99" stroke-width="1.5" stroke-dasharray="3 3"/>` +
+      lines.map((l, i) => `<text y="${(lines.length === 1 ? 8 : -3 + i * 22)}" text-anchor="middle" font-size="${lines.length === 1 ? 22 : Math.min(19, 72 / l.length)}" font-weight="900" fill="#fff">${esc(l)}</text>`).join('') + `</g>`;
   }
   return o + `</g></svg>`;
 }
+function preload(q) { [q.base, ...q.wrong.map(w => specOf(q, w))].forEach(s => { const i = new Image(); i.src = photoURL(s.photo); }); }
 
 /* ---------- 遊戲流程 ---------- */
 const app = document.getElementById('app');
@@ -430,10 +363,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const LABELS = ['A', 'B', 'C', 'D'];
 let picks = [], qi = 0, q = null, opts = [], score = 0, log = [], t0 = 0, timer = null, busy = false;
 
-function specOf(q, w) {
-  if (!w) return q.base;
-  return { ...q.base, ...(w.set || {}), items: { ...q.base.items, ...(w.items || {}) } };
-}
+function specOf(q, w) { return w ? { ...q.base, ...(w.set || {}) } : q.base; }
 function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
 
 function home() {
@@ -443,7 +373,7 @@ function home() {
     <span class="pill">${esc(CONFIG.COLLEGE)} × 行銷設計小挑戰</span>
     <h1>海報<em>提案大挑戰</em></h1>
     <p class="sub">行銷人每天都在接客戶的案子：做海報、拍廣告、辦活動。<br>第一步，就是<b>看懂客戶到底要什麼</b>！</p>
-    <div class="demo"><div class="bubble">「海報要有 <b>7 隻小綿羊</b>、<b>3 棵樹</b>，場景在<b>夏天</b>…」</div><i>➜</i>${poster(specOf(demo, demo.wrong[1]), 'demo')}${poster(demo.base, 'demo')}${poster(specOf(demo, demo.wrong[0]), 'demo')}</div>
+    <div class="demo"><div class="bubble">「照片要用<b>綠色草原上的綿羊</b>，標題寫<b>「綿羊牧場夏日祭」</b>…」</div><i>➜</i>${poster(specOf(demo, demo.wrong[1]))}${poster(demo.base)}${poster(specOf(demo, demo.wrong[0]))}</div>
     <p class="sub"><b>每局 ${CONFIG.ROUNDS} 位客戶</b>。客戶需求單只給你看 <b>${CONFIG.READ_SECONDS} 秒</b>，<br>時間到就翻頁，從 4 張海報中選出<b>最符合需求</b>的那一張！</p>
     <div class="rules"><span>⏱️ ${CONFIG.READ_SECONDS} 秒記重點</span><span>🖼️ 4 選 1</span><span>✅ 選對得 1 分</span><span>💡 每題有解說</span></div>
     <button class="primary" onclick="start()">接案開始 🎨</button>
@@ -471,7 +401,7 @@ function topline() {
 }
 
 function showBrief() {
-  q = picks[qi]; busy = false;
+  q = picks[qi]; busy = false; preload(q);
   const N = CONFIG.READ_SECONDS, C = 2 * Math.PI * 42;
   app.innerHTML = topline() + `<section class="card brief">
     <div class="head"><div class="av">${q.ic}</div><div class="who"><b>${esc(q.who)}</b><small>委託案：${esc(q.what)}</small></div>
@@ -500,7 +430,7 @@ function showPosters(auto) {
   opts = shuffle(variants).map((v, i) => ({ ...v, label: LABELS[i] }));
   app.innerHTML = topline() + `<div class="ask"><h2>${q.ic} 哪一張最符合「${esc(q.who.split('・')[0])}」的需求？</h2>
     <p>${auto ? '⏰ 時間到！' : ''}需求單已經收起來了，靠記憶選選看。點海報可以放大看清楚。</p></div>
-    <div class="posters">${opts.map((v, i) => `<button class="pbtn" onclick="zoom(${i})" aria-label="海報 ${v.label}，點一下放大"><span class="lb">${v.label}</span>${poster(v.spec, q.id)}<span class="zm">🔍 點我放大</span></button>`).join('')}</div>`;
+    <div class="posters">${opts.map((v, i) => `<button class="pbtn" onclick="zoom(${i})" aria-label="海報 ${v.label}，點一下放大"><span class="lb">${v.label}</span>${poster(v.spec)}<span class="zm">🔍 點我放大</span></button>`).join('')}</div>`;
   window.scrollTo(0, 0);
 }
 
@@ -514,7 +444,7 @@ function modal(html, cls = '') {
 function zoom(i) {
   if (busy) return;
   const v = opts[i];
-  const m = modal(`<h2 style="margin-top:0">海報 ${v.label}</h2>${poster(v.spec, q.id)}
+  const m = modal(`<h2 style="margin-top:0">海報 ${v.label}</h2>${poster(v.spec)}
     <div class="row"><button class="secondary" id="zb">← 再看看別張</button><button class="primary" id="zc">✅ 就選這張</button></div>`, 'zoom');
   m.querySelector('#zb').onclick = () => m.remove();
   m.querySelector('#zc').onclick = () => { m.remove(); choose(i); };
@@ -530,11 +460,11 @@ function choose(i) {
   log.push({ q, ok: v.ok });
   snd(v.ok ? 'correct' : 'wrong');
   if (window.LTU) LTU.track('poster-brief', 'answer', { score: v.ok ? 100 : 0, result: `${q.what}：${v.ok ? '選對' : '選錯'}`, cleared: v.ok, q: q.id });
-  const all = opts.map(x => `<div class="${x.ok ? 'ok' : ''} ${x === v ? 'me' : ''}">${poster(x.spec, q.id)}<b>${x.label}${x === v ? '（你選的）' : ''}</b><br>${x.ok ? '✅ 完全符合' : x.why.map(w => '❌ ' + esc(w)).join('<br>')}</div>`).join('');
+  const all = opts.map(x => `<div class="${x.ok ? 'ok' : ''} ${x === v ? 'me' : ''}">${poster(x.spec)}<b>${x.label}${x === v ? '（你選的）' : ''}</b><br>${x.ok ? '✅ 完全符合' : x.why.map(w => '❌ ' + esc(w)).join('<br>')}</div>`).join('');
   const m = modal(`<div class="big">${v.ok ? '🎉' : '🧐'}</div>
     <h2>${v.ok ? '選對了！+1 分' : '可惜，這張不符合需求'}</h2>
     ${v.ok ? '' : `<ul class="check">${v.why.map(w => `<li class="x">❌ 海報 ${v.label}：${esc(w)}</li>`).join('')}</ul>`}
-    <div class="answer">${poster(right.spec, q.id)}<div><h4>正確答案：海報 ${right.label}</h4>
+    <div class="answer">${poster(right.spec)}<div><h4>正確答案：海報 ${right.label}</h4>
       <ul class="check" style="margin:0">${q.points.map(p => `<li>✅ ${esc(p)}</li>`).join('')}</ul></div></div>
     <div class="note">💡 <b>行銷小教室：</b>${esc(q.tip)}</div>
     <details style="text-align:left;margin:6px 0 14px"><summary style="cursor:pointer;font-weight:800">🔍 四張海報差在哪？</summary><div class="all">${all}</div></details>
@@ -561,7 +491,7 @@ function finish() {
     <section class="card section"><h3>📮 留下資料，領取兌換碼</h3>
       <p class="hint">留下聯絡方式，我們會提供${esc(CONFIG.COLLEGE)}與招生資訊給你。</p><div id="lead"></div></section>
     <section class="card section"><h3 style="margin-top:0">📋 這局的客戶需求</h3>
-      <ol class="recap">${log.map(x => `<li>${poster(x.q.base, x.q.id)}<div><p><b>${x.ok ? '✅' : '❌'} ${esc(x.q.who)}｜${esc(x.q.what)}</b></p><p>${x.q.brief}</p></div></li>`).join('')}</ol>
+      <ol class="recap">${log.map(x => `<li>${poster(x.q.base)}<div><p><b>${x.ok ? '✅' : '❌'} ${esc(x.q.who)}｜${esc(x.q.what)}</b></p><p>${x.q.brief}</p></div></li>`).join('')}</ol>
       <p class="hint">真正的行銷工作也是這樣：先讀懂客戶的需求（brief），再把它變成設計。交稿前逐條核對，就不會做白工！</p></section>
     <section class="card section"><h3>🎓 ${esc(CONFIG.COLLEGE)}・${esc(CONFIG.DEPT)}</h3>
       <p>行銷不只是做出漂亮的海報，而是<b>聽懂客戶、了解顧客</b>，再用文字、圖像和數據說出打動人的故事。</p>
@@ -571,7 +501,11 @@ function finish() {
   window.scrollTo(0, 0);
 }
 
-home();
+/* 老師檢查用：網址加上 ?preview 會列出全部題目與 4 張海報 */
+if (location.search.includes('preview')) {
+  app.innerHTML = '<h2>題庫預覽（第一張是正確答案）</h2>' + QUESTIONS.map(q => `<section class="card section"><h3>${q.ic} ${esc(q.who)}｜${esc(q.what)}</h3><p>${q.brief}</p>
+    <div class="all">${[{ spec: q.base, why: [] }, ...q.wrong.map(w => ({ spec: specOf(q, w), why: w.why }))].map((v, i) => `<div class="${i ? '' : 'ok'}">${poster(v.spec)}${i ? v.why.map(w => '❌ ' + esc(w)).join('<br>') : '✅ 正確答案'}</div>`).join('')}</div></section>`).join('');
+} else home();
 </script>
 </body>
 </html>
