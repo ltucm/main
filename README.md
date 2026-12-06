@@ -7,6 +7,7 @@
 /                    ← 遊戲總入口頁（index.html）
 /assets/logo.png     ← 共用校徽（所有遊戲共用）
 /pet-shop/           ← 遊戲 1：毛孩夢想店長 → https://ltucm.github.io/main/pet-shop/
+/poster-brief/       ← 海報提案大挑戰（行銷系）→ https://ltucm.github.io/main/poster-brief/
 /<下一款遊戲>/        ← 遊戲 2～5 依此類推
 ```
 
