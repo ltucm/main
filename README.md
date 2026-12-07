@@ -4,8 +4,9 @@
 
 ## 網站架構
 ```
-/                 ← 商管學院主頁：上「互動遊戲」→ /games/，下「商管學院介紹」→ /intro/
-/intro/           ← 商管學院介紹頁
+/                 ← 網站總覽：商管學院與四個系的入口
+/cm/              ← 商管學院主頁：上「互動遊戲」→ /games/，下「學院介紹」→ /cm/intro/
+/cm/intro/        ← 商管學院介紹頁（舊網址 /intro/ 會自動轉過來）
 /games/           ← 遊戲合集（原本的總入口，6 款遊戲卡片）
 /isc/             ← 國際智慧商務系主頁 → 遊戲 /ship-route/，介紹 /isc/intro/
 /ba/              ← 企業管理系主頁     → 遊戲 /job-title/，介紹 /ba/intro/
@@ -19,7 +20,8 @@
 ## 海報 QR code 網址
 | 單位 | QR code 網址 |
 |---|---|
-| 商管學院 | https://ltucm.github.io/main/ |
+| 商管學院 | https://ltucm.github.io/main/cm/ |
+| 網站總覽（綜合海報可用） | https://ltucm.github.io/main/ |
 | 國際智慧商務系 | https://ltucm.github.io/main/isc/ |
 | 企業管理系 | https://ltucm.github.io/main/ba/ |
 | 行銷與流通管理系 | https://ltucm.github.io/main/mkt/ |
@@ -28,7 +30,7 @@
 單一遊戲的攤位海報也可以直接用遊戲網址（例如 `/pet-shop/`）。
 
 ## 更新各系介紹內容
-- 每個單位一個獨立檔案：`<系代號>/intro/index.html`（商管學院是 `intro/index.html`）
+- 每個單位一個獨立檔案：`<系代號>/intro/index.html`（商管學院是 `cm/intro/index.html`）
 - 檔案開頭有編輯說明。黃色虛線框（`class="todo"`）是預留文字，換成正式內容後刪掉 `class="todo"` 即可
 - 照片放在同一個資料夾，例如 `ba/intro/photo.jpg`
 
