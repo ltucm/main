@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#6b2f5e">
+<title>企業職務大解密｜嶺東科技大學</title>
+<meta name="description" content="CEO、CFO、PM 是什麼意思？看英文縮寫選出中文職務，邊玩邊認識公司裡最重要的職務。嶺東科技大學商管學院招生互動遊戲。">
+<meta property="og:title" content="💼 企業職務大解密｜CEO、CFO、PM 你分得清楚嗎？">
+<meta property="og:description" content="每局 10 題，看英文縮寫選出正確的中文職務，答錯有解說，全部答對通關領兌換碼！">
+<link rel="icon" href="../assets/logo.png">
+<style>
+:root{--main:#6b2f5e;--dmain:#4a1f41;--rose:#c0558f;--ink:#2a1b29;--muted:#5f4e5d;--line:#eadbe6;--ok:#1f9d63;--bad:#d64545;--gold:#f2b632;--cream:#fff6dc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:system-ui,-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;font-size:18px;
+background:#f8f0f5;background-image:radial-gradient(circle at 15% 8%,#ffffff 0,transparent 38%),radial-gradient(#ead7e3 1.4px,transparent 1.6px);background-size:auto,22px 22px}
+button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
+header{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#ffffffe6;border-bottom:2px solid var(--line)}
+header b{font-size:18px}header span{font-size:15px;color:var(--muted)}
+.wrap{max-width:980px;margin:auto;padding:20px 16px 40px}
+.hidden{display:none!important}
+.pill{display:inline-block;background:#f1dcea;color:var(--dmain);border-radius:99px;padding:7px 15px;font-weight:800;font-size:16px}
+.card{background:#fff;border:2px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 7px 0 #ead7e3}
+.primary{border:0;background:var(--main);color:#fff;padding:17px 28px;border-radius:20px;box-shadow:0 7px 0 var(--dmain);font-size:22px;font-weight:900;min-height:62px}
+.primary:active{transform:translateY(4px);box-shadow:0 3px 0 var(--dmain)}
+.secondary{border:2px solid var(--line);background:#fff;border-radius:16px;padding:10px 18px;font-weight:800;min-height:46px}
+/* 首頁 */
+.hero{text-align:center}
+h1{font-size:clamp(38px,7vw,62px);line-height:1.15;margin:16px 0 10px;letter-spacing:-1px}
+h1 em{font-style:normal;color:var(--main)}
+.sub{font-size:20px;line-height:1.7;color:var(--muted);max-width:640px;margin:8px auto}
+.tags{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px auto 10px;max-width:560px}
+.tags span{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:900;font-size:22px;background:#fff;border:2px solid var(--line);border-radius:12px;padding:6px 12px;color:var(--main);box-shadow:0 4px 0 #ead7e3}
+.tags span:nth-child(3n+2){color:var(--rose)}
+.rules{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.rules span{background:#fff;border-radius:16px;padding:11px 16px;font-weight:800;font-size:17px;border:2px solid var(--line)}
+.hint{font-size:17px;color:var(--muted);line-height:1.65}
+/* 遊戲 */
+.topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.stats{font-weight:800;color:var(--dmain);font-size:17px}
+.progress{height:12px;background:#ecdbe6;border-radius:20px;overflow:hidden;margin-bottom:14px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--rose),var(--main));transition:width .3s}
+.qcard{text-align:center;max-width:720px;margin:0 auto}
+.qcard .q{font-size:18px;color:var(--muted);margin:0}
+.abbr{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(64px,16vw,120px);font-weight:900;letter-spacing:4px;color:var(--main);line-height:1.1;margin:8px 0 4px}
+.badge{display:inline-block;font-size:15px;font-weight:800;color:#fff;background:var(--rose);border-radius:99px;padding:2px 12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.opt{min-height:84px;padding:12px;border-radius:20px;border:2px solid var(--line);background:#fff;box-shadow:0 5px 0 #ead7e3;font-weight:900;font-size:24px;transition:transform .12s,border-color .12s}
+.opt:hover{transform:translateY(-3px);border-color:#c89ab8}
+.opt:active{transform:translateY(3px);box-shadow:0 2px 0 #ead7e3}
+.opt.ok{background:#ecfaf2;border-color:var(--ok);color:#13744a}
+.opt.bad{background:#fff0f0;border-color:var(--bad);color:var(--bad);animation:shake .4s}
+.opt.dim{opacity:.45}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+/* 彈窗 */
+.modal{position:fixed;inset:0;background:#2a102599;display:grid;place-items:center;padding:16px;z-index:60;overflow-y:auto}
+.modal .card{max-width:520px;width:100%;text-align:center;max-height:calc(100vh - 32px);overflow-y:auto}
+.modal h2{margin:6px 0 8px;font-size:28px}
+.modal .big{font-size:56px;line-height:1.1}
+.explain{text-align:left;background:#faf3f8;border-radius:16px;padding:14px 16px;margin:12px 0;font-size:17px;line-height:1.75}
+.explain .full{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:16px;color:var(--muted);display:block}
+.explain .full b{color:var(--main);font-size:18px}
+.explain .zh{font-size:24px;font-weight:900;color:var(--ink);margin:2px 0 6px}
+.explain .lv{display:inline-block;font-size:14px;font-weight:800;color:#fff;border-radius:99px;padding:1px 10px;margin-left:6px;vertical-align:4px}
+.explain p{margin:6px 0 0}
+.explain .k{font-weight:800;color:var(--dmain)}
+.note{text-align:left;background:var(--cream);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:16px;line-height:1.7}
+/* 位階顏色 */
+.l0{background:#b23a48}.l1{background:#6b2f5e}.l2{background:#2f6db0}.l3{background:#1f8a70}
+/* 職務對照表 */
+.table{width:100%;border-collapse:collapse;font-size:16px;text-align:left}
+.table th{background:#f6e9f1;color:var(--dmain);padding:10px;font-size:15px;position:sticky;top:0}
+.table td{border-top:1px solid var(--line);padding:10px;vertical-align:top;line-height:1.55}
+.table td:first-child{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:900;font-size:19px;color:var(--main);white-space:nowrap}
+.table .en{display:block;font-size:13px;color:var(--muted);font-family:ui-monospace,Menlo,Consolas,monospace}
+.table .lv{display:inline-block;font-size:12px;font-weight:800;color:#fff;border-radius:99px;padding:1px 8px;white-space:nowrap}
+.tscroll{max-height:none;overflow:auto;border:2px solid var(--line);border-radius:16px}
+details.sheet{margin:22px auto 0;max-width:820px;text-align:left}
+details.sheet summary{cursor:pointer;font-weight:900;font-size:19px;list-style:none;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 18px;text-align:center;box-shadow:0 5px 0 #ead7e3}
+details.sheet summary::-webkit-details-marker{display:none}
+details.sheet[open] summary{margin-bottom:12px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px;font-size:14px;color:var(--muted);align-items:center}
+.legend .lv{display:inline-block;font-size:12px;font-weight:800;color:#fff;border-radius:99px;padding:1px 8px}
+/* 組織圖 */
+.org{display:grid;gap:8px;margin:12px 0;text-align:center}
+.org div{border-radius:14px;padding:10px 12px;color:#fff;font-weight:800;line-height:1.5;margin:0 auto}
+.org small{display:block;font-weight:600;opacity:.92;font-size:14px}
+.org div:nth-child(1){width:46%}.org div:nth-child(2){width:66%}.org div:nth-child(3){width:84%}.org div:nth-child(4){width:100%}
+/* 結果 */
+.result{text-align:center}
+.result .medal{font-size:84px}
+.result h2{font-size:clamp(30px,6vw,46px);margin:8px 0}
+.scorebox{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0}
+.scorebox div{background:#faf3f8;border-radius:16px;padding:10px 18px;font-weight:800}
+.scorebox b{display:block;font-size:30px;color:var(--main)}
+.prize{background:var(--cream);border-radius:18px;padding:16px;margin:16px 0;text-align:left;line-height:1.7}
+.buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.section{margin-top:20px;text-align:left}
+.section h3{margin:0 0 8px;font-size:22px}
+.section p{font-size:18px;line-height:1.7;margin:6px 0}
+.flow{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.flow li{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:start;background:#faf3f8;border-radius:16px;padding:12px}
+.flow .ic{font-size:30px;text-align:center}
+.flow p{margin:4px 0 0;font-size:16px;line-height:1.65;color:var(--muted)}
+footer{text-align:center;font-size:15px;color:#6a5868;line-height:1.8;padding:18px 18px 70px}
+footer a{color:inherit;font-weight:700}
+@media(max-width:720px){
+  .card{padding:18px}
+  header span{display:none}
+  .tags span{font-size:18px;padding:5px 9px}
+  .opts{gap:10px}
+  .opt{min-height:72px;font-size:20px;padding:10px 6px}
+  .primary{width:100%}
+  .table{font-size:15px}.table td,.table th{padding:8px 7px}.table td:first-child{font-size:17px}
+  .table .hide-s{display:none}
+  .org div:nth-child(1){width:70%}.org div:nth-child(2){width:84%}.org div:nth-child(3){width:94%}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><b>💼 嶺東科技大學・商管學院</b><span>看懂公司怎麼分工，從認識職務開始</span></header>
+<main class="wrap" id="app"></main>
+<footer>招生攤位互動學習｜職務名稱與職責為教學簡化版，各公司實際分工與職稱會依規模和產業不同。<br><a href="../">🎮 更多商管學院互動遊戲</a></footer>
+
+<script src="../assets/ltu-data.js?v=3"></script>
+<script src="../world-money/sound.js?v=1"></script>
+<script>
+/* ========= 請依實際情況修改 ========= */
+const CONFIG = {
+  SCHOOL: '嶺東科技大學',
+  COLLEGE: '商管學院',
+  ROUNDS: 10,   // 每局題數（從下方題庫隨機抽）
+  OPTIONS: 4,   // 每題選項數
+  FIELDS: [     // 結果頁「在商管學院會學到」，請老師依實際課程修改
+    { ic:'🧭', name:'管理學與組織行為', text:'公司為什麼要分這些職務？主管怎麼帶人、怎麼做決策，都從這裡學起。' },
+    { ic:'💰', name:'財務與會計', text:'看懂財報、做預算，就是 CFO 每天在做的事。' },
+    { ic:'📣', name:'行銷與品牌', text:'了解顧客、規劃廣告與活動，是 CMO 與行銷團隊的專長。' },
+    { ic:'🤝', name:'人力資源管理', text:'招募、培訓、薪酬與勞動法規，HR 讓對的人在對的位置。' },
+    { ic:'🗂️', name:'專案管理與資訊系統', text:'學會 PM 的時程與預算控管，以及企業常用的 ERP 系統。' }
+  ]
+};
+
+/* 位階：0 最高決策層、1 高階主管（C 字輩）、2 中階主管、3 部門與專業職 */
+const LEVELS = [
+  { name:'最高決策層', cls:'l0', text:'帶領整間公司、對董事會與股東負責' },
+  { name:'高階主管', cls:'l1', text:'C 字輩（Chief），各管一大領域，向 CEO 報告' },
+  { name:'中階主管', cls:'l2', text:'帶領一個事業部或部門，把策略變成行動' },
+  { name:'部門／專業職', cls:'l3', text:'第一線的專業團隊，每間公司都少不了' }
+];
+
+/* 職務題庫：ab 縮寫、en 英文全名、zh 中文名稱（就是正確選項）、lv 位階、duty 負責什麼、tip 補充小知識
+   near：意思相近、不放在同一題當干擾選項的職務 */
+const ROLES = [
+  { ab:'CEO', en:'Chief Executive Officer', zh:'執行長', lv:0, near:'GM',
+    duty:'公司的最高經營者，決定公司要往哪裡走（願景與策略），任命各部門主管，最後對公司的成敗負責。',
+    tip:'CEO 要向「董事會」報告。台灣很多公司的「總經理」也扮演類似 CEO 的角色。' },
+  { ab:'COO', en:'Chief Operating Officer', zh:'營運長', lv:1,
+    duty:'管理公司每天的運作：生產、採購、物流、門市與服務流程，讓 CEO 的策略真正落地執行。',
+    tip:'常被稱為 CEO 的「左右手」，也常是下一任 CEO 的熱門人選。' },
+  { ab:'CFO', en:'Chief Financial Officer', zh:'財務長', lv:1,
+    duty:'管理公司的錢：編預算、看財務報表、控制成本、向銀行借款或找投資人募資。',
+    tip:'公司要上市、併購別的公司時，CFO 是最關鍵的人之一。' },
+  { ab:'CTO', en:'Chief Technology Officer', zh:'技術長', lv:1,
+    duty:'決定公司要用和研發哪些技術，帶領工程師團隊開發產品，掌握技術發展的方向。',
+    tip:'在科技公司、新創公司特別重要，例如決定要不要導入 AI。' },
+  { ab:'CMO', en:'Chief Marketing Officer', zh:'行銷長', lv:1,
+    duty:'負責品牌形象、廣告、社群與市場調查，讓顧客認識並喜歡公司的產品。',
+    tip:'現在的 CMO 也要很懂數據分析與數位廣告。' },
+  { ab:'CIO', en:'Chief Information Officer', zh:'資訊長', lv:1,
+    duty:'負責公司內部的資訊系統，例如 ERP、網路、資料庫，用科技提升公司的工作效率。',
+    tip:'CTO 偏向「做給顧客用的技術」，CIO 偏向「公司自己內部用的系統」。' },
+  { ab:'CHRO', en:'Chief Human Resources Officer', zh:'人資長', lv:1,
+    duty:'負責公司的「人」：招募、培訓、薪資福利、績效考核與企業文化。',
+    tip:'公司最重要的資產是人才，所以人資長也是高階主管。' },
+  { ab:'CSO', en:'Chief Strategy Officer', zh:'策略長', lv:1,
+    duty:'協助 CEO 規劃公司長期發展，例如要進入哪些新市場、要不要併購其他公司。',
+    tip:'CSO 在部分公司也指「首席永續長」或「業務長」，要看公司怎麼定義。' },
+  { ab:'CISO', en:'Chief Information Security Officer', zh:'資安長', lv:1,
+    duty:'保護公司的資料與系統不被駭客入侵，制定資訊安全政策，發生資安事件時負責處理。',
+    tip:'台灣主管機關已要求上市櫃公司陸續設置資安長，越來越重要。' },
+  { ab:'CPO', en:'Chief Product Officer', zh:'產品長', lv:1,
+    duty:'決定公司要推出什麼產品、產品有哪些功能，帶領產品經理團隊。',
+    tip:'在製造業，CPO 也可能是「採購長」（Chief Procurement Officer）。' },
+  { ab:'GM', en:'General Manager', zh:'總經理', lv:0, near:'CEO',
+    duty:'全面管理一家公司或一個事業單位的營運與獲利，帶領底下的各部門主管。',
+    tip:'在台灣企業，總經理通常就是公司的最高經營者；在跨國企業，GM 也常指某個國家分公司的負責人。' },
+  { ab:'VP', en:'Vice President', zh:'副總經理', lv:2,
+    duty:'協助總經理管理公司，通常負責帶領一個大部門，例如業務副總、研發副總。',
+    tip:'在美國公司常翻成「副總裁」，一間大公司可能有很多位 VP。' },
+  { ab:'PM', en:'Project Manager', zh:'專案經理', lv:2,
+    duty:'負責一個專案從開始到完成：安排時程、控制預算、協調不同部門的人，確保準時交付。',
+    tip:'在科技業 PM 也常指 Product Manager「產品經理」，負責規劃產品功能。' },
+  { ab:'HR', en:'Human Resources', zh:'人力資源', lv:3,
+    duty:'人資部門負責招募新人、員工教育訓練、薪資計算、勞健保與員工關係。',
+    tip:'你去公司面試時，第一個聯絡你的通常就是 HR。' },
+  { ab:'R&D', en:'Research and Development', zh:'研究發展', lv:3,
+    duty:'研發部門負責研究新技術、開發新產品或改良舊產品，是公司未來競爭力的來源。',
+    tip:'常簡稱「研發」，像台積電、鴻海每年都投入大量研發經費。' },
+  { ab:'QA', en:'Quality Assurance', zh:'品質保證', lv:3,
+    duty:'品保部門制定品質標準與檢驗流程，確保產品出貨前符合規格，不讓瑕疵品流到顧客手上。',
+    tip:'和 QC（Quality Control 品質管制）常一起出現，QA 管流程、QC 負責實際檢驗。' },
+  { ab:'BD', en:'Business Development', zh:'業務開發', lv:3,
+    duty:'尋找新客戶、新合作夥伴和新市場，幫公司開拓新的生意機會。',
+    tip:'BD 比一般業務更著重「開發」，常要和其他公司談合作。' },
+  { ab:'CS', en:'Customer Service', zh:'客戶服務', lv:3,
+    duty:'客服部門回答顧客問題、處理退換貨與客訴，是公司和顧客之間最直接的窗口。',
+    tip:'好的客服能讓顧客變成回頭客，電商公司特別重視。' }
+];
+/* =================================== */
+
+const app = document.getElementById('app');
+const snd = k => { try { window.GameSound && GameSound.play(k); } catch (e) {} };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const lvTag = (lv, cls = 'lv') => `<span class="${cls} ${LEVELS[lv].cls}">${esc(LEVELS[lv].name)}</span>`;
+let picks = [], qi = 0, opts = [], tries = 0, firstTry = 0, retries = 0, missed = [], t0 = 0, busy = false;
+
+function sheet() {
+  return `<div class="legend">位階：${LEVELS.map(l => `<span class="lv ${l.cls}">${esc(l.name)}</span>`).join('')}</div>
+    <div class="tscroll"><table class="table"><thead><tr><th>縮寫</th><th>中文名稱</th><th class="hide-s">位階</th><th>負責什麼</th></tr></thead><tbody>
+    ${ROLES.map(r => `<tr><td>${esc(r.ab)}</td><td><b>${esc(r.zh)}</b><span class="en">${esc(r.en)}</span></td><td class="hide-s">${lvTag(r.lv)}</td><td>${esc(r.duty)}</td></tr>`).join('')}
+    </tbody></table></div>`;
+}
+
+function orgChart() {
+  return `<div class="org">${LEVELS.map((l, i) => `<div class="${l.cls}">${esc(l.name)}<small>${ROLES.filter(r => r.lv === i).map(r => r.ab).join('・')}</small></div>`).join('')}</div>`;
+}
+
+function home() {
+  busy = false;
+  app.innerHTML = `<section class="hero">
+    <span class="pill">${esc(CONFIG.COLLEGE)} × 企業管理小挑戰</span>
+    <h1>企業職務<em>大解密</em></h1>
+    <p class="sub">新聞常看到 CEO、CFO……<br>這些英文縮寫是什麼職務？<br>在公司裡又負責什麼呢？</p>
+    <div class="tags">${['CEO','CFO','COO','CTO','CMO','PM','HR','VP','GM'].map(t => `<span>${t}</span>`).join('')}</div>
+    <p class="sub"><b>每局 ${CONFIG.ROUNDS} 題</b>，看英文縮寫選出中文職務。<br>答錯會介紹這個職務，看懂再答一次，<br>${CONFIG.ROUNDS} 題全對就通關！</p>
+    <div class="rules"><span>🔤 ${CONFIG.ROUNDS} 個縮寫</span><span>👆 ${CONFIG.OPTIONS} 選 1</span><span>💡 每題有解說</span><span>🔁 答錯重答</span></div>
+    <button class="primary" onclick="start()">開始解密 💼</button>
+    <p class="hint">免登入・沒有時間限制・題目每局隨機</p>
+    <details class="sheet"><summary>📋 先看「職務對照表」（${ROLES.length} 個職務）</summary>${sheet()}</details>
+  </section>`;
+}
+
+function start() {
+  snd('start');
+  picks = shuffle(ROLES).slice(0, CONFIG.ROUNDS); qi = 0; firstTry = 0; retries = 0; missed = []; t0 = Date.now();
+  if (window.LTU) LTU.track('job-title', 'start');
+  loadQuestion();
+}
+
+function loadQuestion() { tries = 0; newAttempt(); }
+
+function newAttempt() {
+  const r = picks[qi];
+  const others = shuffle(ROLES.filter(x => x !== r && x.ab !== r.near)).slice(0, CONFIG.OPTIONS - 1);
+  opts = shuffle([r, ...others]); busy = false;
+  render(); window.scrollTo(0, 0);
+}
+
+function render() {
+  const r = picks[qi];
+  app.innerHTML = `<div class="topline"><span class="pill">第 ${qi + 1} / ${picks.length} 題</span>
+      <span class="stats">✅ 一次答對 ${firstTry} 題</span>
+      <button class="secondary" onclick="home()">回首頁</button></div>
+    <div class="progress"><div style="width:${qi / picks.length * 100}%"></div></div>
+    <section class="card qcard">
+      <p class="q">${tries ? '🔁 再答一次！' : '這個英文縮寫是什麼意思？'}</p>
+      <div class="abbr" aria-label="${esc(r.ab.split('').join(' '))}">${esc(r.ab)}</div>
+      <span class="badge">${r.lv === 3 ? '部門／專業' : '職務'}</span>
+      <div class="opts">${opts.map((o, i) => `<button class="opt" id="o${i}" onclick="answer(${i})">${esc(o.zh)}</button>`).join('')}</div>
+    </section>`;
+}
+
+function explain(r) {
+  return `<div class="explain"><span class="full">${r.en.split(' ').map(w => /^[A-Z&]/.test(w) && w !== 'and' ? `<b>${esc(w[0])}</b>${esc(w.slice(1))}` : esc(w)).join(' ')}</span>
+    <div class="zh">${esc(r.ab)}＝${esc(r.zh)}${lvTag(r.lv)}</div>
+    <p><span class="k">負責什麼：</span>${esc(r.duty)}</p>
+    <p><span class="k">位階：</span>${esc(LEVELS[r.lv].name)}，${esc(LEVELS[r.lv].text)}。</p></div>
+    <div class="note">💡 ${esc(r.tip)}</div>`;
+}
+
+function modal(html, btnText, onNext) {
+  const m = document.createElement('div'); m.className = 'modal';
+  m.innerHTML = `<div class="card" role="dialog" aria-modal="true">${html}<button class="primary" id="mbtn">${btnText}</button></div>`;
+  document.body.appendChild(m);
+  const b = m.querySelector('#mbtn'); b.focus({ preventScroll: true });
+  b.onclick = () => { m.remove(); onNext(); };
+}
+
+function answer(i) {
+  if (busy) return;
+  busy = true; tries++;
+  const r = picks[qi], ok = opts[i] === r, last = qi === picks.length - 1;
+  opts.forEach((o, k) => document.getElementById('o' + k).classList.add(o === r && ok ? 'ok' : k === i ? 'bad' : 'dim'));
+  if (ok) {
+    snd('correct');
+    if (tries === 1) firstTry++;
+    setTimeout(() => modal(`<div class="big">${tries === 1 ? '🎉' : '👍'}</div><h2>${tries === 1 ? '答對了！' : '這次答對了！'}</h2>${explain(r)}`,
+      last ? '看結果 🏆' : '下一題 ➜', () => { if (last) win(); else { qi++; loadQuestion(); } }), 350);
+    return;
+  }
+  snd('wrong'); retries++;
+  if (!missed.includes(r)) missed.push(r);
+  if (window.LTU) LTU.track('job-title', 'check', { score: Math.round(firstTry / picks.length * 100), result: `${r.ab} 選成 ${opts[i].zh}`, cleared: false });
+  setTimeout(() => modal(`<div class="big">🤔</div><h2>答錯了！</h2>
+    <p class="hint">${esc(r.ab)} 不是「${esc(opts[i].zh)}」喔，看看正確答案，記住後再答一次：</p>${explain(r)}`,
+    '看懂了，再答一次 🔁', newAttempt), 450);
+}
+
+function win() {
+  snd('win');
+  const sec = Math.round((Date.now() - t0) / 1000);
+  const time = sec >= 60 ? `${Math.floor(sec / 60)} 分 ${sec % 60} 秒` : `${sec} 秒`;
+  const n = picks.length;
+  const title = firstTry === n ? '未來的 CEO' : firstTry >= n - 2 ? '超強 GM 總經理' : firstTry >= n / 2 ? '潛力 PM 專案經理' : '認真學習的儲備幹部';
+  const score = Math.round(firstTry / n * 100);
+  if (window.LTU) LTU.track('job-title', 'finish', { score, result: title, cleared: true, firstTry, retries, seconds: sec });
+  app.innerHTML = `<section class="result card">
+      <div class="medal">🏆</div><span class="pill">${n} 題全部完成</span>
+      <h2>${title}！</h2>
+      <div class="scorebox"><div><b>${firstTry} / ${n}</b>一次答對</div><div><b>${score}</b>分數</div><div><b>${time}</b>花費時間</div></div>
+      <div class="prize"><b>🎁 通關獎勵</b><br>在下方留下資料就能拿到兌換碼，請出示給攤位老師領獎。獎品內容與數量依現場公告。</div>
+      <div class="buttons"><button class="primary" onclick="start()">換一批題目再玩</button><button class="secondary" onclick="home()">回首頁</button></div>
+    </section>
+    <section class="card section"><h3>📮 留下資料，領取兌換碼</h3>
+      <p class="hint">留下聯絡方式，我們會提供${esc(CONFIG.COLLEGE)}招生資訊給你。</p><div id="lead"></div></section>
+    ${missed.length ? `<section class="card section"><h3>📝 這局答錯的職務，再記一次</h3>
+      <p class="hint" style="margin-top:0">${missed.map(r => `<b>${esc(r.ab)}</b>＝${esc(r.zh)}`).join('・')}</p></section>` : ''}
+    <section class="card section"><h3>🏢 公司裡的職務金字塔</h3>
+      <p>一間公司就像一個團隊：越上層負責的範圍越大、做的決策越長遠；越下層越專精、越靠近顧客與產品。</p>
+      ${orgChart()}</section>
+    <section class="card section"><h3>📋 職務對照表（${ROLES.length} 個）</h3>${sheet()}
+      <p class="hint">小公司常一人身兼多職，大公司則分得更細。職稱各家不同，看懂「負責什麼」比記名字更重要！</p></section>
+    <section class="card section"><h3>🎓 ${esc(CONFIG.SCHOOL)}${esc(CONFIG.COLLEGE)}</h3>
+      <p>想成為未來的 CEO、CFO 或 PM？在${esc(CONFIG.COLLEGE)}你會學到企業管理的各項專業：</p>
+      <ol class="flow">${CONFIG.FIELDS.map(c => `<li><span class="ic">${c.ic}</span><div><b>${esc(c.name)}</b><p>${esc(c.text)}</p></div></li>`).join('')}</ol>
+      <p>${esc(CONFIG.SCHOOL)}${esc(CONFIG.COLLEGE)}歡迎對企業經營與管理有興趣的你！</p></section>`;
+  if (window.LTU) LTU.leadForm(document.getElementById('lead'), { game: 'job-title', result: `${title}（一次答對 ${firstTry}/${n}，${time}）`, codePrefix: 'LTU' });
+  window.scrollTo(0, 0);
+}
+
+home();
+</script>
+</body>
+</html>
