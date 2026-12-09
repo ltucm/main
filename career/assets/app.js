@@ -34,7 +34,7 @@
 
   // 鍵盤快速鍵
   document.addEventListener('keydown',function(e){
-    if(document.getElementById('gate'))return;
+    if(document.getElementById('gate')||document.getElementById('lb'))return;
     if(e.ctrlKey||e.metaKey||e.altKey)return;
     var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
     var go=null;
@@ -53,6 +53,18 @@
       btn.setAttribute('aria-selected','true');document.getElementById(btn.dataset.p).hidden=false;
     })});
   });
+
+  // 圖片放大
+  function closeLb(){var l=document.getElementById('lb');if(l)l.remove();}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a.zoom');if(!a)return;e.preventDefault();
+    var cap=a.parentNode.querySelector('figcaption');
+    var l=document.createElement('div');l.id='lb';l.setAttribute('role','dialog');
+    l.innerHTML='<button aria-label="關閉">×</button><div><img alt=""><p></p></div>';
+    l.querySelector('img').src=a.href;l.querySelector('p').textContent=cap?cap.textContent:'';
+    l.addEventListener('click',closeLb);document.body.appendChild(l);
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();},true);
 
   // 進場動畫與數字動畫
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
