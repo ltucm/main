@@ -226,18 +226,6 @@ footer b{color:#fff}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .blob{animation:none}html{scroll-behavior:auto}}
 @media print{.top,.pager,.keys{display:none}.rv{opacity:1;transform:none}}
 
-/* ===== 密碼門 ===== */
-html.locked body{visibility:hidden}
-#gate{position:fixed;inset:0;z-index:999;display:grid;place-items:center;padding:20px;background:radial-gradient(700px 400px at 10% 0%,#8cc63f 0%,transparent 60%),radial-gradient(600px 400px at 100% 100%,#14a38b 0%,transparent 60%),#2e8b57;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
-#gate form{background:#fff;border-radius:28px;padding:34px 30px;width:min(420px,100%);text-align:center;box-shadow:0 30px 60px #0006;color:#1d3a2a}
-#gate .gl{font-size:40px}
-#gate h2{font-size:21px;margin:6px 0 4px}
-#gate p{margin:0 0 16px;color:#5d6280}
-#gate input{width:100%;font:inherit;font-size:20px;text-align:center;padding:12px;border:2px solid #e6e8f2;border-radius:14px;outline:none}
-#gate input:focus{border-color:#2e8b57}
-#gate button{margin-top:12px;width:100%;font:inherit;font-weight:900;font-size:18px;border:0;border-radius:14px;padding:12px;background:linear-gradient(90deg,#2e8b57,#14a38b);color:#fff;cursor:pointer}
-#gate .err{color:#e0245e;margin:12px 0 0;font-weight:700}
-
 /* ===== 圖片 ===== */
 .hero-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:center}
 .hero-photo{margin:0;position:relative;transform:rotate(2deg)}

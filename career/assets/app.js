@@ -1,32 +1,8 @@
 /* 116年青年職涯輔導中區召集學校｜展示網站 共用程式
-   - 簡易密碼門（只擋一般瀏覽，不是真正的加密）
    - 鍵盤快速鍵：1–8 各區、H 首頁、← → 上一頁／下一頁
    - 數字動畫、進場動畫、分頁籤、手機選單 */
 (function(){
-  var KEY='ltu-career-ok';
-  // 密碼的 SHA-256；要換密碼，把新密碼的 SHA-256 貼到這裡
-  var HASH='d6e5eb67d8270bcc8e27e81f692a9ac05abe3364465448282545363ad24bef1e';
   var b=document.body;
-
-  async function sha(t){
-    var d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
-    return Array.from(new Uint8Array(d)).map(function(x){return x.toString(16).padStart(2,'0')}).join('');
-  }
-  function unlock(){document.documentElement.classList.remove('locked');var g=document.getElementById('gate');if(g)g.remove();}
-  if(localStorage.getItem(KEY)==='1'){unlock();}
-  else{
-    var g=document.createElement('div');g.id='gate';
-    g.innerHTML='<form><div class="gl">🔒</div><h2>116年青年職涯輔導中區召集學校</h2><p>請輸入密碼進入展示網站</p><input type="password" autocomplete="current-password" aria-label="密碼" placeholder="密碼" required><button>進入</button><p class="err" hidden>密碼不正確，請再試一次</p></form>';
-    document.documentElement.appendChild(g);
-    var f=g.querySelector('form'),inp=g.querySelector('input'),err=g.querySelector('.err');
-    setTimeout(function(){inp.focus()},50);
-    f.addEventListener('submit',async function(e){
-      e.preventDefault();
-      var h=await sha(inp.value.trim());
-      if(h===HASH){localStorage.setItem(KEY,'1');unlock();}
-      else{err.hidden=false;inp.select();}
-    });
-  }
 
   // 手機選單
   var bg=document.querySelector('.burger'),menu=document.querySelector('.menu');
@@ -34,7 +10,7 @@
 
   // 鍵盤快速鍵
   document.addEventListener('keydown',function(e){
-    if(document.getElementById('gate')||document.getElementById('lb'))return;
+    if(document.getElementById('lb'))return;
     if(e.ctrlKey||e.metaKey||e.altKey)return;
     var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
     var go=null;
