@@ -1,0 +1,97 @@
+/* =========================================================
+   校園照片背景（2026-12 院長交辦：多放校區照片）
+   - 主視覺：照片淡淡疊在深藍綠底色上，邊緣羽化，白字可讀性不變
+   - 內容區：整頁極淡的校園照當襯底，上下羽化淡出
+   - 介紹頁：每個區塊右側一張淡照片，往左羽化，文字區保持乾淨
+   照片在 assets/campus/：-l 主視覺電腦版、-s 一般顯示/手機主視覺、-b 襯底用（已模糊壓縮）
+   換照片：改下面對應頁面的檔名即可
+   ========================================================= */
+.ph .hero{isolation:isolate}
+.ph .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--ph-hero,none) center/cover no-repeat;opacity:.34;
+  -webkit-mask-image:radial-gradient(ellipse 85% 95% at 62% 42%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 85% 95% at 62% 42%,#000 35%,transparent 100%)}
+.ph .hero .wrap{text-shadow:0 1px 14px #0a2a3699}
+.ph .hero .eyebrow{background:#0e3a4c66;backdrop-filter:blur(2px)}
+/* 內容區襯底 */
+.ph > main{position:relative;isolation:isolate}
+.ph > main::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;background:var(--ph-bg,none) center 30%/cover no-repeat;opacity:.16;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 18%,#000 72%,transparent 100%)}
+/* 介紹頁區塊：右側淡照片 */
+.ph .sec{position:relative;overflow:hidden;isolation:isolate;background:#fffffff2}
+.ph .sec::before{content:"";position:absolute;top:0;right:0;bottom:0;width:62%;z-index:-1;background:var(--ph-sec,none) center/cover no-repeat;opacity:.2;
+  -webkit-mask-image:linear-gradient(to left,#000 0,#000 25%,transparent 100%);mask-image:linear-gradient(to left,#000 0,#000 25%,transparent 100%)}
+.ph .sec .card{background:#f7f9fae6}
+@media(max-width:759px){
+  .ph .hero::before{opacity:.3;-webkit-mask-image:linear-gradient(to bottom,#000 40%,transparent 100%);mask-image:linear-gradient(to bottom,#000 40%,transparent 100%)}
+  .ph .sec::before{width:100%;opacity:.16;-webkit-mask-image:linear-gradient(to bottom left,#000 0,transparent 75%);mask-image:linear-gradient(to bottom left,#000 0,transparent 75%)}
+}
+/* 介紹頁照片與校園風景相簿 */
+img.photo{display:block;width:100%;height:auto;object-fit:cover;border:0}
+.photo-cap{margin:-8px 0 12px;font-size:13px;color:var(--muted)}
+.sec .gallery,.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.gallery li{margin:0;position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--mint)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gallery li:hover img{transform:scale(1.04)}
+.gallery span{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 7px;font-size:13px;font-weight:700;color:#fff;background:linear-gradient(transparent,#0e3a4ccc)}
+@media(min-width:760px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.p-root{--ph-hero:url(campus/4812-s.jpg);--ph-bg:url(campus/4893-b.jpg)}
+@media(min-width:760px){.p-root{--ph-hero:url(campus/4812-l.jpg)}}
+.p-root .hero::before{background-position:center 35%}
+.p-cm{--ph-hero:url(campus/4822-s.jpg);--ph-bg:url(campus/4828-b.jpg)}
+@media(min-width:760px){.p-cm{--ph-hero:url(campus/4822-l.jpg)}}
+.p-cm .hero::before{background-position:center 40%}
+.p-isc{--ph-hero:url(campus/4794-s.jpg);--ph-bg:url(campus/4866-b.jpg)}
+@media(min-width:760px){.p-isc{--ph-hero:url(campus/4794-l.jpg)}}
+.p-isc .hero::before{background-position:center 30%}
+.p-ba{--ph-hero:url(campus/4797-s.jpg);--ph-bg:url(campus/4804-b.jpg)}
+@media(min-width:760px){.p-ba{--ph-hero:url(campus/4797-l.jpg)}}
+.p-ba .hero::before{background-position:center 40%}
+.p-mkt{--ph-hero:url(campus/4820-s.jpg);--ph-bg:url(campus/4834-b.jpg)}
+@media(min-width:760px){.p-mkt{--ph-hero:url(campus/4820-l.jpg)}}
+.p-mkt .hero::before{background-position:center 40%}
+.p-fin{--ph-hero:url(campus/4892-s.jpg);--ph-bg:url(campus/4829-b.jpg)}
+@media(min-width:760px){.p-fin{--ph-hero:url(campus/4892-l.jpg)}}
+.p-fin .hero::before{background-position:center 70%}
+.p-games{--ph-hero:url(campus/4878-s.jpg);--ph-bg:url(campus/4875-b.jpg)}
+@media(min-width:760px){.p-games{--ph-hero:url(campus/4878-l.jpg)}}
+.p-games .hero::before{background-position:center 60%}
+.p-cm-intro{--ph-hero:url(campus/4900-s.jpg);--ph-bg:url(campus/4893-b.jpg)}
+@media(min-width:760px){.p-cm-intro{--ph-hero:url(campus/4900-l.jpg)}}
+.p-cm-intro .hero::before{background-position:center 45%}
+.p-cm-intro .sec:nth-of-type(1){--ph-sec:url(campus/4819-b.jpg)}
+.p-cm-intro .sec:nth-of-type(2){--ph-sec:url(campus/4823-b.jpg)}
+.p-cm-intro .sec:nth-of-type(3){--ph-sec:url(campus/4838-b.jpg)}
+.p-cm-intro .sec:nth-of-type(4){--ph-sec:url(campus/4846-b.jpg)}
+.p-cm-intro .sec:nth-of-type(5){--ph-sec:url(campus/4887-b.jpg)}
+.p-isc-intro{--ph-hero:url(campus/4871-s.jpg);--ph-bg:url(campus/4887-b.jpg)}
+@media(min-width:760px){.p-isc-intro{--ph-hero:url(campus/4871-l.jpg)}}
+.p-isc-intro .hero::before{background-position:center 40%}
+.p-isc-intro .sec:nth-of-type(1){--ph-sec:url(campus/4855-b.jpg)}
+.p-isc-intro .sec:nth-of-type(2){--ph-sec:url(campus/4876-b.jpg)}
+.p-isc-intro .sec:nth-of-type(3){--ph-sec:url(campus/4843-b.jpg)}
+.p-isc-intro .sec:nth-of-type(4){--ph-sec:url(campus/4886-b.jpg)}
+.p-isc-intro .sec:nth-of-type(5){--ph-sec:url(campus/4841-b.jpg)}
+.p-ba-intro{--ph-hero:url(campus/4807-s.jpg);--ph-bg:url(campus/4828-b.jpg)}
+@media(min-width:760px){.p-ba-intro{--ph-hero:url(campus/4807-l.jpg)}}
+.p-ba-intro .hero::before{background-position:center 45%}
+.p-ba-intro .sec:nth-of-type(1){--ph-sec:url(campus/4803-b.jpg)}
+.p-ba-intro .sec:nth-of-type(2){--ph-sec:url(campus/4808-b.jpg)}
+.p-ba-intro .sec:nth-of-type(3){--ph-sec:url(campus/4835-b.jpg)}
+.p-ba-intro .sec:nth-of-type(4){--ph-sec:url(campus/4826-b.jpg)}
+.p-ba-intro .sec:nth-of-type(5){--ph-sec:url(campus/4879-b.jpg)}
+.p-mkt-intro{--ph-hero:url(campus/4814-s.jpg);--ph-bg:url(campus/4834-b.jpg)}
+@media(min-width:760px){.p-mkt-intro{--ph-hero:url(campus/4814-l.jpg)}}
+.p-mkt-intro .hero::before{background-position:center 45%}
+.p-mkt-intro .sec:nth-of-type(1){--ph-sec:url(campus/4906-b.jpg)}
+.p-mkt-intro .sec:nth-of-type(2){--ph-sec:url(campus/4844-b.jpg)}
+.p-mkt-intro .sec:nth-of-type(3){--ph-sec:url(campus/4847-b.jpg)}
+.p-mkt-intro .sec:nth-of-type(4){--ph-sec:url(campus/4901-b.jpg)}
+.p-mkt-intro .sec:nth-of-type(5){--ph-sec:url(campus/4898-b.jpg)}
+.p-fin-intro{--ph-hero:url(campus/4891-s.jpg);--ph-bg:url(campus/4829-b.jpg)}
+@media(min-width:760px){.p-fin-intro{--ph-hero:url(campus/4891-l.jpg)}}
+.p-fin-intro .hero::before{background-position:center 40%}
+.p-fin-intro .sec:nth-of-type(1){--ph-sec:url(campus/4904-b.jpg)}
+.p-fin-intro .sec:nth-of-type(2){--ph-sec:url(campus/4894-b.jpg)}
+.p-fin-intro .sec:nth-of-type(3){--ph-sec:url(campus/4897-b.jpg)}
+.p-fin-intro .sec:nth-of-type(4){--ph-sec:url(campus/4811-b.jpg)}
+.p-fin-intro .sec:nth-of-type(5){--ph-sec:url(campus/4876-b.jpg)}
